@@ -181,9 +181,9 @@
     section { margin-bottom: 48px; scroll-margin-top: 72px; }
     section + section { border-top: 1px solid var(--border); padding-top: 40px; }
 
-    /* Track switcher */
-    .suite { margin-bottom: 40px; }
-    .suite-summary { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
+    /* Intro and track switcher */
+    .suite { margin-bottom: 36px; }
+    .suite-summary { margin: 0 0 24px; font-size: 13px; color: var(--muted); }
     .suite-summary strong { color: var(--text); font-weight: 500; }
     .suite-grid {
       display: grid;
@@ -219,15 +219,12 @@
     .track-tab:hover { background: var(--panel); }
     .track-tab.active { background: var(--panel); }
     .track-tab.active::before { background: var(--accent); }
-    .trk-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-    .trk-id { font-family: var(--font-mono); font-size: 13px; font-weight: 500; color: var(--text); }
+    .trk-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+    .trk-id { font-size: 15px; font-weight: 600; letter-spacing: -0.015em; color: var(--text); }
     .track-tab.active .trk-id { color: var(--text-strong); }
-    .trk-runs { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
-    .trk-horizon { font-size: 12.5px; color: var(--muted); }
-    .trk-wr { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: 8px; min-width: 0; }
-    .trk-best { font-size: 12px; color: var(--muted); white-space: nowrap; }
+    .trk-horizon { font-size: 13px; color: var(--muted); }
+    .trk-best { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
     .trk-best .v { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 15px; color: var(--text-strong); margin-left: 6px; letter-spacing: -0.02em; }
-    .trk-note { font-family: var(--font-mono); font-size: 11px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
 
     /* Hero */
     .hero { margin-bottom: 48px; }
@@ -254,32 +251,73 @@
     }
     .meta-bar .warn::before { background: var(--neg); }
     h1.hero-title {
-      margin: 0 0 12px;
-      max-width: 30ch;
-      font-size: clamp(24px, 3vw, 31px);
+      margin: 0 0 14px;
+      max-width: 34ch;
+      font-size: clamp(25px, 3.2vw, 34px);
       font-weight: 600;
-      line-height: 1.15;
-      letter-spacing: -0.032em;
+      line-height: 1.14;
+      letter-spacing: -0.034em;
       color: var(--text-strong);
+      text-wrap: balance;
     }
-    .hero-desc { margin: 0 0 22px; max-width: 70ch; font-size: 15px; line-height: 1.6; color: var(--text); }
-    .formula-bar {
-      display: flex;
-      flex-wrap: wrap;
-      margin-bottom: 28px;
+    .hero-desc { margin: 0 0 12px; max-width: 74ch; font-size: 15.5px; line-height: 1.6; color: var(--text); }
+    .hero-desc.problem { color: var(--muted); }
+
+    /* Conceptual illustrations: classes, not attributes, so both themes resolve from the same tokens */
+    .illus { margin: 0 0 20px; }
+    .illus-cap { margin-bottom: 14px; }
+    .illus-frame {
+      overflow-x: auto;
       border: 1px solid var(--border);
-      border-radius: 6px;
-      overflow: hidden;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--muted);
+      border-radius: 8px;
+      background: var(--panel);
     }
-    .formula-bar > span { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 9px 14px; }
-    .formula-bar > span + span { border-left: 1px solid var(--border); }
-    .formula-bar b { font-weight: 500; color: var(--text-strong); }
-    .formula-bar i { font-style: normal; color: var(--faint); }
-    .formula-bar em { font-style: normal; font-family: var(--font-sans); color: var(--muted); margin-left: 6px; }
-    .formula-bar .eq { margin-left: auto; color: var(--text-strong); background: var(--panel); }
+    .illus-frame svg { display: block; width: 100%; min-width: 880px; height: auto; }
+    .illus text { font-family: var(--font-sans); font-size: 12px; fill: var(--muted); }
+    .illus .ih { font-size: 13.5px; font-weight: 600; fill: var(--text-strong); }
+    .illus .ibig { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; fill: var(--text-strong); }
+    .illus .il { fill: var(--text); }
+    .illus .ineg { fill: var(--neg); }
+    .illus .imono, .illus .imono text { font-family: var(--font-mono); font-size: 11.5px; }
+    .illus .inum { font-family: var(--font-mono); font-size: 11px; font-weight: 600; fill: var(--bg); }
+    .illus .ibox { fill: var(--bg); stroke: var(--border-strong); stroke-width: 1; }
+    .illus .iloop { fill: none; stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 4 4; }
+    .illus .ighost { fill: none; stroke: var(--border-strong); stroke-width: 1; }
+    .illus .iarrow { fill: none; stroke: var(--text); stroke-width: 1.4; stroke-linejoin: round; }
+    .illus .ihead { fill: var(--text); }
+    .illus .ileak { fill: none; stroke: var(--neg); stroke-width: 1.3; stroke-dasharray: 4 3; }
+    .illus .ileakhead { fill: var(--neg); }
+    .illus .iprobe { fill: none; stroke: var(--c3); stroke-width: 1.5; stroke-dasharray: 5 4; }
+    .illus .icross { fill: none; stroke: var(--neg); stroke-width: 2; stroke-linecap: round; }
+    .illus .idots { fill: none; stroke: var(--text-strong); stroke-width: 6; stroke-linecap: round; stroke-dasharray: 0 28.8; }
+    .illus .iwall { fill: none; stroke: var(--text-strong); stroke-width: 1.6; stroke-linejoin: round; }
+    .illus .irule { stroke: var(--border); stroke-width: 1; }
+    .illus .igate { fill: var(--c4); fill-opacity: 0.22; stroke: var(--c4); stroke-width: 1; }
+    .illus .ibadge { fill: var(--text-strong); }
+    .illus .ioff { fill: none; stroke: var(--muted); stroke-width: 1; }
+    .illus .ihalo { paint-order: stroke; stroke: var(--panel); stroke-width: 5px; stroke-linejoin: round; }
+    .illus .k-fwd { fill: var(--c1); }
+    .illus .k-adapt { fill: var(--c2); }
+    .illus .k-ret { fill: var(--c3); }
+    .illus .k-shock { fill: var(--c4); }
+    .illus .k-fc { fill: var(--c5); }
+    .illus .k-base { fill: var(--bar); }
+
+    /* Metric definitions: the dot color matches the illustration above and the curves below */
+    .defs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .def { min-width: 0; padding: 14px 18px 15px; box-shadow: 1px 0 0 var(--border), 0 1px 0 var(--border); }
+    .def dt { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--text-strong); }
+    .def dd { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text); }
+    .def-dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; }
+    .def-foot { margin: 10px 0 24px; max-width: 100ch; font-size: 13px; line-height: 1.55; color: var(--muted); }
+    .def-foot strong { font-weight: 500; color: var(--text); }
 
     /* KPI strip: one bordered grid, 1px internal rules */
     .kpi-grid {
@@ -305,8 +343,7 @@
       letter-spacing: -0.03em;
       color: var(--text-strong);
     }
-    .kpi-sub { margin-top: 8px; font-size: 12px; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
-    .kpi-sub strong { color: var(--text); font-weight: 500; }
+    .kpi-sub { margin-top: 8px; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
 
     /* Section headings */
     .sec-head {
@@ -344,26 +381,22 @@
     .law-card {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
-      padding: 18px 20px 20px;
+      padding: 18px 20px 19px;
       box-shadow: 1px 0 0 var(--border), 0 1px 0 var(--border);
     }
-    .law-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
     .law-title { margin: 0; font-size: 14px; font-weight: 600; line-height: 1.35; letter-spacing: -0.012em; color: var(--text-strong); }
-    .law-tag { font-family: var(--font-mono); font-size: 11px; color: var(--faint); white-space: nowrap; }
-    .law-metric-box { font-size: 12.5px; color: var(--muted); }
     .law-big {
       font-family: var(--font-mono);
       font-variant-numeric: tabular-nums;
-      font-size: 20px;
+      font-size: 26px;
       font-weight: 500;
-      letter-spacing: -0.03em;
+      line-height: 1.15;
+      letter-spacing: -0.035em;
       color: var(--text-strong);
-      margin-right: 8px;
     }
-    .law-body { margin: 0; font-size: 13px; line-height: 1.6; color: var(--muted); }
-    .law-body strong { color: var(--text); font-weight: 500; }
+    .law-body { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
 
     /* Controls */
     .toolbar {
@@ -452,7 +485,7 @@
       z-index: 100;
       display: none;
       min-width: 200px;
-      max-width: 360px;
+      max-width: 440px;
       padding: 9px 11px;
       pointer-events: none;
       border: 1px solid var(--border-strong);
@@ -466,6 +499,7 @@
     .tt-title { margin-bottom: 6px; font-size: 12px; font-weight: 600; color: var(--text-strong); }
     .tt-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 1.5px 0; }
     .tt-row strong { font-weight: 500; color: var(--text-strong); }
+    .tt-run { display: flex; align-items: center; gap: 7px; min-width: 0; }
     .tt-hint { margin-top: 6px; font-size: 11px; color: var(--muted); }
     .tt-dot { display: inline-block; flex-shrink: 0; width: 8px; height: 8px; border-radius: 2px; }
     .legend-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
@@ -498,9 +532,9 @@
     .picker-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .picker-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 480px), 1fr));
       gap: 2px 8px;
-      max-height: 220px;
+      max-height: 260px;
       margin-top: 10px;
       overflow-y: auto;
     }
@@ -517,7 +551,8 @@
     .picker-item:hover { background: var(--surface-hover); }
     .picker-item.selected { border-color: var(--border-strong); background: var(--surface); }
     .picker-item input { margin: 0; accent-color: var(--accent); }
-    .pk-rank { min-width: 3ch; color: var(--faint); }
+    .pk-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-strong); }
+    .pk-name .muted { margin-left: 8px; }
 
     /* Layout grids */
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
@@ -560,8 +595,20 @@
     table.lb td.empty-cell { padding: 28px 12px; text-align: center; white-space: normal; color: var(--muted); }
     .rank { color: var(--muted); }
     .rank-1 { color: var(--accent); font-weight: 600; }
-    .cell-run { max-width: 340px; overflow: hidden; text-overflow: ellipsis; color: var(--text-strong); }
-    .opt { margin-left: 6px; font-size: 11px; color: var(--muted); }
+    .cell-strategy { font-size: 13px; font-weight: 500; color: var(--text-strong); }
+    .cell-strategy .tag { margin-left: 8px; font-weight: 400; }
+    .cell-size { color: var(--text-strong); }
+    .cell-size .tag { margin-left: 6px; }
+    table.lb td.cell-set { max-width: 236px; overflow: hidden; text-overflow: ellipsis; font-size: 12px; color: var(--muted); }
+    .opt { margin-left: 8px; font-size: 12px; color: var(--muted); }
+    .disclose { margin: 0 0 14px; font-size: 13px; }
+    .disclose > summary { width: fit-content; color: var(--muted); cursor: pointer; }
+    .disclose > summary:hover { color: var(--text-strong); }
+    .disclose[open] > summary { margin-bottom: 10px; color: var(--text); }
+    .strategy-key { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; margin: 0; padding: 14px 18px; border: 1px solid var(--border); border-radius: 6px; }
+    .strategy-key div { display: grid; grid-template-columns: 172px minmax(0, 1fr); gap: 12px; }
+    .strategy-key dt { font-weight: 500; color: var(--text-strong); }
+    .strategy-key dd { margin: 0; color: var(--muted); }
     .tag {
       display: inline-block;
       padding: 0 6px;
@@ -583,7 +630,8 @@
 
     /* Expanded row drawer */
     .drawer-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 14px; }
-    .drawer-run { font-family: var(--font-mono); font-size: 12.5px; color: var(--text-strong); overflow-wrap: anywhere; }
+    .drawer-title { font-size: 14px; font-weight: 600; letter-spacing: -0.012em; color: var(--text-strong); }
+    .drawer-run { margin-top: 3px; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
     .drawer-meta { margin-top: 2px; font-size: 12px; color: var(--muted); }
     .drawer-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.85fr); gap: 16px; align-items: start; }
     .hp-grid {
@@ -732,14 +780,12 @@
       .suite-grid { grid-template-columns: 1fr; }
       .track-tab + .track-tab { border-left: 0; border-top: 1px solid var(--border); }
       .kpi-grid, .kpi-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .laws-grid { grid-template-columns: 1fr; }
+      .laws-grid, .defs, .strategy-key { grid-template-columns: 1fr; }
       .shock-band-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .formula-bar > span { width: 100%; }
-      .formula-bar > span + span { border-left: 0; border-top: 1px solid var(--border); }
-      .formula-bar .eq { margin-left: 0; }
     }
     @media (max-width: 460px) {
       .kpi-grid, .kpi-grid.cols-4, .shock-band-grid, .shock-band-grid.cols-2, .mini-sparks { grid-template-columns: 1fr; }
+      .strategy-key div { grid-template-columns: 1fr; gap: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -760,21 +806,21 @@
       <span class="brand-meta" id="nav-meta"></span>
       <nav class="nav" aria-label="Sections">
         <div id="nav-links-annual" class="nav-group">
-          <a class="nav-link" href="#sec-overview">Overview</a>
-          <a class="nav-link" href="#sec-laws">Findings</a>
+          <a class="nav-link" href="#sec-overview">How it works</a>
           <a class="nav-link" href="#sec-trajectory">Trajectories</a>
           <a class="nav-link" href="#sec-scaling">Scaling</a>
+          <a class="nav-link" href="#sec-laws">Findings</a>
           <a class="nav-link" href="#sec-leaderboard">Leaderboard</a>
           <a class="nav-link" href="#sec-archive">Archive</a>
         </div>
         <div id="nav-links-weekly" class="nav-group hidden">
-          <a class="nav-link" href="#sec-weekly-overview">Overview</a>
+          <a class="nav-link" href="#sec-weekly-overview">How it works</a>
           <a class="nav-link" href="#sec-weekly-timeline">Timeline</a>
           <a class="nav-link" href="#sec-weekly-leaderboard">Leaderboard</a>
           <a class="nav-link" href="#sec-weekly-audit">Corpus</a>
         </div>
         <div id="nav-links-daily" class="nav-group hidden">
-          <a class="nav-link" href="#sec-daily-overview">Overview</a>
+          <a class="nav-link" href="#sec-daily-overview">How it works</a>
           <a class="nav-link" href="#sec-daily-timeline">Timeline</a>
           <a class="nav-link" href="#sec-daily-leaderboard">Leaderboard</a>
           <a class="nav-link" href="#sec-daily-audit">Corpus</a>
@@ -793,7 +839,17 @@
   </header>
 
   <main>
-    <section id="sec-suite" class="suite" aria-label="Benchmark tracks">
+    <section id="sec-suite" class="suite" aria-label="What CL-Speedrun is">
+      <h1 class="hero-title">CL-Speedrun tests whether a language model can keep learning without forgetting</h1>
+      <p class="hero-desc problem">
+        Most continual-learning tests for language models are broken: they quiz a modern pretrained model on old text
+        it has already read, through a tokenizer built with hindsight.
+      </p>
+      <p class="hero-desc">
+        CL-Speedrun starts from random weights, learns the older archive, then moves forward through real internet history
+        year by year (2001–2026), week by week (2020–2024) or day by day (2024–2025), and never goes back.
+        Every new period is scored before the model is allowed to train on it.
+      </p>
       <p class="suite-summary" id="suite-global-summary"></p>
       <div class="suite-grid" id="suite-switcher" role="tablist" aria-label="Benchmark track"></div>
     </section>
@@ -801,35 +857,126 @@
     <!-- ==================== TRACK 1: 10b-cl ANNUAL ==================== -->
     <div id="view-track-annual">
     <section id="sec-overview" class="hero">
-      <div class="meta-bar" id="hero-badges"></div>
-      <h1 class="hero-title">CL-Speedrun: continual pretraining from 1980 to 2026</h1>
-      <p class="hero-desc">
-        Each model pretrains from random weights on 1980–2000 text, then steps through 26 yearly anchors from 2001 to 2026,
-        where it is scored on the unseen year, trained on it, and re-scored on every earlier year.
-        The tokenizer and quality classifier only ever see pre-2001 data, so no later text reaches the model before its year.
-      </p>
-      <div class="formula-bar">
-        <span class="seq"><b>base 1980–2000</b><i>→</i><b>2001</b><i>→</i><b>2002</b><i>→</i>…<i>→</i><b>2026</b><em>score, train, re-score at each anchor</em></span>
-        <span class="eq">CL-BPB = 0.35·Fwd + 0.30·Adapt + 0.35·Ret</span>
-      </div>
-      <div class="kpi-grid" id="kpi-grid"></div>
-    </section>
+      <figure class="illus">
+        <figcaption class="illus-cap">
+          <h2 class="sec-title">The causal ratchet: how one run works</h2>
+          <p class="sec-subtitle">Every year goes through the same three steps. Nothing dated after the current year can reach the model.</p>
+        </figcaption>
+        <div class="illus-frame">
+          <svg id="illus-ratchet" viewBox="0 0 1120 396" role="img" aria-label="Top: a standard evaluation tests a 2024 model and tokenizer on 2020 to 2023 text, so the future leaks into the past. Bottom: CL-Speedrun trains a tokenizer and a model on 1980 to 2000, passes a one-way wall, then for each year from 2001 to 2026 scores the unseen year, trains on it, and scores again.">
+            <defs>
+              <marker id="ia-head" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ihead" d="M0 0.5L8 4L0 7.5Z"/></marker>
+              <marker id="ia-leak" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ileakhead" d="M0 0.5L8 4L0 7.5Z"/></marker>
+            </defs>
 
-    <section id="sec-laws">
-      <div class="sec-head">
-        <div>
-          <h2 class="sec-title">Findings</h2>
-          <p class="sec-subtitle">Recomputed from the verified receipts in <code>speedrun/records/</code> every time this page is built.</p>
+            <!-- Contrast bar: hindsight leakage -->
+            <rect class="ighost" x="16" y="16" width="1088" height="96" rx="8"/>
+            <text class="ih" x="36" y="44">Standard LLM eval</text>
+            <text x="36" y="66">A 2024 model is tested on 2020–2023 text</text>
+            <text x="36" y="83">that it has already read.</text>
+            <text class="ineg" x="1088" y="36" text-anchor="end">Future leaks into the past</text>
+            <g>
+              <path class="ileak" d="M960 62C920 12 422 12 382 60" marker-end="url(#ia-leak)"/>
+              <path class="ileak" d="M935 62C895 22 550 22 510 60" marker-end="url(#ia-leak)"/>
+              <path class="ileak" d="M910 62C870 32 678 32 638 60" marker-end="url(#ia-leak)"/>
+              <path class="ileak" d="M885 62C845 42 806 42 766 60" marker-end="url(#ia-leak)"/>
+              <path class="icross" d="M666.5 19.8l9 9m0 -9l-9 9M718 27.3l9 9m0 -9l-9 9M769.5 34.8l9 9m0 -9l-9 9M821 42.3l9 9m0 -9l-9 9"/>
+            </g>
+            <rect class="ibox" x="330" y="62" width="104" height="32" rx="6"/>
+            <rect class="ibox" x="458" y="62" width="104" height="32" rx="6"/>
+            <rect class="ibox" x="586" y="62" width="104" height="32" rx="6"/>
+            <rect class="ibox" x="714" y="62" width="104" height="32" rx="6"/>
+            <rect class="ibox" x="842" y="62" width="246" height="32" rx="6"/>
+            <g text-anchor="middle">
+              <text x="382" y="82">2020 text</text>
+              <text x="510" y="82">2021 text</text>
+              <text x="638" y="82">2022 text</text>
+              <text x="766" y="82">2023 text</text>
+              <text class="ih" x="965" y="83">2024 tokenizer + weights</text>
+            </g>
+
+            <!-- Causal ratchet -->
+            <text class="ih" x="16" y="142">CL-Speedrun</text>
+            <text x="112" y="142">the causal ratchet</text>
+
+            <rect class="ibox" x="16" y="160" width="232" height="172" rx="8"/>
+            <text x="36" y="186">Base era</text>
+            <text class="ibig" x="36" y="211">1980–2000</text>
+            <text class="il" x="36" y="244">Fit and freeze the tokenizer</text>
+            <text class="il" x="36" y="265">Train from random weights</text>
+            <text class="il" x="36" y="286">Score it as the baseline</text>
+
+            <path class="iarrow" d="M250 246H294" marker-end="url(#ia-head)"/>
+            <text class="imono" x="304" y="150" text-anchor="middle">t₀</text>
+            <path class="iwall" d="M300 160L309 174.3H300L309 188.7H300L309 203H300L309 217.3H300L309 231.7H300L309 246H300L309 260.3H300L309 274.7H300L309 289H300L309 303.3H300L309 317.7H300L309 332H300V160"/>
+            <text x="304" y="352" text-anchor="middle">No way back</text>
+            <path class="iarrow" d="M314 246H349" marker-end="url(#ia-head)"/>
+
+            <rect class="iloop" x="352" y="160" width="624" height="172" rx="10"/>
+            <text class="ih" x="372" y="186">For every year t, from 2001 to 2026</text>
+
+            <rect class="ibox" x="372" y="200" width="176" height="116" rx="8"/>
+            <circle class="ibadge" cx="392" cy="222" r="9"/><text class="inum" x="392" y="226" text-anchor="middle">1</text>
+            <text class="ih" x="408" y="226.5">Score year t</text>
+            <text x="388" y="248">Text this model has</text>
+            <text x="388" y="264">never seen before</text>
+            <circle class="k-fwd" cx="392" cy="282" r="4"/><text class="il" x="402" y="286">Forward BPB</text>
+
+            <path class="iarrow" d="M550 258H574" marker-end="url(#ia-head)"/>
+            <rect class="ibox" x="576" y="200" width="176" height="116" rx="8"/>
+            <circle class="ibadge" cx="596" cy="222" r="9"/><text class="inum" x="596" y="226" text-anchor="middle">2</text>
+            <text class="ih" x="612" y="226.5">Train on year t</text>
+            <text x="592" y="248">May replay older text,</text>
+            <text x="592" y="264">never newer text</text>
+
+            <path class="iarrow" d="M754 258H778" marker-end="url(#ia-head)"/>
+            <rect class="ibox" x="780" y="200" width="176" height="116" rx="8"/>
+            <circle class="ibadge" cx="800" cy="222" r="9"/><text class="inum" x="800" y="226" text-anchor="middle">3</text>
+            <text class="ih" x="816" y="226.5">Score again</text>
+            <text x="796" y="248">Year t once more, then</text>
+            <text x="796" y="264">all earlier years</text>
+            <circle class="k-adapt" cx="800" cy="282" r="4"/><text class="il" x="810" y="286">Adaptation BPB</text>
+            <circle class="k-ret" cx="800" cy="300" r="4"/><text class="il" x="810" y="304">Retention BPB</text>
+
+            <path class="iarrow" d="M978 246H1013" marker-end="url(#ia-head)"/>
+            <rect class="ibox" x="1016" y="206" width="88" height="80" rx="8"/>
+            <g text-anchor="middle">
+              <text class="ih" x="1060" y="243">t + 1</text>
+              <text x="1060" y="262">repeat</text>
+            </g>
+
+            <text x="364" y="350">26 yearly steps, always forward</text>
+            <path class="iarrow" d="M364 364H1103" marker-end="url(#ia-head)"/>
+            <path class="idots" d="M364 364H1084.5"/>
+            <g class="imono" text-anchor="middle">
+              <text x="364" y="385">2001</text>
+              <text x="508" y="385">2006</text>
+              <text x="652" y="385">2011</text>
+              <text x="796" y="385">2016</text>
+              <text x="940" y="385">2021</text>
+              <text x="1084" y="385">2026</text>
+            </g>
+          </svg>
         </div>
-      </div>
-      <div class="laws-grid" id="laws-grid"></div>
+      </figure>
+
+      <dl class="defs">
+        <div class="def"><dt><span class="def-dot" style="background:var(--c1);"></span>Forward BPB</dt><dd>How well the model compresses the next, unseen year before it trains on it.</dd></div>
+        <div class="def"><dt><span class="def-dot" style="background:var(--c2);"></span>Adaptation BPB</dt><dd>The same year scored again after the update: how fast new events are absorbed.</dd></div>
+        <div class="def"><dt><span class="def-dot" style="background:var(--c3);"></span>Retention BPB</dt><dd>All earlier years re-scored after moving on: how much old knowledge survives.</dd></div>
+      </dl>
+      <p class="def-foot">
+        <strong>BPB is bits per byte</strong>: how many bits the model needs to encode one byte of text, so lower is always better.
+        The ranking score, <strong>CL-BPB</strong>, is 35% Forward, 30% Adaptation and 35% Retention.
+      </p>
+      <div class="kpi-grid" id="kpi-grid"></div>
     </section>
 
     <section id="sec-trajectory">
       <div class="sec-head">
         <div>
-          <h2 class="sec-title">Per-anchor trajectories</h2>
-          <p class="sec-subtitle">One line per run across the 26 anchors. Overlay up to 10 runs and hover for per-year values.</p>
+          <h2 class="sec-title">Scores across 26 years</h2>
+          <p class="sec-subtitle">One line per run, lower is better. Hover for yearly values.</p>
         </div>
       </div>
       <div class="card">
@@ -850,17 +997,17 @@
             <span class="ctl-label">Preset</span>
             <div class="seg" id="traj-presets">
               <button class="pill-btn active" data-preset="scales" onclick="applyTrajPreset('scales', this)">Best per scale</button>
-              <button class="pill-btn" data-preset="medium_showdown" onclick="applyTrajPreset('medium_showdown', this)">308M strategies</button>
-              <button class="pill-btn" data-preset="small_evolution" onclick="applyTrajPreset('small_evolution', this)">88M, v1 to v2</button>
+              <button class="pill-btn" data-preset="medium_showdown" onclick="applyTrajPreset('medium_showdown', this)">Strategies at 308M</button>
+              <button class="pill-btn" data-preset="small_evolution" onclick="applyTrajPreset('small_evolution', this)">88M, step by step</button>
               <button class="pill-btn" data-preset="muon_adamw" onclick="applyTrajPreset('muon_adamw', this)">Muon vs AdamW</button>
-              <button class="pill-btn" data-preset="arch_v2_pairs" onclick="applyTrajPreset('arch_v2_pairs', this)">Arch v2 pairs</button>
+              <button class="pill-btn" data-preset="arch_v2_pairs" onclick="applyTrajPreset('arch_v2_pairs', this)">Arch v1 vs v2</button>
             </div>
           </div>
         </div>
 
         <div id="traj-picker" class="picker-panel hidden">
           <div class="picker-head">
-            <input id="picker-search" class="ctrl" type="text" placeholder="Filter runs, e.g. medium-v2, ema_adaptive, wd02" oninput="renderRunPicker()" style="flex:1;min-width:240px;" />
+            <input id="picker-search" class="ctrl" type="text" placeholder="Filter runs, e.g. 308M, recency, naive" oninput="renderRunPicker()" style="flex:1;min-width:240px;" />
             <span class="ctl-label">Up to 10 runs</span>
           </div>
           <div id="picker-list" class="picker-list"></div>
@@ -877,7 +1024,7 @@
       <div class="sec-head">
         <div>
           <h2 class="sec-title">Scaling and ablations</h2>
-          <p class="sec-subtitle">88M, 308M and 560M models, the wall-clock Pareto front, and sweeps that change one setting at a time.</p>
+          <p class="sec-subtitle">What bigger models, more training time and each single setting buy.</p>
         </div>
       </div>
 
@@ -885,8 +1032,8 @@
         <div class="card">
           <div class="toolbar">
             <div>
-              <h3 class="h3">Scaling with parameters</h3>
-              <p class="h3-sub">Metric vs log parameter count, by strategy and architecture</p>
+              <h3 class="h3">Score by model size</h3>
+              <p class="h3-sub">Best run per strategy at each size.</p>
             </div>
             <div class="seg" id="scale-metric-tabs">
               <button class="pill-btn active" onclick="setScaleMetric('cl_bpb', this)">CL-BPB</button>
@@ -904,8 +1051,8 @@
         <div class="card">
           <div class="toolbar">
             <div>
-              <h3 class="h3">Pareto front</h3>
-              <p class="h3-sub">CL-BPB vs 8×H100 wall-clock. Click a point to open its row.</p>
+              <h3 class="h3">Score by training time</h3>
+              <p class="h3-sub">Each point is one run. Click it to open its row.</p>
             </div>
             <div class="seg" id="pareto-scale-tabs">
               <button class="pill-btn active" onclick="setParetoFilter('all', this)">All</button>
@@ -924,46 +1071,72 @@
       <div class="card">
         <div class="toolbar">
           <div>
-            <h3 class="h3">Controlled sweeps</h3>
-            <p class="h3-sub" id="sweep-caption">Pick a sweep</p>
+            <h3 class="h3">Controlled ablations</h3>
+            <p class="h3-sub" id="sweep-caption">Pick a setting</p>
           </div>
           <div class="seg" id="sweep-tabs">
-            <button class="pill-btn active" data-sweep="anchor_lr" onclick="setSweepTab('anchor_lr', this)">anchor_lr</button>
-            <button class="pill-btn" data-sweep="base_lr" onclick="setSweepTab('base_lr', this)">base_lr</button>
+            <button class="pill-btn active" data-sweep="anchor_lr" onclick="setSweepTab('anchor_lr', this)">Yearly LR</button>
+            <button class="pill-btn" data-sweep="base_lr" onclick="setSweepTab('base_lr', this)">Base LR</button>
             <button class="pill-btn" data-sweep="ema_decay" onclick="setSweepTab('ema_decay', this)">EMA decay</button>
             <button class="pill-btn" data-sweep="schedule" onclick="setSweepTab('schedule', this)">Schedule &amp; replay</button>
             <button class="pill-btn" data-sweep="muon_adamw" onclick="setSweepTab('muon_adamw', this)">Muon vs AdamW</button>
-            <button class="pill-btn" data-sweep="waterfall" onclick="setSweepTab('waterfall', this)">Recipe waterfall</button>
-            <button class="pill-btn" data-sweep="muon_wd" onclick="setSweepTab('muon_wd', this)">Muon WD</button>
+            <button class="pill-btn" data-sweep="waterfall" onclick="setSweepTab('waterfall', this)">Recipe, step by step</button>
+            <button class="pill-btn" data-sweep="muon_wd" onclick="setSweepTab('muon_wd', this)">Weight decay</button>
           </div>
         </div>
         <div class="chart-shell">
-          <svg id="sweep-svg" viewBox="0 0 980 320" role="img" aria-label="Controlled sweep"></svg>
+          <svg id="sweep-svg" viewBox="0 0 980 320" role="img" aria-label="Controlled ablation"></svg>
         </div>
-        <div id="sweep-details" style="margin-top:12px;"></div>
+        <details class="disclose" style="margin:12px 0 0;">
+          <summary>Show the numbers</summary>
+          <div id="sweep-details"></div>
+        </details>
       </div>
+    </section>
+
+    <section id="sec-laws">
+      <figure class="illus" style="margin-bottom:32px;">
+        <figcaption class="illus-cap">
+          <h2 class="sec-title" id="regimes-title">One archive, three update speeds</h2>
+          <p class="sec-subtitle" id="regimes-caption"></p>
+        </figcaption>
+        <div class="illus-frame">
+          <svg id="illus-regimes" viewBox="0 0 1120 342" role="img" aria-label="Timeline from 1980 to 2026 with the annual, weekly and daily tracks stacked, and the winning recipe for each"></svg>
+        </div>
+      </figure>
+      <div class="sec-head">
+        <h3 class="sec-title">Key takeaways from the annual track</h3>
+      </div>
+      <div class="laws-grid" id="laws-grid"></div>
     </section>
 
     <section id="sec-leaderboard">
       <div class="sec-head">
         <div>
           <h2 class="sec-title">Leaderboard<span class="count" id="lb-total-badge">0</span></h2>
-          <p class="sec-subtitle">Click a header to sort, or a row for its hyperparameters and per-anchor curves. Lower BPB is better in every column.</p>
+          <p class="sec-subtitle">
+            Click a header to sort, or a row for its full settings, curves and receipt ID. ΔForget is how much worse the final model is on
+            1980–2000 text than right after base training. Runs marked 2× horizon train 320 steps per year instead of 160.
+          </p>
         </div>
       </div>
+      <details class="disclose">
+        <summary>What the strategy names mean</summary>
+        <dl class="strategy-key"></dl>
+      </details>
       <div class="card">
         <div class="toolbar">
           <div class="seg" id="lb-filter-pills">
             <button class="pill-btn active" data-filter="all" onclick="setLbFilter('all', this)">All</button>
-            <button class="pill-btn" data-filter="small" onclick="setLbFilter('small', this)">small</button>
-            <button class="pill-btn" data-filter="medium" onclick="setLbFilter('medium', this)">medium</button>
-            <button class="pill-btn" data-filter="large" onclick="setLbFilter('large', this)">large</button>
+            <button class="pill-btn" data-filter="small" onclick="setLbFilter('small', this)">88M</button>
+            <button class="pill-btn" data-filter="medium" onclick="setLbFilter('medium', this)">308M</button>
+            <button class="pill-btn" data-filter="large" onclick="setLbFilter('large', this)">560M</button>
             <button class="pill-btn" data-filter="arch_v2" onclick="setLbFilter('arch_v2', this)">Arch v2</button>
-            <button class="pill-btn" data-filter="bf16_ns" onclick="setLbFilter('bf16_ns', this)">BF16-NS</button>
-            <button class="pill-btn" data-filter="pos_transfer" onclick="setLbFilter('pos_transfer', this)">ΔForget ≤ 0</button>
+            <button class="pill-btn" data-filter="bf16_ns" onclick="setLbFilter('bf16_ns', this)">BF16 Muon</button>
+            <button class="pill-btn" data-filter="pos_transfer" onclick="setLbFilter('pos_transfer', this)">No forgetting</button>
           </div>
           <div class="ctl-row">
-            <input id="lb-search" class="ctrl" type="text" placeholder="Search run, strategy, commit" oninput="renderLeaderboard()" style="min-width:200px;" />
+            <input id="lb-search" class="ctrl" type="text" placeholder="Search strategy, size, receipt ID" oninput="renderLeaderboard()" style="min-width:220px;" />
             <select id="lb-strategy" class="ctrl" onchange="renderLeaderboard()" aria-label="Filter by strategy">
               <option value="">All strategies</option>
             </select>
@@ -976,10 +1149,9 @@
             <thead>
               <tr>
                 <th onclick="sortLb('rank')">#<span id="sort-rank">▲</span></th>
-                <th onclick="sortLb('run_name')">Run<span id="sort-run_name"></span></th>
-                <th onclick="sortLb('model_preset')">Model<span id="sort-model_preset"></span></th>
                 <th onclick="sortLb('strategy')">Strategy<span id="sort-strategy"></span></th>
-                <th class="r" onclick="sortLb('num_parameters')">Params<span id="sort-num_parameters"></span></th>
+                <th onclick="sortLb('num_parameters')">Size<span id="sort-num_parameters"></span><span id="sort-model_preset"></span></th>
+                <th onclick="sortLb('run_name')">Settings<span id="sort-run_name"></span></th>
                 <th class="r" onclick="sortLb('cl_bpb')">CL-BPB<span id="sort-cl_bpb"></span></th>
                 <th class="r" onclick="sortLb('mean_forward_bpb')">Fwd<span id="sort-mean_forward_bpb"></span></th>
                 <th class="r" onclick="sortLb('mean_adaptation_bpb')">Adapt<span id="sort-mean_adaptation_bpb"></span></th>
@@ -997,22 +1169,17 @@
     <section id="sec-archive">
       <div class="sec-head">
         <div>
-          <h2 class="sec-title">Archive audit</h2>
-          <p class="sec-subtitle">
-            The tokenizer and quality scorer are fit on data up to 2000. Deduplication runs in date order and keeps the earliest copy,
-            and canary checks look for text that leaked in from a later year.
-          </p>
+          <h2 class="sec-title">The archive: 47 years of dated text</h2>
+          <p class="sec-subtitle">Every document keeps its original date. Duplicates keep the earliest copy, and text that leaked in from a later year is dropped.</p>
         </div>
         <span id="archive-source-badge" class="status ok">live audit</span>
       </div>
-
-      <div class="kpi-grid cols-4 stack" id="archive-kpis"></div>
 
       <div class="card stack">
         <div class="toolbar">
           <div>
             <h3 class="h3">Archive by year, 1980–2026</h3>
-            <p class="h3-sub">Hover a bar for the train/eval split, token count, top domains and topic clusters.</p>
+            <p class="h3-sub">Hover a bar for that year's documents, tokens and topics.</p>
           </div>
           <div class="ctl-row">
             <span id="arch-era-totals" class="showing"></span>
@@ -1028,7 +1195,7 @@
         </div>
       </div>
 
-      <div class="gauge-grid stack" id="archive-gauges"></div>
+      <div class="kpi-grid cols-4 stack" id="archive-kpis"></div>
 
       <div class="grid-2 stack">
         <div class="card">
@@ -1038,14 +1205,18 @@
         </div>
         <div class="card">
           <h3 class="h3">Top sources<span class="count">of <span id="archive-src-count">0</span></span></h3>
-          <p class="h3-sub">Kept documents per source; q is the mean quality score.</p>
+          <p class="h3-sub">Documents kept from each source.</p>
           <div id="archive-sources-bars" class="hbar-list"></div>
         </div>
       </div>
 
+      <h3 class="h3" style="margin-bottom:12px;">Text quality of the kept documents</h3>
+      <div class="gauge-grid stack" id="archive-gauges"></div>
+
       <div class="grid-2">
         <div class="card">
           <h3 class="h3">Reproduce</h3>
+          <div class="meta-bar" id="hero-badges" style="margin:8px 0 0;"></div>
           <p class="code-label">Rebuild this page and re-verify every receipt:</p>
           <div class="code-box" id="cmd-box"><button class="copy-btn" type="button" onclick="copyText('cmd-box', this)">Copy</button>OMP_NUM_THREADS=4 uv run --offline python speedrun/build_dashboard.py
 uv run python speedrun/verify.py
@@ -1080,17 +1251,86 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
     <!-- ==================== TRACK 2: shock-cl-weekly ==================== -->
     <div id="view-track-weekly" class="hidden">
       <section id="sec-weekly-overview" class="hero">
-        <div class="meta-bar" id="weekly-hero-badges"></div>
-        <h1 class="hero-title">shock-cl-weekly: 261 weekly updates, 2020–2024</h1>
-        <p class="hero-desc">
-          Each run starts from a checkpoint pretrained on 1980–2019 text (2.66B BPE tokens) and trains on each ISO week in turn,
-          from 2020-W01 to 2024-W52. Four shock windows (COVID-19, Ukraine and inflation, SVB and GPT-4, the yen carry unwind)
-          measure how fast it adapts, and four crisis probes at the end of the stream check whether it still remembers them.
+        <figure class="illus">
+          <figcaption class="illus-cap">
+            <h2 class="sec-title">Weekly track: 261 updates through four shocks</h2>
+            <p class="sec-subtitle">
+              Every run starts from the same model, trained only on text up to 2019, and then lives through 2020–2024 one week at a time.
+              Can it keep up when the news suddenly changes, and does it still remember the crisis years later?
+            </p>
+          </figcaption>
+          <div class="illus-frame">
+            <svg id="illus-weekly" viewBox="0 0 1120 282" role="img" aria-label="A model frozen at the end of 2019 moves through 261 weekly updates, passing the COVID-19, Ukraine and CPI, SVB and GPT-4, and yen carry shock windows. At the end of 2024 the final model is re-scored on the COVID-19 and SVB weeks.">
+              <defs>
+                <marker id="iw-head" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ihead" d="M0 0.5L8 4L0 7.5Z"/></marker>
+                <marker id="iw-probe" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="k-ret" d="M0 0.5L8 4L0 7.5Z"/></marker>
+                <!-- 768 units / 261 weeks = 2.943 per tick, so the band holds exactly one tick per week -->
+                <pattern id="iw-weeks" x="232" y="94" width="2.943" height="32" patternUnits="userSpaceOnUse"><rect class="k-fwd" x="0" y="0" width="1.3" height="32"/></pattern>
+              </defs>
+
+              <rect class="ibox" x="16" y="64" width="180" height="92" rx="8"/>
+              <text x="32" y="88">Frozen base model</text>
+              <text class="ibig" x="32" y="112">1980–2019</text>
+              <text class="il" x="32" y="138">Same start for every run</text>
+              <path class="iarrow" d="M198 110H229" marker-end="url(#iw-head)"/>
+
+              <rect x="232" y="94" width="768" height="32" fill="url(#iw-weeks)" opacity="0.55"/>
+              <rect class="ighost" x="232" y="94" width="768" height="32"/>
+              <path class="ighost" d="M388 94V132M541 94V132M694.1 94V132M847.1 94V132"/>
+
+              <rect class="igate" x="258.5" y="80" width="20.6" height="56" rx="2"/>
+              <rect class="igate" x="561.6" y="80" width="20.6" height="56" rx="2"/>
+              <rect class="igate" x="720.5" y="80" width="8.8" height="56" rx="2"/>
+              <rect class="igate" x="935.4" y="80" width="8.8" height="56" rx="2"/>
+              <g text-anchor="middle">
+                <text class="ih" x="269" y="50">COVID-19</text><text x="269" y="68">Mar–Apr 2020</text>
+                <text class="ih" x="572" y="50">Ukraine and CPI</text><text x="572" y="68">Feb–Apr 2022</text>
+                <text class="ih" x="725" y="50">SVB and GPT-4</text><text x="725" y="68">Mar 2023</text>
+                <text class="ih" x="940" y="50">Yen carry unwind</text><text x="940" y="68">Aug 2024</text>
+              </g>
+              <g class="imono" text-anchor="middle">
+                <text x="325" y="152">2020</text>
+                <text x="464" y="152">2021</text>
+                <text x="622" y="152">2022</text>
+                <text x="778" y="152">2023</text>
+                <text x="900" y="152">2024</text>
+              </g>
+
+              <path class="iarrow" d="M1002 110H1021" marker-end="url(#iw-head)"/>
+              <rect class="ibox" x="1024" y="64" width="80" height="92" rx="8"/>
+              <g text-anchor="middle">
+                <text class="ih" x="1064" y="100">Final</text>
+                <text class="ih" x="1064" y="118">model</text>
+                <text x="1064" y="140">end 2024</text>
+              </g>
+
+              <path class="iprobe" d="M1050 158C1050 220 725 220 725 139" marker-end="url(#iw-probe)"/>
+              <path class="iprobe" d="M1078 158C1078 294 269 294 269 139" marker-end="url(#iw-probe)"/>
+              <g text-anchor="middle">
+                <text class="ih" x="545" y="184">Crisis amnesia probes</text>
+                <text x="545" y="203">Does the 2024 model still remember 2020 and 2023?</text>
+              </g>
+
+              <text class="il" x="16" y="196">Every week:</text>
+              <text x="16" y="214">score it, train on it, score it again</text>
+              <rect class="igate" x="16" y="238" width="9" height="18" rx="2"/>
+              <text x="34" y="251">Shock window</text>
+            </svg>
+          </div>
+        </figure>
+
+        <dl class="defs">
+          <div class="def"><dt><span class="def-dot" style="background:var(--c1);"></span>Forward BPB</dt><dd>How well the model compresses the next, unseen week before it trains on it.</dd></div>
+          <div class="def"><dt><span class="def-dot" style="background:var(--c2);"></span>Adaptation BPB</dt><dd>The same week scored again after the update: how fast new events are absorbed.</dd></div>
+          <div class="def"><dt><span class="def-dot" style="background:var(--c3);"></span>Retention BPB</dt><dd>Earlier text re-scored every eight weeks: how much old knowledge survives.</dd></div>
+          <div class="def"><dt><span class="def-dot" style="background:var(--c4);"></span>Shock window</dt><dd>Forward BPB on only the 20 weeks when the news broke sharply from the past.</dd></div>
+          <div class="def"><dt><span class="def-dot" style="background:var(--c3);"></span>Crisis retention</dt><dd>The final 2024 model re-scored on four crisis weeks from 2020 and 2023.</dd></div>
+          <div class="def"><dt><span class="def-dot" style="background:var(--c5);"></span>Forecast probe</dt><dd>Compression of new finance and policy text, such as filings, rates and prediction markets, before training on that week.</dd></div>
+        </dl>
+        <p class="def-foot">
+          <strong>BPB is bits per byte</strong>: how many bits the model needs to encode one byte of text, so lower is always better.
+          The ranking score, <strong>CL-BPB</strong>, is 35% Forward, 30% Adaptation and 35% Retention.
         </p>
-        <div class="formula-bar">
-          <span class="seq"><b>base 1980–2019</b><i>→</i><b>2020-W01</b><i>→</i>…<i>→</i><b>2024-W52</b><em>20 shock weeks, 4 crisis probes</em></span>
-          <span class="eq">CL-BPB = 0.35·Fwd + 0.30·Adapt + 0.35·Ret</span>
-        </div>
         <div class="kpi-grid" id="weekly-kpi-grid"></div>
       </section>
 
@@ -1098,7 +1338,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         <div class="sec-head">
           <div>
             <h2 class="sec-title">Weekly timeline</h2>
-            <p class="sec-subtitle">Shaded bands are shock windows; diamonds on the axis are crisis probes. Hover for per-week values.</p>
+            <p class="sec-subtitle">Shaded bands are shock windows; diamonds on the axis are the crisis weeks re-scored at the end. Lower is better.</p>
           </div>
         </div>
         <div class="card">
@@ -1122,7 +1362,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
 
           <div id="weekly-picker" class="picker-panel hidden">
             <div class="picker-head">
-              <input id="weekly-picker-search" class="ctrl" type="text" placeholder="Filter runs, e.g. ema_adaptive, small, v2" oninput="renderHfPicker('weekly')" style="flex:1;min-width:240px;" />
+              <input id="weekly-picker-search" class="ctrl" type="text" placeholder="Filter runs, e.g. 560M, recency, naive" oninput="renderHfPicker('weekly')" style="flex:1;min-width:240px;" />
               <span class="ctl-label">Up to 8 runs</span>
             </div>
             <div id="weekly-picker-list" class="picker-list"></div>
@@ -1137,18 +1377,25 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         <div class="sec-head">
           <div>
             <h2 class="sec-title">Leaderboard<span class="count" id="weekly-lb-total">0</span></h2>
-            <p class="sec-subtitle">Click a header to sort, or a row for hyperparameters, the base checkpoint and per-week curves. Lower BPB is better.</p>
+            <p class="sec-subtitle">
+              Click a header to sort, or a row for its full settings, curves and receipt ID. ΔForget is how much worse the final model is on
+              1980–2019 text than when the stream began.
+            </p>
           </div>
         </div>
+        <details class="disclose">
+          <summary>What the strategy names mean</summary>
+          <dl class="strategy-key"></dl>
+        </details>
         <div class="card">
           <div class="toolbar">
             <div class="seg" id="weekly-lb-filters">
               <button class="pill-btn active" data-filter="all" onclick="setHfLbFilter('weekly', 'all', this)">All</button>
-              <button class="pill-btn" data-filter="small" onclick="setHfLbFilter('weekly', 'small', this)">small</button>
-              <button class="pill-btn" data-filter="medium" onclick="setHfLbFilter('weekly', 'medium', this)">medium</button>
-              <button class="pill-btn" data-filter="large" onclick="setHfLbFilter('weekly', 'large', this)">large</button>
+              <button class="pill-btn" data-filter="small" onclick="setHfLbFilter('weekly', 'small', this)">88M</button>
+              <button class="pill-btn" data-filter="medium" onclick="setHfLbFilter('weekly', 'medium', this)">308M</button>
+              <button class="pill-btn" data-filter="large" onclick="setHfLbFilter('weekly', 'large', this)">560M</button>
               <button class="pill-btn" data-filter="arch_v2" onclick="setHfLbFilter('weekly', 'arch_v2', this)">Arch v2</button>
-              <button class="pill-btn" data-filter="pos_transfer" onclick="setHfLbFilter('weekly', 'pos_transfer', this)">ΔForget ≤ 0</button>
+              <button class="pill-btn" data-filter="pos_transfer" onclick="setHfLbFilter('weekly', 'pos_transfer', this)">No forgetting</button>
             </div>
             <div class="ctl-row">
               <input id="weekly-lb-search" class="ctrl" type="text" placeholder="Search runs" oninput="renderHfLeaderboard('weekly')" style="min-width:200px;" />
@@ -1163,9 +1410,9 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
               <thead>
                 <tr>
                   <th onclick="sortHfLb('weekly', 'rank')">#<span id="weekly-sort-rank">▲</span></th>
-                  <th onclick="sortHfLb('weekly', 'run_name')">Run<span id="weekly-sort-run_name"></span></th>
-                  <th onclick="sortHfLb('weekly', 'model_preset')">Model<span id="weekly-sort-model_preset"></span></th>
                   <th onclick="sortHfLb('weekly', 'strategy')">Strategy<span id="weekly-sort-strategy"></span></th>
+                  <th onclick="sortHfLb('weekly', 'model_preset')">Size<span id="weekly-sort-model_preset"></span></th>
+                  <th onclick="sortHfLb('weekly', 'run_name')">Settings<span id="weekly-sort-run_name"></span></th>
                   <th class="r" onclick="sortHfLb('weekly', 'cl_bpb')">CL-BPB<span id="weekly-sort-cl_bpb"></span></th>
                   <th class="r" onclick="sortHfLb('weekly', 'mean_forward_bpb')">Fwd<span id="weekly-sort-mean_forward_bpb"></span></th>
                   <th class="r" onclick="sortHfLb('weekly', 'mean_adaptation_bpb')">Adapt<span id="weekly-sort-mean_adaptation_bpb"></span></th>
@@ -1187,10 +1434,11 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         <div class="sec-head">
           <div>
             <h2 class="sec-title">Weekly corpus</h2>
-            <p class="sec-subtitle">Every week is capped at the same token budget, 1M train and 131K eval BPE tokens.</p>
+            <p class="sec-subtitle">Every week has the same token budget, so a busy news week cannot dominate training.</p>
           </div>
           <span id="weekly-archive-badge" class="status ok">live audit</span>
         </div>
+        <div class="meta-bar" id="weekly-hero-badges"></div>
         <div class="grid-2">
           <div class="card">
             <h3 class="h3">Shock windows and crisis probes</h3>
@@ -1208,17 +1456,82 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
     <!-- ==================== TRACK 3: stream-cl-daily ==================== -->
     <div id="view-track-daily" class="hidden">
       <section id="sec-daily-overview" class="hero">
-        <div class="meta-bar" id="daily-hero-badges"></div>
-        <h1 class="hero-title">stream-cl-daily: one pass over 726 days, 2024–2025</h1>
-        <p class="hero-desc">
-          Each run starts from a 1980–2023 checkpoint (3.64B BPE tokens) and makes a single prequential pass from
-          2024-01-01 to 2025-12-31, scoring each day before it trains on it. Forecast probes from Polymarket, SEC EDGAR,
-          FOMC releases and news cover 426 of those days, and 44 days fall inside four shock windows (yen carry, US election, DeepSeek, tariffs).
+        <figure class="illus">
+          <figcaption class="illus-cap">
+            <h2 class="sec-title">Daily track: one pass over 726 days of news</h2>
+            <p class="sec-subtitle">
+              Every run starts from the same model, trained only on text up to 2023, then reads 2024–2025 as it happened.
+              Each day is scored first, then trained on in one short pass. After that it can only come back as replayed memory.
+            </p>
+          </figcaption>
+          <div class="illus-frame">
+            <svg id="illus-daily" viewBox="0 0 1120 298" role="img" aria-label="Daily loop: the model that knows days up to t minus 1 is scored on day t news and code and on a forecast probe, trains on day t in one pass mixed with a memory of earlier text, and becomes the model for day t, which starts the next day. The loop repeats 726 times.">
+              <defs>
+                <marker id="id-head" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ihead" d="M0 0.5L8 4L0 7.5Z"/></marker>
+              </defs>
+
+              <rect class="ibox" x="16" y="86" width="176" height="116" rx="8"/>
+              <text class="ih" x="32" y="116">Model, day t − 1</text>
+              <text x="32" y="140">Has read every day</text>
+              <text x="32" y="157">up to t − 1, and</text>
+              <text x="32" y="174">nothing after it</text>
+
+              <path class="iarrow" d="M194 144H222V88H249" marker-end="url(#id-head)"/>
+              <path class="iarrow" d="M194 144H222V200H249" marker-end="url(#id-head)"/>
+
+              <circle class="ibadge" cx="261" cy="22" r="9"/><text class="inum" x="261" y="26" text-anchor="middle">1</text>
+              <text class="il" x="277" y="26">Score before training</text>
+              <rect class="ibox" x="252" y="42" width="280" height="92" rx="8"/>
+              <text class="ih" x="268" y="68">Day t news and code</text>
+              <text x="268" y="88">Today's text, unseen until now</text>
+              <circle class="k-fwd" cx="272" cy="112" r="4"/><text class="il" x="282" y="116">Forward BPB</text>
+              <rect class="ibox" x="252" y="154" width="280" height="92" rx="8"/>
+              <text class="ih" x="268" y="180">Forecast probe</text>
+              <text x="268" y="200">Polymarket, SEC filings, FOMC</text>
+              <circle class="k-fc" cx="272" cy="224" r="4"/><text class="il" x="282" y="228">Forecast BPB</text>
+
+              <path class="iarrow" d="M534 88H589" marker-end="url(#id-head)"/>
+
+              <circle class="ibadge" cx="601" cy="22" r="9"/><text class="inum" x="601" y="26" text-anchor="middle">2</text>
+              <text class="il" x="617" y="26">Train once</text>
+              <rect class="ibox" x="592" y="42" width="280" height="92" rx="8"/>
+              <text class="ih" x="608" y="68">One short pass on day t</text>
+              <text x="608" y="88">May mix in replayed older text</text>
+              <text x="608" y="116">No extra epochs, no peeking ahead</text>
+              <rect class="ibox" x="592" y="154" width="280" height="92" rx="8"/>
+              <text class="ih" x="608" y="180">Causal memory</text>
+              <text x="608" y="200">1980–2023 base text</text>
+              <text x="608" y="217">and days up to t − 1</text>
+              <path class="iarrow" d="M732 152V137" marker-end="url(#id-head)"/>
+
+              <path class="iarrow" d="M874 88H902V144H929" marker-end="url(#id-head)"/>
+
+              <circle class="ibadge" cx="941" cy="66" r="9"/><text class="inum" x="941" y="70" text-anchor="middle">3</text>
+              <text class="il" x="957" y="70">Move on</text>
+              <rect class="ibox" x="932" y="86" width="172" height="116" rx="8"/>
+              <text class="ih" x="948" y="116">Model, day t</text>
+              <text x="948" y="140">Older text re-scored</text>
+              <text x="948" y="157">every two weeks</text>
+              <circle class="k-ret" cx="952" cy="180" r="4"/><text class="il" x="962" y="184">Retention BPB</text>
+
+              <path class="iarrow" d="M1018 204V272Q1018 280 1010 280H112Q104 280 104 272V205" marker-end="url(#id-head)"/>
+              <text class="il" x="561" y="270" text-anchor="middle">Next day: repeat 726 times, always forward</text>
+            </svg>
+          </div>
+        </figure>
+
+        <dl class="defs">
+          <div class="def"><dt><span class="def-dot" style="background:var(--c1);"></span>Forward BPB</dt><dd>How well the model compresses today's unseen text before it trains on it.</dd></div>
+          <div class="def"><dt><span class="def-dot" style="background:var(--c2);"></span>Adaptation BPB</dt><dd>Not scored on this track: the model gets one short pass per day and moves on.</dd></div>
+          <div class="def"><dt><span class="def-dot" style="background:var(--c3);"></span>Retention BPB</dt><dd>Earlier text re-scored every two weeks: how much old knowledge survives.</dd></div>
+          <div class="def"><dt><span class="def-dot" style="background:var(--c4);"></span>Shock window</dt><dd>Forward BPB on only the 44 days around the yen carry unwind, the US election, DeepSeek and the tariffs.</dd></div>
+          <div class="def"><dt><span class="def-dot" style="background:var(--c3);"></span>Crisis retention</dt><dd>The final model re-scored on four crisis days from 2024 and 2025.</dd></div>
+          <div class="def"><dt><span class="def-dot" style="background:var(--c5);"></span>Forecast probe</dt><dd>Compression of new prediction-market, filing and policy text before training on that day.</dd></div>
+        </dl>
+        <p class="def-foot">
+          <strong>BPB is bits per byte</strong>: how many bits the model needs to encode one byte of text, so lower is always better.
+          The ranking score, <strong>CL-BPB</strong>, is 50% Forward and 50% Retention on this track.
         </p>
-        <div class="formula-bar">
-          <span class="seq"><b>base 1980–2023</b><i>→</i><b>2024-01-01</b><i>→</i>…<i>→</i><b>2025-12-31</b><em>score each day, then train on it</em></span>
-          <span class="eq">CL-BPB = 0.50·Fwd + 0.50·Ret</span>
-        </div>
         <div class="kpi-grid" id="daily-kpi-grid"></div>
       </section>
 
@@ -1226,13 +1539,13 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         <div class="sec-head">
           <div>
             <h2 class="sec-title">Daily timeline</h2>
-            <p class="sec-subtitle">Raw daily values are noisy; the 7-day mean is on by default. Shaded bands are shock windows.</p>
+            <p class="sec-subtitle">Shown as a 7-day mean because single days are noisy. Shaded bands are shock windows. Lower is better.</p>
           </div>
         </div>
         <div class="card">
           <div class="toolbar">
             <div class="seg" id="daily-metric-tabs" role="tablist" aria-label="Daily metric">
-              <button class="pill-btn active" data-metric="forward_bpb" onclick="setHfMetric('daily', 'forward_bpb', this)">Prequential</button>
+              <button class="pill-btn active" data-metric="forward_bpb" onclick="setHfMetric('daily', 'forward_bpb', this)">Forward</button>
               <button class="pill-btn" data-metric="forecast_bpb" onclick="setHfMetric('daily', 'forecast_bpb', this)">Forecast</button>
               <button class="pill-btn" data-metric="retention_bpb" onclick="setHfMetric('daily', 'retention_bpb', this)">Retention</button>
               <button class="pill-btn" data-metric="base_drift" onclick="setHfMetric('daily', 'base_drift', this)">Base drift</button>
@@ -1249,7 +1562,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
 
           <div id="daily-picker" class="picker-panel hidden">
             <div class="picker-head">
-              <input id="daily-picker-search" class="ctrl" type="text" placeholder="Filter runs, e.g. ema_log_replay, large, r75" oninput="renderHfPicker('daily')" style="flex:1;min-width:240px;" />
+              <input id="daily-picker-search" class="ctrl" type="text" placeholder="Filter runs, e.g. 560M, recency, 75% replay" oninput="renderHfPicker('daily')" style="flex:1;min-width:240px;" />
               <span class="ctl-label">Up to 8 runs</span>
             </div>
             <div id="daily-picker-list" class="picker-list"></div>
@@ -1264,18 +1577,25 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         <div class="sec-head">
           <div>
             <h2 class="sec-title">Leaderboard<span class="count" id="daily-lb-total">0</span></h2>
-            <p class="sec-subtitle">One-pass runs have no adaptation score (<code>prequential_only=True</code>). Click a row for details. Lower BPB is better.</p>
+            <p class="sec-subtitle">
+              Click a header to sort, or a row for its full settings, curves and receipt ID. ΔForget is how much worse the final model is on
+              1980–2023 text than when the stream began.
+            </p>
           </div>
         </div>
+        <details class="disclose">
+          <summary>What the strategy names mean</summary>
+          <dl class="strategy-key"></dl>
+        </details>
         <div class="card">
           <div class="toolbar">
             <div class="seg" id="daily-lb-filters">
               <button class="pill-btn active" data-filter="all" onclick="setHfLbFilter('daily', 'all', this)">All</button>
-              <button class="pill-btn" data-filter="small" onclick="setHfLbFilter('daily', 'small', this)">small</button>
-              <button class="pill-btn" data-filter="medium" onclick="setHfLbFilter('daily', 'medium', this)">medium</button>
-              <button class="pill-btn" data-filter="large" onclick="setHfLbFilter('daily', 'large', this)">large</button>
+              <button class="pill-btn" data-filter="small" onclick="setHfLbFilter('daily', 'small', this)">88M</button>
+              <button class="pill-btn" data-filter="medium" onclick="setHfLbFilter('daily', 'medium', this)">308M</button>
+              <button class="pill-btn" data-filter="large" onclick="setHfLbFilter('daily', 'large', this)">560M</button>
               <button class="pill-btn" data-filter="arch_v2" onclick="setHfLbFilter('daily', 'arch_v2', this)">Arch v2</button>
-              <button class="pill-btn" data-filter="pos_transfer" onclick="setHfLbFilter('daily', 'pos_transfer', this)">ΔForget ≤ 0</button>
+              <button class="pill-btn" data-filter="pos_transfer" onclick="setHfLbFilter('daily', 'pos_transfer', this)">No forgetting</button>
             </div>
             <div class="ctl-row">
               <input id="daily-lb-search" class="ctrl" type="text" placeholder="Search runs" oninput="renderHfLeaderboard('daily')" style="min-width:200px;" />
@@ -1290,11 +1610,11 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
               <thead>
                 <tr>
                   <th onclick="sortHfLb('daily', 'rank')">#<span id="daily-sort-rank">▲</span></th>
-                  <th onclick="sortHfLb('daily', 'run_name')">Run<span id="daily-sort-run_name"></span></th>
-                  <th onclick="sortHfLb('daily', 'model_preset')">Model<span id="daily-sort-model_preset"></span></th>
                   <th onclick="sortHfLb('daily', 'strategy')">Strategy<span id="daily-sort-strategy"></span></th>
+                  <th onclick="sortHfLb('daily', 'model_preset')">Size<span id="daily-sort-model_preset"></span></th>
+                  <th onclick="sortHfLb('daily', 'run_name')">Settings<span id="daily-sort-run_name"></span></th>
                   <th class="r" onclick="sortHfLb('daily', 'cl_bpb')">CL-BPB<span id="daily-sort-cl_bpb"></span></th>
-                  <th class="r" onclick="sortHfLb('daily', 'mean_forward_bpb')">Preq fwd<span id="daily-sort-mean_forward_bpb"></span></th>
+                  <th class="r" onclick="sortHfLb('daily', 'mean_forward_bpb')">Fwd<span id="daily-sort-mean_forward_bpb"></span></th>
                   <th class="r" onclick="sortHfLb('daily', 'mean_adaptation_bpb')">Adapt<span id="daily-sort-mean_adaptation_bpb"></span></th>
                   <th class="r" onclick="sortHfLb('daily', 'mean_retention_bpb')">Ret<span id="daily-sort-mean_retention_bpb"></span></th>
                   <th class="r" onclick="sortHfLb('daily', 'shock_window_bpb')">Shock<span id="daily-sort-shock_window_bpb"></span></th>
@@ -1314,10 +1634,11 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         <div class="sec-head">
           <div>
             <h2 class="sec-title">Daily corpus</h2>
-            <p class="sec-subtitle">Every day is capped at 262K train and 65K eval BPE tokens. Forecast probes come from Polymarket and SEC EDGAR among others.</p>
+            <p class="sec-subtitle">Every day has the same token budget, so a busy news day cannot dominate training.</p>
           </div>
           <span id="daily-archive-badge" class="status ok">live audit</span>
         </div>
+        <div class="meta-bar" id="daily-hero-badges"></div>
         <div class="grid-2">
           <div class="card">
             <h3 class="h3">Shock windows and crisis probes</h3>
@@ -1340,7 +1661,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
 
   <div id="tooltip" class="tooltip-box" role="status" aria-live="polite"></div>
 
-  <script id="cl-dashboard-data" type="application/json" data-src="./data.json?v=5ce25e6231"></script>
+  <script id="cl-dashboard-data" type="application/json" data-src="./data.json?v=3b986308fb"></script>
   <script>
     let DATA = {};
     let ALL_RUNS = [];
@@ -1530,8 +1851,126 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       return n.toExponential().replace(/\.0+e/, 'e');
     }
 
-    function shortRun(name) {
-      return String(name || '').replace(/^(10b-cl|shock-cl-weekly|stream-cl-daily)-/, '');
+    /* ---------------- Human-readable run names ----------------
+       Raw receipt IDs (run_name) appear only in the leaderboard drawer and in hover titles. */
+    const STRATEGIES = {
+      naive: ['Naive Online', 'Trains on the new period only. This is the baseline.'],
+      ewc: ['EWC', 'Penalizes changes to the weights that mattered most for earlier text.'],
+      replay: ['Uniform Replay', 'Mixes in older text, drawn evenly from everything seen so far.'],
+      log_replay: ['Recency Replay', 'Replays recent periods more often than distant ones.'],
+      ema_replay: ['EMA + Replay', 'Uniform replay, scored on a slow running average of the weights (EMA).'],
+      ema_log_replay: ['EMA + Recency Replay', 'Recency replay, scored on a slow running average of the weights.'],
+      ema_size_log_replay: ['Volume + Recency + EMA', 'Replays larger and more recent periods more often, scored on averaged weights.'],
+      ema_adaptive_replay: ['Adaptive Replay + EMA', 'Replays the periods the model is forgetting fastest, scored on averaged weights.']
+    };
+
+    function humanStrategy(s) {
+      if (STRATEGIES[s]) return STRATEGIES[s][0];
+      const words = String(s || 'Unknown').replace(/_/g, ' ').replace(/\b(ema|ewc)\b/gi, m => m.toUpperCase());
+      return words.charAt(0).toUpperCase() + words.slice(1);
+    }
+
+    function humanSize(r) {
+      const n = Number(r && r.num_parameters);
+      if (!Number.isFinite(n) || n <= 0) return String((r && r.model_preset) || '');
+      return n >= 1e9 ? (n / 1e9).toFixed(1) + 'B' : Math.round(n / 1e6) + 'M';
+    }
+
+    function fmtPct(v) {
+      return Number((Number(v) * 100).toFixed(1)) + '%';
+    }
+
+    // Analytics refs are compact and carry no track, so resolve them back to the full receipt.
+    function fullRun(r) {
+      if (!r || r.hyperparams) return r;
+      return RUN_MAP[r.run_name] || WEEKLY_MAP[r.run_name] || DAILY_MAP[r.run_name] || r;
+    }
+
+    function isDoubleHorizon(r) {
+      return String((fullRun(r) || {}).track || '').toLowerCase() === '10b-cl-2x';
+    }
+
+    // Matched groups ignore run length, so reject any that compare a 2× horizon run with a 1× run.
+    function sameHorizon(group) {
+      const runs = group.points.flatMap(p => p.run_names || [p.rep.run_name]).map(n => RUN_MAP[n]).filter(Boolean);
+      return new Set(runs.map(r => r.track)).size <= 1;
+    }
+
+    // Settings in the order a reader would use to tell two similar runs apart.
+    function runFacets(r) {
+      const full = fullRun(r);
+      const hp = full.hyperparams || full;
+      return [
+        full.optimizer === 'adamw' ? 'AdamW' : 'Muon',
+        hp.replay_ratio > 0 ? `${fmtPct(hp.replay_ratio)} replay` : '',
+        hp.ema_decay > 0 ? `EMA ${hp.ema_decay}` : '',
+        `LR ${fmtSci(hp.anchor_lr)}`,
+        `base LR ${fmtSci(hp.base_lr)}`,
+        hp.ewc_lambda > 0 ? `λ ${hp.ewc_lambda}` : '',
+        hp.muon_wd > 0 ? `weight decay ${hp.muon_wd}` : '',
+        `${hp.anchor_schedule} schedule`,
+        hp.mixed_batch ? 'mixed batches' : '',
+        hp.muon_bf16_ns ? 'BF16 Muon' : '',
+        `seed ${full.seed}`
+      ];
+    }
+
+    /* Label a set of runs shown together. Runs that would read the same get only the settings
+       that differ between them, e.g. "560M · EMA + Recency Replay (75% replay)". */
+    function humanRunLabels(runs) {
+      const list = runs.filter(Boolean);
+      const base = list.map(r => `${humanSize(r)} · ${humanStrategy(r.strategy)}`);
+      const groups = {};
+      base.forEach((b, i) => { (groups[b] = groups[b] || []).push(i); });
+      const out = {};
+      for (const [label, idxs] of Object.entries(groups)) {
+        const quals = idxs.map(i => (isDoubleHorizon(list[i]) ? ['2× horizon'] : []));
+        const isV1 = idxs.map(i => {
+          const full = fullRun(list[i]);
+          return !(full.hyperparams || full).arch_v2;
+        });
+        if (new Set(isV1).size > 1) isV1.forEach((v1, k) => { if (v1) quals[k].push('Arch v1'); });
+        const distinct = () => new Set(quals.map(q => q.join('|'))).size === idxs.length;
+        if (!distinct()) {
+          const facets = idxs.map(i => runFacets(list[i]));
+          for (let f = 0; f < facets[0].length && !distinct(); f++) {
+            if (new Set(facets.map(x => x[f])).size < 2) continue;
+            facets.forEach((x, k) => { if (x[f]) quals[k].push(x[f]); });
+          }
+        }
+        idxs.forEach((i, k) => {
+          out[list[i].run_name] = quals[k].length ? `${label} (${quals[k].join(', ')})` : label;
+        });
+      }
+      return out;
+    }
+
+    function humanRunLabel(r, peers) {
+      return r ? humanRunLabels(peers || [r])[r.run_name] : '—';
+    }
+
+    // One-line settings summary for the leaderboard and run pickers.
+    function runSettings(r) {
+      const hp = r.hyperparams;
+      const annual = (r.track_group || 'annual') === 'annual';
+      return [
+        annual ? `base LR ${fmtSci(hp.base_lr)}` : '',
+        hp.replay_ratio > 0 ? `${fmtPct(hp.replay_ratio)} replay` : '',
+        `LR ${fmtSci(hp.anchor_lr)}`,
+        hp.ema_decay > 0 ? `EMA ${hp.ema_decay}` : '',
+        hp.ewc_lambda > 0 ? `λ ${hp.ewc_lambda}` : '',
+        r.optimizer === 'adamw' ? 'AdamW' : '',
+        r.seed !== 42 ? `seed ${r.seed}` : ''
+      ].filter(Boolean).join(', ');
+    }
+
+    function runSearchText(r) {
+      return `${r.run_name} ${r.strategy} ${humanRunLabel(r)} ${runSettings(r)} ${r.model_preset} ${r.optimizer} ${r.git_commit}`.toLowerCase();
+    }
+
+    function renderStrategyKeys() {
+      const html = Object.values(STRATEGIES).map(([name, text]) => `<div><dt>${esc(name)}</dt><dd>${esc(text)}</dd></div>`).join('');
+      document.querySelectorAll('.strategy-key').forEach(el => { el.innerHTML = html; });
     }
 
     function fmtOptBpb(v, dec = 4) {
@@ -1601,23 +2040,17 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
     }
 
     function canaryItem(ok, count) {
-      return `<span class="${ok ? 'ok' : 'warn'}"><span class="v">${ok ? 0 : count} canary violations</span></span>`;
+      return `<span class="${ok ? 'ok' : 'warn'}"><span class="v">${ok ? 'no leakage found' : `${count} leakage violations`}</span></span>`;
     }
 
-    function kpiCell(label, value, sub) {
-      return `<div class="kpi-card"><div class="kpi-label">${label}</div><div class="kpi-value">${value}</div><div class="kpi-sub">${sub}</div></div>`;
-    }
-
-    function fmtMin(sec) {
-      return (Number(sec) / 60).toFixed(1) + ' min';
+    // One label, one number, one plain line. The receipt behind a number is available on hover only.
+    function kpiCell(label, value, sub, run) {
+      const title = run ? ` title="Receipt: ${esc(run.run_name)}"` : '';
+      return `<div class="kpi-card"${title}><div class="kpi-label">${label}</div><div class="kpi-value">${value}</div><div class="kpi-sub">${sub}</div></div>`;
     }
 
     function signCls(v) {
       return Number(v) <= 0 ? 'pos' : '';
-    }
-
-    function presetLabel(o) {
-      return esc(o.model_preset) + (o.arch_v2 ? '-v2' : '');
     }
 
     function renderOverview() {
@@ -1632,47 +2065,142 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       document.getElementById('lb-total-badge').textContent = String(k.total_runs || 0);
 
       document.getElementById('hero-badges').innerHTML = [
-        metaItem('runs', String(k.total_runs || 0)),
+        metaItem('track', '10b-cl'),
         metaItem('gpu-node hours', (k.total_compute_hours || 0).toFixed(1)),
         canaryItem(canaryOk, ARCHIVE.violations_count || 0),
-        metaItem('sha', esc(shas)),
+        metaItem('data sha', esc(shas)),
       ].join('');
 
       const bo = k.best_overall;
       const bm = k.best_medium;
       const bs = k.best_small;
-      const nm = k.naive_medium;
-      const ns = k.naive_small;
-      const nl = k.naive_large;
       const bp = k.by_preset || {};
-
-      let medSub = 'No medium runs yet';
-      if (bm) {
-        let cmp = '';
-        if (nl && bm.cl_bpb < nl.cl_bpb) {
-          cmp = `Beats ${nl.params_m.toFixed(0)}M naive (<span class="mono">${nl.cl_bpb.toFixed(4)}</span>) with ${(nl.num_parameters / bm.num_parameters).toFixed(2)}× fewer params`;
-        } else if (nl) {
-          cmp = `${nl.params_m.toFixed(0)}M naive: <span class="mono">${nl.cl_bpb.toFixed(4)}</span>`;
-        } else if (nm) {
-          cmp = `<span class="mono">${fmtSign(bm.cl_bpb - nm.cl_bpb)}</span> vs medium naive`;
-        }
-        medSub = `<code>${esc(bm.strategy)}</code>, ${fmtMin(bm.train_wall_sec)}${cmp ? '<br>' + cmp : ''}`;
-      }
-      const smSub = bs
-        ? `<code>${esc(bs.strategy)}</code>, ${fmtMin(bs.train_wall_sec)}` +
-          (ns ? `<br><span class="mono">${fmtSign(bs.cl_bpb - ns.cl_bpb)}</span> vs small naive (<span class="mono">${ns.cl_bpb.toFixed(4)}</span>)` : '')
-        : 'No small runs yet';
+      const nSizes = ['small', 'medium', 'large'].filter(p => bp[p]).length;
+      const none = 'No verified runs yet';
 
       document.getElementById('kpi-grid').innerHTML = [
-        kpiCell('Best CL-BPB', bo ? bo.cl_bpb.toFixed(4) : '—',
-          bo ? `${bo.params_m.toFixed(0)}M ${presetLabel(bo)}, <code>${esc(bo.strategy)}</code><br>ΔForget <span class="mono ${signCls(bo.forgetting_delta)}">${fmtSign(bo.forgetting_delta)}</span>, ${fmtMin(bo.train_wall_sec)}` : 'No runs yet'),
-        kpiCell('Best 308M', bm ? bm.cl_bpb.toFixed(4) : '—', medSub),
-        kpiCell('Best 88M', bs ? bs.cl_bpb.toFixed(4) : '—', smSub),
-        kpiCell('Verified runs', String(k.total_runs || 0),
-          `${bp.small || 0} small, ${bp.medium || 0} medium, ${bp.large || 0} large<br>${k.positive_transfer_count || 0} with ΔForget ≤ 0`),
-        kpiCell('Archive tokens', fmtCompactTokens(ARCHIVE.bpe_tokens || 0),
-          `${fmtNum(ARCHIVE.kept_docs)} docs from ${ARCHIVE.source_count || 0} sources<br>BPE vocab ${ARCHIVE.vocab_size || 4096}, fit on ≤2000 text`),
+        kpiCell('Best CL-BPB', bo ? bo.cl_bpb.toFixed(4) : '—', bo ? `${humanSize(bo)} · ${humanStrategy(bo.strategy)}` : none, bo),
+        kpiCell('Best at 308M', bm ? bm.cl_bpb.toFixed(4) : '—', bm ? humanStrategy(bm.strategy) : none, bm),
+        kpiCell('Best at 88M', bs ? bs.cl_bpb.toFixed(4) : '—', bs ? humanStrategy(bs.strategy) : none, bs),
+        kpiCell('Verified runs', String(k.total_runs || 0), `across ${nSizes} model size${nSizes === 1 ? '' : 's'}`),
+        kpiCell('Archive tokens', fmtCompactTokens(ARCHIVE.bpe_tokens || 0), `1980–2026, ${ARCHIVE.source_count || 0} sources`),
       ].join('');
+    }
+
+    /* ---------------- Illustration B: three update speeds ---------------- */
+    // Week or day anchor id ("2020-W10", "2024-08-01") to a fractional year.
+    function anchorYear(id) {
+      const wk = /^(\d{4})-W(\d{2})$/.exec(id || '');
+      if (wk) return Number(wk[1]) + (Number(wk[2]) - 0.5) / 52.2;
+      const d = /^(\d{4})-(\d{2})-(\d{2})$/.exec(id || '');
+      return d ? Number(d[1]) + (Number(d[2]) - 1) / 12 + Number(d[3]) / 366 : null;
+    }
+
+    function renderRegimeIllustration() {
+      const svg = document.getElementById('illus-regimes');
+      const a2 = getHfArchive('weekly'), a3 = getHfArchive('daily');
+      const bestOf = { annual: (ANALYTICS.kpis || {}).best_overall, weekly: getHfAnalytics('weekly').best_overall, daily: getHfAnalytics('daily').best_overall };
+
+      // Piecewise-linear time axis: recent years get more room. Knots are the starts of these years.
+      const knots = [[1980, 200], [2001, 290], [2020, 410], [2024, 600], [2027, 762]];
+      const tx = y => {
+        for (let i = 1; i < knots.length; i++) {
+          const [y0, x0] = knots[i - 1], [y1, x1] = knots[i];
+          if (y <= y1) return x0 + ((y - y0) / (y1 - y0)) * (x1 - x0);
+        }
+        return knots[knots.length - 1][1];
+      };
+      const f = v => v.toFixed(1);
+      const out = [];
+
+      // Header, dated cutoffs and row rules
+      const cols = { volume: 836, recency: 900, ema: 958, replay: 1000 };
+      out.push(`<text class="ih" x="804" y="30">Winning recipe</text>`);
+      out.push(`<text x="${cols.volume}" y="54" text-anchor="middle">Volume</text>`);
+      out.push(`<text x="${cols.recency}" y="54" text-anchor="middle">Recency</text>`);
+      out.push(`<text x="${cols.ema}" y="54" text-anchor="middle">EMA</text>`);
+      out.push(`<text x="${cols.replay}" y="54">Replay share</text>`);
+      [[1980, '1980'], [2001, '2000'], [2020, '2019'], [2024, '2023'], [2027, '2026']].forEach(([y, label]) => {
+        out.push(`<text class="imono" x="${f(tx(y))}" y="54" text-anchor="middle">${label}</text>`);
+        out.push(`<line class="irule" x1="${f(tx(y))}" y1="64" x2="${f(tx(y))}" y2="304"/>`);
+      });
+      [64, 144, 224, 304].forEach(y => out.push(`<line class="irule" x1="16" y1="${y}" x2="1104" y2="${y}"/>`));
+      out.push(`<line class="irule" x1="784" y1="16" x2="784" y2="304"/>`);
+
+      const rows = [
+        { key: 'annual', name: 'Annual', sub: '26 steps, slow drift', cy: 104, from: 2001, to: 2027 },
+        { key: 'weekly', name: 'Weekly', sub: `${a2.num_anchors || 261} steps, sudden shocks`, cy: 184, from: 2020, to: 2025 },
+        { key: 'daily', name: 'Daily', sub: `${a3.num_anchors || 726} steps, one pass`, cy: 264, from: 2024, to: 2026 }
+      ];
+      for (const r of rows) {
+        const top = r.cy + 6, h = 14;
+        const x0 = tx(1980), xs = tx(r.from), xe = tx(r.to);
+        out.push(`<text class="ih" x="16" y="${r.cy - 2}">${r.name}</text><text x="16" y="${r.cy + 17}">${esc(r.sub)}</text>`);
+        out.push(`<rect class="k-base" x="${f(x0)}" y="${top}" width="${f(xs - x0 - 2)}" height="${h}" rx="2"/>`);
+        if (r.key === 'annual') {
+          for (let y = r.from; y < r.to; y++) {
+            out.push(`<rect class="k-fwd" x="${f(tx(y))}" y="${top}" width="${f(tx(y + 1) - tx(y) - 1.6)}" height="${h}" rx="1"/>`);
+          }
+        } else if (r.key === 'weekly') {
+          // Drawn as one tick per four weeks; single weeks would be under one pixel.
+          const n = Math.round((r.to - r.from) * 13), step = (xe - xs) / n;
+          for (let i = 0; i < n; i++) out.push(`<rect class="k-fwd" x="${f(xs + i * step)}" y="${top}" width="${f(step - 1.2)}" height="${h}"/>`);
+        } else {
+          out.push(`<rect class="k-fwd" x="${f(xs)}" y="${top}" width="${f(xe - xs)}" height="${h}"/>`);
+        }
+      }
+
+      // Weekly shock pins
+      const pinNames = { covid_2020: 'COVID-19', ukraine_inflation_2022: 'Ukraine', svb_gpt4_2023: 'SVB', yen_carry_2024: 'Yen carry' };
+      for (const b of a2.shock_bands || []) {
+        const y0 = anchorYear(b.start_id), y1 = anchorYear(b.end_id);
+        if (y0 == null || y1 == null || !pinNames[b.tag]) continue;
+        const x = tx((y0 + y1) / 2);
+        out.push(`<rect class="k-shock" x="${f(x - 1)}" y="172" width="2" height="32"/><circle class="k-shock" cx="${f(x)}" cy="172" r="3.5"/>`);
+        out.push(`<text class="il ihalo" x="${f(x)}" y="162" text-anchor="middle">${pinNames[b.tag]}</text>`);
+      }
+      // Daily forecast probes
+      const fx0 = tx(2024), fx1 = tx(2026);
+      for (let i = 0; i < 14; i++) out.push(`<circle class="k-fc" cx="${f(fx0 + 4 + (i * (fx1 - fx0 - 8)) / 13)}" cy="259" r="2"/>`);
+      out.push(`<text class="il ihalo" x="${f(fx1)}" y="247" text-anchor="end">${a3.forecast_anchor_count || 0} days with forecast probes</text>`);
+
+      // What each winning recipe uses
+      for (const r of rows) {
+        const b = bestOf[r.key];
+        if (!b) {
+          out.push(`<text x="804" y="${r.cy + 4}">No verified runs yet</text>`);
+          continue;
+        }
+        const s = String(b.strategy);
+        const uses = { volume: /size|adaptive|^(ema_)?replay$/.test(s), recency: /log/.test(s), ema: /^ema_/.test(s) };
+        out.push(`<text class="ih" x="804" y="${r.cy - 10}">${esc(humanStrategy(s))}</text>`);
+        for (const c of ['volume', 'recency', 'ema']) {
+          out.push(uses[c]
+            ? `<circle class="ibadge" cx="${cols[c]}" cy="${r.cy + 14}" r="6"/>`
+            : `<circle class="ioff" cx="${cols[c]}" cy="${r.cy + 14}" r="5.5"/>`);
+        }
+        const share = Math.max(0, Math.min(1, Number(b.replay_ratio) || 0));
+        out.push(`<rect class="ioff" x="${cols.replay}" y="${r.cy + 10}" width="56" height="8" rx="2"/>`);
+        if (share > 0) out.push(`<rect class="ibadge" x="${cols.replay}" y="${r.cy + 10}" width="${f(56 * share)}" height="8" rx="2"/>`);
+        out.push(`<text class="il" x="1104" y="${r.cy + 18}" text-anchor="end">${fmtPct(share)}</text>`);
+      }
+
+      // Key
+      out.push(`<rect class="k-base" x="200" y="318" width="14" height="10" rx="2"/><text x="221" y="327">Base training</text>`);
+      out.push(`<rect class="k-fwd" x="324" y="318" width="14" height="10" rx="2"/><text x="345" y="327">Updates in order</text>`);
+      out.push(`<circle class="k-shock" cx="470" cy="323" r="3.5"/><text x="480" y="327">Shock window</text>`);
+      out.push(`<text x="762" y="327" text-anchor="end">Recent years are stretched</text>`);
+      svg.innerHTML = out.join('');
+
+      const winners = ['annual', 'weekly', 'daily'].map(k => bestOf[k]).filter(Boolean);
+      const distinct = new Set(winners.map(b => b.strategy)).size;
+      document.getElementById('regimes-title').textContent = distinct > 1
+        ? 'The winning recipe flips with update frequency'
+        : 'One archive, three update speeds';
+      document.getElementById('regimes-caption').textContent = (distinct === 3
+        ? 'Update once a year, once a week or once a day, and a different strategy wins each time.'
+        : 'Three update speeds, with the best strategy found so far for each.') +
+        ' Filled dots show what the winner uses; EMA means scoring a slow running average of the weights.';
     }
 
     /* ---------------- Section 2: Findings ---------------- */
@@ -1681,133 +2209,85 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const cp = ANALYTICS.controlled_pairs || {};
       const sw = ANALYTICS.sweeps || {};
       const m4 = v => Number(v).toFixed(4);
-      const big = (v, rest) => `<span class="law-big">${v}</span>${rest ? `<span>${rest}</span>` : ''}`;
-      const minBy = (arr, key) => arr.length ? arr.reduce((a, b) => a[key] < b[key] ? a : b) : null;
-
-      // 1. Parameter efficiency
-      const bo = k.best_overall, bm = k.best_medium, nl = k.naive_large, nm = k.naive_medium, bl = k.best_large;
-      let law1 = { title: 'Parameter efficiency', tag: '--model', metric: big('—'), body: 'Needs medium and large receipts.' };
-      if (bm && nl && nm) {
-        const pRatio = (nl.num_parameters / bm.num_parameters).toFixed(2);
-        const tRatio = (nl.train_wall_sec / bm.train_wall_sec).toFixed(2);
-        const mP = bm.params_m.toFixed(0), lP = nl.params_m.toFixed(0);
-        law1 = {
-          title: bm.cl_bpb < nl.cl_bpb ? `${mP}M with the recipe beats ${lP}M naive` : `${mP}M with the recipe vs ${lP}M naive`,
-          tag: '--model',
-          metric: big(`${pRatio}×`, `fewer params, ${tRatio}× faster`),
-          body: `Best ${mP}M run (<code>${esc(bm.strategy)}</code>) scores <code>${m4(bm.cl_bpb)}</code> in ${fmtMin(bm.train_wall_sec)}; ` +
-            `${lP}M <code>naive</code> scores <code>${m4(nl.cl_bpb)}</code> in ${fmtMin(nl.train_wall_sec)}. ` +
-            `Against ${mP}M <code>naive</code> the gain is <strong class="mono">${fmtSign(bm.cl_bpb - nm.cl_bpb)}</strong>, with ΔForget <strong class="mono ${signCls(bm.forgetting_delta)}">${fmtSign(bm.forgetting_delta)}</strong>.` +
-            (bl ? ` At ${bl.params_m.toFixed(0)}M, <code>${esc(bl.strategy)}</code> reaches <strong class="mono">${m4(bl.cl_bpb)}</strong> (${fmtSign(bl.cl_bpb - nl.cl_bpb)} vs large <code>naive</code>).` : '')
-        };
-      }
-
-      // 2. Architecture v2 at matched size
-      const v2Deltas = (cp.v1_vs_v2 || []).map(p => {
-        const f = p.points.find(x => x.variant === false);
-        const t = p.points.find(x => x.variant === true);
-        return (f && t) ? { preset: p.config.model_preset, strat: p.config.strategy, v1: f.cl_bpb_mean, v2: t.cl_bpb_mean, d: t.cl_bpb_mean - f.cl_bpb_mean } : null;
+      const mean = xs => xs.reduce((a, b) => a + b, 0) / xs.length;
+      const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+      // Two-sided comparisons that differ in exactly one setting; `on` is the variant under test.
+      const matched = (pairs, on, off) => (pairs || []).filter(sameHorizon).map(p => {
+        const a = p.points.find(x => x.variant === on), b = p.points.find(x => x.variant === off);
+        return a && b ? { d: a.cl_bpb_mean - b.cl_bpb_mean, speed: b.wall_mean / a.wall_mean } : null;
       }).filter(Boolean);
-      const meanV2Delta = v2Deltas.length ? v2Deltas.reduce((a, b) => a + b.d, 0) / v2Deltas.length : null;
-      const law2 = {
-        title: 'Arch v2 helps at matched size',
-        tag: '--arch-v2',
-        metric: meanV2Delta != null ? big(fmtSign(meanV2Delta), `BPB, mean of ${v2Deltas.length} matched pairs`) : big('—'),
-        body: 'ResFormer value residuals, an <code>x0</code> skip, zero-init output projections and a logit softcap. ' +
-          (v2Deltas.length
-            ? v2Deltas.map(x => `${esc(x.preset)} <code>${esc(x.strat)}</code> <code>${m4(x.v1)} → ${m4(x.v2)}</code>`).join('; ') + '.'
-            : 'No matched v1/v2 pairs yet.')
-      };
+      const bestRun = pred => RUNS.filter(pred).sort((a, b) => a.summary.cl_bpb - b.summary.cl_bpb)[0] || null;
+      const cards = [];
 
-      // 3. BF16 Newton-Schulz and Muon vs AdamW
-      const bfStats = (cp.bf16_ns || []).map(p => {
-        const f = p.points.find(x => x.variant === false);
-        const t = p.points.find(x => x.variant === true);
-        return (f && t) ? { preset: p.config.model_preset, spd: f.wall_mean / t.wall_mean, dBpb: t.cl_bpb_mean - f.cl_bpb_mean, t1: f.wall_mean, t2: t.wall_mean } : null;
-      }).filter(Boolean);
-      let spdTxt = '—';
-      if (bfStats.length) {
-        const lo = Math.min(...bfStats.map(x => x.spd)), hi = Math.max(...bfStats.map(x => x.spd));
-        spdTxt = lo.toFixed(2) === hi.toFixed(2) ? `${lo.toFixed(2)}×` : `${lo.toFixed(2)}–${hi.toFixed(2)}×`;
+      // Smaller model with the recipe vs a larger naive one, at the same number of training steps
+      const nl = fullRun(k.naive_large);
+      const bm = nl && bestRun(r => r.model_preset === 'medium' && r.track === nl.track && r.strategy !== 'naive');
+      if (bm && nl && bm.summary.cl_bpb < nl.summary.cl_bpb) {
+        cards.push({
+          title: 'A good recipe beats a bigger model',
+          big: `${(nl.num_parameters / bm.num_parameters).toFixed(1)}× smaller`,
+          body: `The best ${humanSize(bm)} run scores ${m4(bm.summary.cl_bpb)}; naive training at ${humanSize(nl)} scores ${m4(nl.summary.cl_bpb)} with the same training steps.`
+        });
       }
-      let muonTxt = '';
-      const mp = (cp.muon_vs_adamw || [])[0];
-      if (mp) {
-        const m = mp.points.find(x => x.variant === 'muon');
-        const a = mp.points.find(x => x.variant === 'adamw');
-        if (m && a) {
-          muonTxt = m.cl_bpb_mean < a.cl_bpb_mean
-            ? ` Muon beats AdamW by <strong class="mono">${fmtSign(m.cl_bpb_mean - a.cl_bpb_mean)}</strong> (<code>${m4(m.cl_bpb_mean)}</code> vs <code>${m4(a.cl_bpb_mean)}</code>).`
-            : ` Muon <code>${m4(m.cl_bpb_mean)}</code> vs AdamW <code>${m4(a.cl_bpb_mean)}</code>.`;
-        }
+
+      // Forgetting against the naive run of the same size and horizon
+      const bo = fullRun(k.best_overall);
+      const twin = bo && bestRun(r => r.strategy === 'naive' && r.model_preset === bo.model_preset && r.track === bo.track);
+      if (bo && twin && twin.summary.forgetting_delta > 0 && bo.summary.forgetting_delta < twin.summary.forgetting_delta) {
+        const left = Math.max(0, bo.summary.forgetting_delta);
+        const cut = 1 - left / twin.summary.forgetting_delta;
+        cards.push({
+          title: cut >= 0.9 ? 'The best run barely forgets' : 'The best run forgets less',
+          big: `${Math.round(cut * 100)}% less`,
+          body: `After 26 years the naive ${humanSize(twin)} model is ${m4(twin.summary.forgetting_delta)} BPB worse on 1980–2000 text. The best run is ${left > 0 ? `${m4(left)} worse` : 'no worse at all'}.`
+        });
       }
-      const law3 = {
-        title: 'BF16 Newton–Schulz is faster at equal BPB',
-        tag: '--muon-bf16-ns',
-        metric: big(spdTxt, bfStats.length ? 'faster, ΔBPB ≈ 0' : ''),
-        body: (bfStats.length
-          ? bfStats.map(x => `${esc(x.preset)} <code>${x.t1.toFixed(0)}s → ${x.t2.toFixed(0)}s</code> (ΔBPB <code>${fmtSign(x.dBpb)}</code>)`).join('; ') + '.'
-          : 'No matched FP32/BF16 Newton–Schulz pairs yet.') + muonTxt
-      };
 
-      // 4. LR schedule and U-shaped LR sweeps
-      const schedPts = sw.schedule || [];
-      const schedBy = Object.fromEntries(schedPts.map(p => [p.rep.anchor_schedule, p]));
-      const flat = schedBy.flat, cosine = schedBy.cosine;
-      const bestAlr = minBy((sw.anchor_lr && sw.anchor_lr.primary) || [], 'cl_bpb_mean');
-      const bestBlr = minBy((sw.base_lr && sw.base_lr.v2_points) || [], 'cl_bpb_mean');
-      const law4 = {
-        title: 'Flat anchor LR beats a decaying one',
-        tag: '--anchor-schedule',
-        metric: (flat && cosine) ? big(fmtSign(flat.cl_bpb_mean - cosine.cl_bpb_mean), 'BPB, flat vs cosine') : big('—'),
-        body: (schedPts.length ? schedPts.map(p => `${esc(p.rep.anchor_schedule)} <code>${m4(p.cl_bpb_mean)}</code>`).join(', ') + '. ' : '') +
-          'EMA already smooths the weights, so decaying the LR on top of it damps adaptation a second time. ' +
-          `Both LR sweeps are U-shaped, with minima at anchor_lr <code>${bestAlr ? fmtSci(bestAlr.x) : '—'}</code> (<code>${bestAlr ? m4(bestAlr.cl_bpb_mean) : '—'}</code>) ` +
-          `and base_lr <code>${bestBlr ? fmtSci(bestBlr.x) : '—'}</code> (<code>${bestBlr ? m4(bestBlr.cl_bpb_mean) : '—'}</code>).`
-      };
+      const arch = matched(cp.v1_vs_v2, true, false);
+      if (arch.length && mean(arch.map(x => x.d)) < 0) {
+        cards.push({
+          title: arch.every(x => x.d < 0) ? 'The v2 architecture wins every matched pair' : 'The v2 architecture helps on average',
+          big: `${fmtSign(mean(arch.map(x => x.d)))} BPB`,
+          body: `Average change over ${plural(arch.length, 'pair')} of runs that differ only in architecture.`
+        });
+      }
 
-      // 5. Slow EMA and Muon weight decay
-      const emaPts = (sw.ema_decay && sw.ema_decay.v2_points) || [];
-      const bestEma = minBy(emaPts, 'cl_bpb_mean');
-      const bestWdRun = minBy((sw.muon_wd && sw.muon_wd.nonzero_runs) || [], 'cl_bpb');
-      const law5 = {
-        title: 'Slower EMA improves CL-BPB and retention',
-        tag: '--ema-decay',
-        metric: (emaPts.length >= 2 && bestEma) ? big(`${emaPts[0].x} → ${bestEma.x}`, 'EMA decay') : big('—'),
-        body: ((emaPts.length >= 2 && bestEma)
-          ? `small-v2 sweep: ${emaPts.map(p => `<code>${p.x}</code> ${m4(p.cl_bpb_mean)}`).join(', ')}. Retention BPB reaches <strong class="mono">${m4(bestEma.ret_mean)}</strong>. `
-          : 'Needs an EMA decay sweep. ') +
-          (bestWdRun ? `With decoupled <code>--muon-wd</code> the best run reaches <strong class="mono">${m4(bestWdRun.cl_bpb)}</strong> (${esc(bestWdRun.model_preset)}, wd <code>${bestWdRun.muon_wd}</code>).` : '')
-      };
+      const opt = matched(cp.muon_vs_adamw, 'muon', 'adamw');
+      if (opt.length && mean(opt.map(x => x.d)) < 0) {
+        cards.push({
+          title: 'Muon beats AdamW',
+          big: `${fmtSign(mean(opt.map(x => x.d)))} BPB`,
+          body: `Average change over ${plural(opt.length, 'pair')} of runs that differ only in the optimizer.`
+        });
+      }
 
-      // 6. Replay weighting
-      const slPairs = cp.size_log_vs_ema_replay || [];
-      const slWins = slPairs.filter(p => {
-        const e = p.points.find(x => x.variant === 'ema_replay');
-        const s = p.points.find(x => x.variant === 'ema_size_log_replay');
-        return e && s && s.cl_bpb_mean < e.cl_bpb_mean;
-      }).length;
-      const bySl = RUNS.filter(r => r.strategy === 'ema_size_log_replay').sort((a, b) => a.summary.cl_bpb - b.summary.cl_bpb)[0];
-      const byAd = RUNS.filter(r => r.strategy === 'ema_adaptive_replay').sort((a, b) => a.summary.cl_bpb - b.summary.cl_bpb)[0];
-      const law6 = {
-        title: 'Replay weighted by volume and recency',
-        tag: '--strategy',
-        metric: big(`${slWins}/${slPairs.length}`, 'matched wins over ema_replay'),
-        body: '<code>ema_size_log_replay</code> weights each past year by its token count times a recency term, so the large recent years are not starved as they are under <code>log_replay</code>. ' +
-          (bySl ? `Its best run scores <strong class="mono">${m4(bySl.summary.cl_bpb)}</strong>${bo && bySl.run_name === bo.run_name ? ', the best on this track' : ''}. ` : '') +
-          (byAd ? `<code>ema_adaptive_replay</code> sets replay weights from causal train-loss drift probes and reaches <strong class="mono">${m4(byAd.summary.cl_bpb)}</strong> on ${esc(byAd.model_preset)} (ΔForget <strong class="mono ${signCls(byAd.summary.forgetting_delta)}">${fmtSign(byAd.summary.forgetting_delta)}</strong>).` : '')
-      };
+      const bf = matched(cp.bf16_ns, true, false);
+      if (bf.length) {
+        const lo = Math.min(...bf.map(x => x.speed)).toFixed(1), hi = Math.max(...bf.map(x => x.speed)).toFixed(1);
+        cards.push({
+          title: 'Half-precision Muon saves time, not quality',
+          big: `${lo === hi ? lo : `${lo}–${hi}`}× faster`,
+          body: `Running the optimizer's matrix step in BF16 moves the score by at most ${m4(Math.max(...bf.map(x => Math.abs(x.d))))} BPB.`
+        });
+      }
 
-      document.getElementById('laws-grid').innerHTML = [law1, law2, law3, law4, law5, law6].map(c => `
-        <article class="law-card">
-          <div class="law-top">
-            <h3 class="law-title">${c.title}</h3>
-            <span class="law-tag">${esc(c.tag)}</span>
-          </div>
-          <div class="law-metric-box">${c.metric}</div>
-          <p class="law-body">${c.body}</p>
-        </article>
-      `).join('');
+      const sched = Object.fromEntries((sw.schedule || []).map(p => [p.rep.anchor_schedule, p]));
+      if (sched.flat && sched.cosine && sched.flat.cl_bpb_mean < sched.cosine.cl_bpb_mean) {
+        cards.push({
+          title: 'Keep the learning rate constant',
+          big: `${fmtSign(sched.flat.cl_bpb_mean - sched.cosine.cl_bpb_mean)} BPB`,
+          body: 'A constant rate within each year against cosine decay, with everything else fixed.'
+        });
+      }
+
+      document.getElementById('laws-grid').innerHTML = cards.length
+        ? cards.map(c => `
+          <article class="law-card">
+            <h4 class="law-title">${c.title}</h4>
+            <div class="law-big">${c.big}</div>
+            <p class="law-body">${c.body}</p>
+          </article>`).join('')
+        : '<article class="law-card"><p class="law-body">Takeaways appear once matched pairs of runs are verified.</p></article>';
     }
 
     /* ---------------- Section 3: 26-Year Trajectory Explorer ---------------- */
@@ -1871,21 +2351,33 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       document.getElementById('sec-trajectory').scrollIntoView({ behavior: 'smooth' });
     }
 
+    function pickerItem(r, sel) {
+      return `<div class="picker-item ${sel ? 'selected' : ''}" data-run="${esc(r.run_name)}" title="${esc(r.run_name)}">
+          <input type="checkbox" ${sel ? 'checked' : ''} tabindex="-1" style="pointer-events:none;" />
+          <span class="pk-name">${esc(humanRunLabel(r))}<span class="muted">${esc(runSettings(r))}</span></span>
+          <span class="mono muted">${r.summary.cl_bpb.toFixed(4)}</span>
+        </div>`;
+    }
+
+    // Legend chip shared by all three tracks: readable name and score, click to remove.
+    function legendChips(active) {
+      const labels = humanRunLabels(active.map(a => a.run));
+      return active.map(({ run, color }) => `
+        <button type="button" class="legend-chip" data-run="${esc(run.run_name)}" title="Click to remove. Receipt: ${esc(run.run_name)}">
+          <span class="tt-dot" style="background:${color};"></span>
+          <span>${esc(labels[run.run_name])} · <span class="v">${run.summary.cl_bpb.toFixed(4)}</span></span>
+          <span class="x" aria-hidden="true">×</span>
+        </button>
+      `).join('');
+    }
+
     function renderRunPicker() {
       document.getElementById('traj-count').textContent = String(state.trajRuns.length);
       const q = (document.getElementById('picker-search').value || '').trim().toLowerCase();
       const box = document.getElementById('picker-list');
       if (!box) return;
-      const filtered = RUNS.filter(r => !q || r.run_name.toLowerCase().includes(q) || r.strategy.toLowerCase().includes(q) || r.model_preset.toLowerCase().includes(q));
-      box.innerHTML = filtered.map(r => {
-        const sel = state.trajRuns.includes(r.run_name);
-        return `<div class="picker-item ${sel ? 'selected' : ''}" data-run="${esc(r.run_name)}">
-          <input type="checkbox" ${sel ? 'checked' : ''} tabindex="-1" style="pointer-events:none;" />
-          <span class="mono pk-rank">#${r.rank}</span>
-          <span class="mono" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;" title="${esc(r.run_name)}">${esc(shortRun(r.run_name))}</span>
-          <span class="mono" style="color:var(--muted);">${r.summary.cl_bpb.toFixed(4)}</span>
-        </div>`;
-      }).join('');
+      const filtered = RUNS.filter(r => !q || runSearchText(r).includes(q));
+      box.innerHTML = filtered.map(r => pickerItem(r, state.trajRuns.includes(r.run_name))).join('');
       box.querySelectorAll('.picker-item').forEach(el => {
         el.onclick = () => toggleTrajRun(el.dataset.run);
       });
@@ -1928,10 +2420,10 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const sy = v => padT + (1 - (v - yMin) / Math.max(1e-9, yMax - yMin)) * ph;
 
       const yCaption = {
-        forward_bpb: 'Forward BPB on the unseen year',
-        adaptation_bpb: 'Adaptation BPB after training on the year',
-        retention_bpb: 'Retention BPB on earlier anchors',
-        base_drift: 'Base-era BPB minus its value after base pretraining'
+        forward_bpb: 'Forward BPB: the unseen year, before training on it',
+        adaptation_bpb: 'Adaptation BPB: the same year, after training on it',
+        retention_bpb: 'Retention BPB: all earlier years',
+        base_drift: 'Base drift: how much worse 1980–2000 text scores than right after base training'
       };
       const out = [];
       out.push(`<text x="${padL}" y="${padT - 14}" fill="var(--muted)" font-size="11">${yCaption[state.trajMetric]}</text>`);
@@ -1947,7 +2439,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         if (y0 >= padT && y0 <= H - padB) {
           out.push(`<rect x="${padL}" y="${y0.toFixed(1)}" width="${pw}" height="${Math.max(0, H - padB - y0).toFixed(1)}" fill="var(--pos)" fill-opacity="0.05"/>`);
           out.push(`<line x1="${padL}" y1="${y0.toFixed(1)}" x2="${W - padR}" y2="${y0.toFixed(1)}" stroke="var(--pos)" stroke-width="1" stroke-dasharray="4,3"/>`);
-          out.push(`<text x="${W - padR - 4}" y="${(y0 + 14).toFixed(1)}" text-anchor="end" fill="var(--pos)" font-size="10.5" class="mono">Δ ≤ 0: positive backward transfer</text>`);
+          out.push(`<text x="${W - padR - 4}" y="${(y0 + 14).toFixed(1)}" text-anchor="end" fill="var(--pos)" font-size="10.5">Below zero: nothing was forgotten</text>`);
         }
       }
 
@@ -1980,6 +2472,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       out.push(`<rect id="traj-hit" x="${padL}" y="${padT}" width="${pw}" height="${ph}" fill="transparent" style="cursor:crosshair;"/>`);
       svg.innerHTML = out.join('');
 
+      const labels = humanRunLabels(active.map(a => a.run));
       const hit = document.getElementById('traj-hit');
       const ch = document.getElementById('traj-crosshair');
       const dots = document.getElementById('traj-dots');
@@ -2012,9 +2505,9 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         const ttHtml = `<div class="tt-title">${yr} <span class="muted">${metricNames[state.trajMetric]}</span></div>` +
           rows.map(r => `
             <div class="tt-row">
-              <span style="display:flex;align-items:center;gap:6px;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+              <span class="tt-run">
                 <span class="tt-dot" style="background:${r.color};"></span>
-                <span>${esc(shortRun(r.run.run_name))}</span>
+                <span>${esc(labels[r.run.run_name])}</span>
               </span>
               <strong class="mono">${isDrift ? fmtSign(r.v, 4) : r.v.toFixed(4)}</strong>
             </div>
@@ -2027,15 +2520,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         hideTooltip();
       };
 
-      legend.innerHTML = active.map(({ run, color }) => `
-        <button type="button" class="legend-chip" data-run="${esc(run.run_name)}" title="Remove from chart">
-          <span class="tt-dot" style="background:${color};"></span>
-          <span class="mono pk-rank">#${run.rank}</span>
-          <span>${esc(shortRun(run.run_name))}</span>
-          <span class="v">${run.summary.cl_bpb.toFixed(4)}</span>
-          <span class="x" aria-hidden="true">×</span>
-        </button>
-      `).join('');
+      legend.innerHTML = legendChips(active);
       legend.querySelectorAll('.legend-chip').forEach(el => {
         el.onclick = () => toggleTrajRun(el.dataset.run);
       });
@@ -2051,6 +2536,16 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       v1_best: 'var(--c6)',
       v1_naive: 'var(--c8)'
     };
+    const SCALE_SERIES_LABELS = {
+      best_overall: 'Best overall',
+      v2_adaptive: 'Adaptive Replay + EMA',
+      v2_size_log: 'Volume + Recency + EMA, fixed LR and EMA',
+      v2_ema_replay: 'EMA + Replay, default LR',
+      v2_naive: 'Naive Online',
+      v1_best: 'Best replay run (Arch v1)',
+      v1_naive: 'Naive Online (Arch v1)'
+    };
+    const seriesLabel = s => SCALE_SERIES_LABELS[s.id] || s.label;
     const SCALE_METRIC_NAMES = {
       cl_bpb: 'CL-BPB',
       mean_forward_bpb: 'forward BPB',
@@ -2105,12 +2600,12 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
 
       const presetSamples = {};
       for (const p of allPts) presetSamples[p.model_preset] = p.num_parameters;
-      for (const [preset, numP] of Object.entries(presetSamples)) {
+      for (const numP of Object.values(presetSamples)) {
         const xx = sx(numP);
         out.push(`<line x1="${xx.toFixed(1)}" y1="${padT}" x2="${xx.toFixed(1)}" y2="${H - padB}" stroke="var(--chart-grid)"/>`);
-        out.push(`<text x="${xx.toFixed(1)}" y="${H - 26}" text-anchor="middle" fill="var(--text)" font-size="10.5" class="mono">${(numP / 1e6).toFixed(0)}M</text>`);
-        out.push(`<text x="${xx.toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="var(--muted)" font-size="10">${esc(preset)}</text>`);
+        out.push(`<text x="${xx.toFixed(1)}" y="${H - 26}" text-anchor="middle" fill="var(--text)" font-size="11" class="mono">${(numP / 1e6).toFixed(0)}M</text>`);
       }
+      out.push(`<text x="${padL + pw / 2}" y="${H - 8}" text-anchor="middle" fill="var(--muted)" font-size="10.5">model parameters, log scale</text>`);
 
       if (nl && nl[state.scaleMetric] != null) {
         const yRef = sy(nl[state.scaleMetric]);
@@ -2126,7 +2621,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         for (const p of s.points) {
           const cx = sx(p.num_parameters).toFixed(1);
           const cy = sy(p[state.scaleMetric]).toFixed(1);
-          out.push(`<circle class="sc-pt" data-run="${esc(p.run_name)}" data-series="${esc(s.label)}" cx="${cx}" cy="${cy}" r="${s.id === 'best_overall' ? 4.2 : 3.6}" fill="${col}" stroke="var(--bg)" stroke-width="1.5" style="cursor:pointer;"/>`);
+          out.push(`<circle class="sc-pt" data-run="${esc(p.run_name)}" data-series="${esc(seriesLabel(s))}" cx="${cx}" cy="${cy}" r="${s.id === 'best_overall' ? 4.2 : 3.6}" fill="${col}" stroke="var(--bg)" stroke-width="1.5" style="cursor:pointer;"/>`);
         }
       }
       svg.innerHTML = out.join('');
@@ -2138,9 +2633,8 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
           const v = r.summary[state.scaleMetric];
           showTooltip(evt, `
             <div class="tt-title">${esc(el.getAttribute('data-series'))}</div>
-            <div class="mono muted" style="margin-bottom:4px;">${esc(shortRun(r.run_name))}</div>
-            <div class="tt-row"><span>Params</span><strong class="mono">${(r.num_parameters / 1e6).toFixed(1)}M ${esc(r.model_preset)}</strong></div>
-            <div class="tt-row"><span>${esc(mName)}</span><strong class="mono">${v.toFixed(4)}</strong></div>
+            <div class="muted" style="margin-bottom:4px;">${esc(humanRunLabel(r))}</div>
+            ${state.scaleMetric === 'cl_bpb' ? '' : `<div class="tt-row"><span>${esc(mName)}</span><strong class="mono">${v.toFixed(4)}</strong></div>`}
             <div class="tt-row"><span>CL-BPB</span><strong class="mono">${r.summary.cl_bpb.toFixed(4)}</strong></div>
             <div class="tt-row"><span>ΔForget</span><strong class="mono ${signCls(r.summary.forgetting_delta)}">${fmtSign(r.summary.forgetting_delta)}</strong></div>
           `);
@@ -2150,7 +2644,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
 
       legend.innerHTML = series.map(s => {
         const col = SCALE_PALETTE[s.id] || 'var(--c1)';
-        return `<span class="legend-chip static"><span class="sw-line${s.dashed ? ' dashed' : ''}" style="color:${col};"></span><span>${esc(s.label)}</span></span>`;
+        return `<span class="legend-chip static"><span class="sw-line${s.dashed ? ' dashed' : ''}" style="color:${col};"></span><span>${esc(seriesLabel(s))}</span></span>`;
       }).join('');
     }
 
@@ -2240,8 +2734,8 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
           const r = RUN_MAP[rn];
           if (!r) return;
           showTooltip(evt, `
-            <div class="tt-title"><span class="muted">#${r.rank}</span> ${esc(shortRun(r.run_name))}</div>
-            <div class="tt-row"><span>Model</span><strong class="mono">${esc(r.model_preset)} ${r.hyperparams.arch_v2 ? 'v2' : 'v1'}</strong></div>
+            <div class="tt-title">${esc(humanRunLabel(r))}</div>
+            <div class="tt-row"><span>Rank</span><strong class="mono">#${r.rank}</strong></div>
             <div class="tt-row"><span>CL-BPB</span><strong class="mono">${r.summary.cl_bpb.toFixed(4)}</strong></div>
             <div class="tt-row"><span>Wall-clock</span><strong class="mono">${(r.summary.train_wall_sec / 60).toFixed(1)} min</strong></div>
             <div class="tt-row"><span>ΔForget</span><strong class="mono ${signCls(r.summary.forgetting_delta)}">${fmtSign(r.summary.forgetting_delta)}</strong></div>
@@ -2253,11 +2747,11 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       });
 
       legend.innerHTML = `
-        <span class="legend-chip static"><span class="tt-dot" style="background:${SCALE_COLORS.small};"></span>88M small</span>
-        <span class="legend-chip static"><span class="tt-dot" style="background:${SCALE_COLORS.medium};"></span>308M medium</span>
-        <span class="legend-chip static"><span class="tt-dot" style="background:${SCALE_COLORS.large};"></span>560M large</span>
-        <span class="legend-chip static"><span class="glyph">●</span>v1 <span class="glyph">◆</span>v2</span>
-        <span class="legend-chip static"><span class="sw-line dashed" style="color:var(--text-strong);"></span>Pareto front <span class="v">${hull.length}</span></span>
+        <span class="legend-chip static"><span class="tt-dot" style="background:${SCALE_COLORS.small};"></span>88M</span>
+        <span class="legend-chip static"><span class="tt-dot" style="background:${SCALE_COLORS.medium};"></span>308M</span>
+        <span class="legend-chip static"><span class="tt-dot" style="background:${SCALE_COLORS.large};"></span>560M</span>
+        <span class="legend-chip static"><span class="glyph">●</span>Arch v1 <span class="glyph">◆</span>Arch v2</span>
+        <span class="legend-chip static"><span class="sw-line dashed" style="color:var(--text-strong);"></span>Best score for the time spent</span>
       `;
     }
 
@@ -2354,12 +2848,11 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         const p = sorted[Number(el.dataset.pi)];
         el.onmousemove = evt => {
           showTooltip(evt, `
-            <div class="tt-title">${esc(s.label)} <span class="muted">x = ${esc(xFormat(p.x))}</span></div>
-            <div class="mono muted" style="margin-bottom:4px;">${esc(shortRun(p.rep.run_name))}</div>
+            <div class="tt-title">${esc(s.label)} <span class="muted">at ${esc(xFormat(p.x))}</span></div>
             <div class="tt-row"><span>CL-BPB</span><strong class="mono">${p.cl_bpb_mean.toFixed(4)}${p.n > 1 ? ` ± ${p.cl_bpb_std.toFixed(4)} (n=${p.n})` : ''}</strong></div>
             <div class="tt-row"><span>Fwd / Adapt / Ret</span><strong class="mono">${p.fwd_mean.toFixed(4)} / ${p.adapt_mean.toFixed(4)} / ${p.ret_mean.toFixed(4)}</strong></div>
             <div class="tt-row"><span>ΔForget</span><strong class="mono ${signCls(p.forget_mean)}">${fmtSign(p.forget_mean)}</strong></div>
-            <div class="tt-row"><span>Config</span><span class="mono">ema=${p.rep.ema_decay} wd=${p.rep.muon_wd}</span></div>
+            <div class="tt-row"><span>EMA decay, weight decay</span><strong class="mono">${p.rep.ema_decay}, ${p.rep.muon_wd}</strong></div>
           `);
         };
         el.onmouseleave = hideTooltip;
@@ -2424,7 +2917,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       return `<div class="table-wrap"><table class="lb static">
         <thead><tr><th>Configuration</th><th class="r">CL-BPB</th><th class="r">Fwd</th><th class="r">Adapt</th><th class="r">Ret</th><th class="r">ΔForget</th><th class="r">Time</th></tr></thead>
         <tbody>${rows.map(r => `<tr>
-          <td><span class="strong">${esc(r.label)}</span><span class="opt mono">${esc(r.note || '')}</span></td>
+          <td><span class="strong">${esc(r.label)}</span><span class="opt">${esc(r.note || '')}</span></td>
           <td class="mono r strong">${r.cl_bpb.toFixed(4)}</td>
           <td class="mono r">${r.fwd.toFixed(4)}</td>
           <td class="mono r">${r.adapt != null ? r.adapt.toFixed(4) : '—'}</td>
@@ -2447,83 +2940,89 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const cp = ANALYTICS.controlled_pairs || {};
       const tab = state.sweepTab;
       const ttRow = (k, v) => `<div class="tt-row"><span>${k}</span><strong class="mono">${v}</strong></div>`;
+      const lowest = (pts, fmt) => pts.length
+        ? `Lowest at ${fmt(pts.reduce((a, b) => (a.cl_bpb_mean <= b.cl_bpb_mean ? a : b)).x)}`
+        : 'No runs yet';
 
       if (tab === 'anchor_lr') {
         const prim = (sw.anchor_lr && sw.anchor_lr.primary) || [];
         const sl = (sw.anchor_lr && sw.anchor_lr.size_log) || [];
-        cap.textContent = 'small-v1, flat schedule, mixed batch, base_lr 1.5e-3, EMA 0.92';
+        cap.textContent = '88M, Arch v1. Only the learning rate for the yearly updates changes.';
         const series = [];
-        if (prim.length) series.push({ label: 'small-v1 ema_replay', points: prim });
-        if (sl.length) series.push({ label: 'small-v1 ema_size_log_replay', points: sl });
-        renderLineSweepSvg(svg, series, x => x.toExponential(1), 'CL-BPB vs anchor_lr', 'Minimum at 8e-4; retention degrades from 1e-3 upward');
-        details.innerHTML = renderSweepTable([...prim, ...sl].map(p => sweepRow(`${p.rep.strategy}, alr ${p.x.toExponential(1)}`, shortRun(p.rep.run_name), p)));
+        if (prim.length) series.push({ label: humanStrategy('ema_replay'), points: prim });
+        if (sl.length) series.push({ label: humanStrategy('ema_size_log_replay'), points: sl });
+        renderLineSweepSvg(svg, series, fmtSci, 'CL-BPB by yearly learning rate', lowest(prim, fmtSci));
+        details.innerHTML = renderSweepTable([...prim, ...sl].map(p => sweepRow(humanStrategy(p.rep.strategy), `yearly LR ${fmtSci(p.x)}`, p)));
       } else if (tab === 'base_lr') {
         const pts = (sw.base_lr && sw.base_lr.v2_points) || [];
-        cap.textContent = 'small-v2, ema_size_log_replay, flat schedule, mixed batch, anchor_lr 8e-4';
-        renderLineSweepSvg(svg, [{ label: 'small-v2 ema_size_log_replay', points: pts }], x => x.toExponential(1), 'CL-BPB vs base_lr', 'Minimum at 2.5e-3. Hover a point for its EMA decay and Muon WD.');
-        details.innerHTML = renderSweepTable(pts.map(p => sweepRow(`blr ${p.x.toExponential(1)}`, `ema=${p.rep.ema_decay} wd=${p.rep.muon_wd}`, p)));
+        cap.textContent = `88M, Arch v2, ${humanStrategy('ema_size_log_replay')}. The learning rate for base training changes.`;
+        renderLineSweepSvg(svg, [{ label: humanStrategy('ema_size_log_replay'), points: pts }], fmtSci, 'CL-BPB by base learning rate', `${lowest(pts, fmtSci)}. Hover a point for its EMA and weight decay.`);
+        details.innerHTML = renderSweepTable(pts.map(p => sweepRow(`Base LR ${fmtSci(p.x)}`, `EMA ${p.rep.ema_decay}, weight decay ${p.rep.muon_wd}`, p)));
       } else if (tab === 'ema_decay') {
         const v2p = (sw.ema_decay && sw.ema_decay.v2_points) || [];
         const v1p = (sw.ema_decay && sw.ema_decay.v1_size_log) || [];
-        cap.textContent = 'EMA decay sweep on small-v2 (base_lr 2.5e-3) and small-v1 (base_lr 1.5e-3), anchor_lr 8e-4';
+        cap.textContent = `88M, ${humanStrategy('ema_size_log_replay')}. Higher decay means a slower average of the weights.`;
         const series = [];
-        if (v2p.length) series.push({ label: 'small-v2 ema_size_log_replay', points: v2p });
-        if (v1p.length) series.push({ label: 'small-v1 ema_size_log_replay', points: v1p });
-        renderLineSweepSvg(svg, series, x => x.toFixed(3), 'CL-BPB vs EMA decay', 'Raising EMA decay toward 0.99 lowers CL-BPB and retention BPB together');
-        details.innerHTML = renderSweepTable([...v2p, ...v1p].map(p => sweepRow(`${p.rep.arch_v2 ? 'v2' : 'v1'}, ema ${p.x}`, `blr=${p.rep.base_lr}`, p)));
+        if (v2p.length) series.push({ label: 'Arch v2', points: v2p });
+        if (v1p.length) series.push({ label: 'Arch v1', points: v1p });
+        renderLineSweepSvg(svg, series, x => x.toFixed(3), 'CL-BPB by EMA decay', lowest(v2p.length ? v2p : v1p, x => x.toFixed(3)));
+        details.innerHTML = renderSweepTable([...v2p, ...v1p].map(p => sweepRow(`EMA decay ${p.x}`, `${p.rep.arch_v2 ? 'Arch v2' : 'Arch v1'}, base LR ${fmtSci(p.rep.base_lr)}`, p)));
       } else if (tab === 'schedule') {
         const sc = sw.schedule || [];
         const rr = sw.replay_ratio || [];
         const ewc = sw.ewc_control || [];
-        cap.textContent = 'Anchor LR schedule, replay ratio, and EWC as a negative control';
+        const schedName = { flat: 'Constant', wsd: 'Late decay', cosine: 'Cosine' };
+        cap.textContent = '88M, Arch v1. Learning-rate schedule, share of replayed text, and runs without replay.';
         const bars = [
           ...sc.map(p => ({
-            label: `${p.rep.anchor_schedule}`,
+            label: schedName[p.rep.anchor_schedule] || p.rep.anchor_schedule,
             sublabel: 'schedule',
             val: p.cl_bpb_mean,
             color: p.rep.anchor_schedule === 'flat' ? 'var(--c1)' : 'var(--bar)',
-            tooltip: `<div class="tt-title">Schedule: ${esc(p.rep.anchor_schedule)}</div>${ttRow('CL-BPB', p.cl_bpb_mean.toFixed(4))}${ttRow('Adapt / Ret', `${p.adapt_mean.toFixed(4)} / ${p.ret_mean.toFixed(4)}`)}`
+            tooltip: `<div class="tt-title">${esc(schedName[p.rep.anchor_schedule] || p.rep.anchor_schedule)} schedule</div>${ttRow('CL-BPB', p.cl_bpb_mean.toFixed(4))}${ttRow('Adapt / Ret', `${p.adapt_mean.toFixed(4)} / ${p.ret_mean.toFixed(4)}`)}`
           })),
           ...rr.map(p => ({
-            label: `r=${p.x}`,
-            sublabel: 'replay ratio',
+            label: fmtPct(p.x),
+            sublabel: 'replay',
             val: p.cl_bpb_mean,
             color: 'var(--c2)',
-            tooltip: `<div class="tt-title">Replay ratio ${p.x}</div>${ttRow('CL-BPB', p.cl_bpb_mean.toFixed(4))}${ttRow('ΔForget', fmtSign(p.forget_mean))}`
+            tooltip: `<div class="tt-title">${fmtPct(p.x)} replayed text</div>${ttRow('CL-BPB', p.cl_bpb_mean.toFixed(4))}${ttRow('ΔForget', fmtSign(p.forget_mean))}`
           })),
           ...ewc.map(r => ({
-            label: r.strategy === 'naive' ? 'naive' : `ewc λ=${r.ewc_lambda}`,
-            sublabel: 'control',
+            label: humanStrategy(r.strategy),
+            sublabel: r.strategy === 'naive' ? 'no replay' : `λ ${r.ewc_lambda}`,
             val: r.cl_bpb,
             color: 'var(--neg)',
-            tooltip: `<div class="tt-title">${esc(r.strategy)} (λ=${r.ewc_lambda})</div>${ttRow('CL-BPB', r.cl_bpb.toFixed(4))}${ttRow('ΔForget', fmtSign(r.forgetting_delta))}`
+            tooltip: `<div class="tt-title">${esc(humanStrategy(r.strategy))}${r.ewc_lambda > 0 ? `, λ ${r.ewc_lambda}` : ''}</div>${ttRow('CL-BPB', r.cl_bpb.toFixed(4))}${ttRow('ΔForget', fmtSign(r.forgetting_delta))}`
           }))
         ];
-        renderBarSweepSvg(svg, bars, 'val', it => it.color, 'Schedule, replay ratio and EWC', 'Decaying the anchor LR raises CL-BPB. Diagonal EWC under Muon loses to replay with EMA.', v => v.toFixed(4));
+        renderBarSweepSvg(svg, bars, 'val', it => it.color, 'CL-BPB by schedule, replay share and method', 'Axis does not start at zero', v => v.toFixed(4));
         details.innerHTML = renderSweepTable([
-          ...sc.map(p => sweepRow(`Schedule ${p.rep.anchor_schedule}`, 'ema_log_replay', p)),
-          ...rr.map(p => sweepRow(`Replay ratio ${p.x}`, 'ema_log_replay, wsd', p)),
-          ...ewc.map(r => ({ label: `${r.strategy} (λ=${r.ewc_lambda})`, note: 'small v1', cl_bpb: r.cl_bpb, fwd: r.mean_forward_bpb, adapt: r.mean_adaptation_bpb, ret: r.mean_retention_bpb, forget: r.forgetting_delta, wall: r.train_wall_sec })),
+          ...sc.map(p => sweepRow(`${schedName[p.rep.anchor_schedule] || p.rep.anchor_schedule} schedule`, humanStrategy(p.rep.strategy), p)),
+          ...rr.map(p => sweepRow(`${fmtPct(p.x)} replay`, humanStrategy(p.rep.strategy), p)),
+          ...ewc.map(r => ({ label: humanStrategy(r.strategy), note: r.ewc_lambda > 0 ? `λ ${r.ewc_lambda}` : 'no replay', cl_bpb: r.cl_bpb, fwd: r.mean_forward_bpb, adapt: r.mean_adaptation_bpb, ret: r.mean_retention_bpb, forget: r.forgetting_delta, wall: r.train_wall_sec })),
         ]);
       } else if (tab === 'muon_adamw') {
         const mPairs = cp.muon_vs_adamw || [];
         const bPairs = cp.bf16_ns || [];
-        cap.textContent = 'Optimizer choice and Newton–Schulz precision, matched configs';
+        const optName = v => (v === 'adamw' ? 'AdamW' : 'Muon');
+        const presetSize = Object.fromEntries(RUNS.map(r => [r.model_preset, humanSize(r)]));
+        cap.textContent = 'Neighboring bars differ in one setting: the optimizer, or the precision Muon runs its matrix step in.';
         const bars = [];
         for (const p of mPairs) {
           for (const pt of p.points) {
             bars.push({
-              label: `${pt.variant}`,
-              sublabel: `${p.config.strategy}, ${pt.wall_mean.toFixed(0)}s`,
+              label: optName(pt.variant),
+              sublabel: humanStrategy(p.config.strategy),
               val: pt.cl_bpb_mean,
               color: pt.variant === 'muon' ? 'var(--c1)' : 'var(--c2)',
-              tooltip: `<div class="tt-title">${esc(pt.variant)} <span class="muted">${esc(p.config.strategy)}</span></div>${ttRow('CL-BPB', pt.cl_bpb_mean.toFixed(4))}${ttRow('Time', pt.wall_mean.toFixed(1) + 's')}`
+              tooltip: `<div class="tt-title">${optName(pt.variant)} <span class="muted">${esc(humanStrategy(p.config.strategy))}</span></div>${ttRow('CL-BPB', pt.cl_bpb_mean.toFixed(4))}${ttRow('Time', pt.wall_mean.toFixed(1) + 's')}`
             });
           }
         }
         for (const p of bPairs) {
           for (const pt of p.points) {
-            const nm = `${p.config.model_preset} ${pt.variant ? 'BF16-NS' : 'FP32-NS'}`;
+            const nm = `${presetSize[p.config.model_preset] || p.config.model_preset} ${pt.variant ? 'BF16' : 'FP32'}`;
             bars.push({
               label: nm,
               sublabel: `${pt.wall_mean.toFixed(0)}s`,
@@ -2533,60 +3032,79 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
             });
           }
         }
-        renderBarSweepSvg(svg, bars, 'val', it => it.color, 'Muon vs AdamW, FP32 vs BF16 Newton–Schulz', 'Muon beats AdamW by 0.011 to 0.014 BPB. BF16 Newton–Schulz keeps BPB and cuts wall-clock 33–40%.', v => v.toFixed(4));
+        renderBarSweepSvg(svg, bars, 'val', it => it.color, 'CL-BPB by optimizer and Muon precision', 'Axis does not start at zero. Seconds are training time.', v => v.toFixed(4));
         const rows = [];
         for (const p of [...mPairs, ...bPairs]) {
-          for (const pt of p.points) rows.push(sweepRow(shortRun(pt.rep.run_name), `${pt.rep.optimizer} bf16ns=${pt.rep.muon_bf16_ns}`, pt));
+          for (const pt of p.points) {
+            const opt = pt.rep.optimizer === 'adamw' ? 'AdamW' : `Muon, ${pt.rep.muon_bf16_ns ? 'BF16' : 'FP32'}`;
+            rows.push(sweepRow(`${humanSize(pt.rep)} · ${humanStrategy(pt.rep.strategy)}`, opt, pt));
+          }
         }
         details.innerHTML = renderSweepTable(rows);
       } else if (tab === 'waterfall') {
         const wfS = (sw.waterfall && sw.waterfall.small) || [];
         const wfM = (sw.waterfall && sw.waterfall.medium) || [];
-        cap.textContent = 'Cumulative steps from v1 naive to the full recipe, at 88M and 308M';
-        const mk = (list, sizeLabel) => list.map((r, i) => ({
-          label: r.step_label,
-          sublabel: sizeLabel,
+        cap.textContent = 'From naive training to the best run, at 88M and then 308M.';
+        const longer = [...wfS, ...wfM].some(isDoubleHorizon);
+        // Short names that fit under a bar; the builder's step labels are the keys.
+        const stepNames = {
+          '1. v1 naive': 'Naive', '2. +EMA Replay': 'EMA + replay', '3. +Flat/SizeLog/SlowEMA': 'Tuned replay',
+          '3. v1 Best Tuned': 'Tuned replay', '4. v2 naive': 'v2, naive', '4. v2 +EMA Replay': 'v2 + replay',
+          '5. v2 +EMA Replay': 'v2 + replay', '5. v2 Flagship': 'Best run', '6. v2 Flagship': 'Best run'
+        };
+        const stepName = r => stepNames[r.step_label] || String(r.step_label).replace(/^\d+\.\s*/, '');
+        const mk = list => list.map((r, i) => ({
+          label: stepName(r),
+          sublabel: humanSize(r),
           val: r.cl_bpb,
           color: i === list.length - 1 ? 'var(--accent)' : 'var(--bar)',
-          tooltip: `<div class="tt-title">${sizeLabel} <span class="muted">${esc(r.step_label)}</span></div><div class="mono muted" style="margin-bottom:4px;">${esc(shortRun(r.run_name))}</div>${ttRow('CL-BPB', r.cl_bpb.toFixed(4))}${ttRow('Time', r.train_wall_sec.toFixed(1) + 's')}`
+          tooltip: `<div class="tt-title">${esc(stepName(r))}</div><div class="muted" style="margin-bottom:4px;">${esc(humanRunLabel(r))}</div>${ttRow('CL-BPB', r.cl_bpb.toFixed(4))}${ttRow('Time', r.train_wall_sec.toFixed(1) + 's')}`
         }));
-        const bars = [...mk(wfS, '88M'), ...mk(wfM, '308M')];
-        renderBarSweepSvg(svg, bars, 'val', it => it.color, 'Recipe waterfall', 'Replay with EMA, arch v2, flat LR, slower EMA, then adaptive replay', v => v.toFixed(4));
+        const bars = [...mk(wfS), ...mk(wfM)];
+        renderBarSweepSvg(svg, bars, 'val', it => it.color, 'CL-BPB at each step of the recipe', `Axis does not start at zero. v2 is the newer architecture.${longer ? ' Some v2 runs also train twice as long per year; hover a bar to see which.' : ''}`, v => v.toFixed(4));
         details.innerHTML = renderSweepTable([...wfS, ...wfM].map(r => ({
-          label: `${r.model_preset}, ${r.step_label}`,
-          note: shortRun(r.run_name),
+          label: `${humanSize(r)}, ${stepName(r)}`,
+          note: humanStrategy(r.strategy),
           cl_bpb: r.cl_bpb, fwd: r.mean_forward_bpb, adapt: r.mean_adaptation_bpb, ret: r.mean_retention_bpb, forget: r.forgetting_delta, wall: r.train_wall_sec
         })));
       } else if (tab === 'muon_wd') {
-        const wdSweeps = (sw.muon_wd && sw.muon_wd.controlled_sweeps) || [];
+        const wdSweeps = ((sw.muon_wd && sw.muon_wd.controlled_sweeps) || []).filter(sameHorizon);
         const nz = (sw.muon_wd && sw.muon_wd.nonzero_runs) || [];
-        const ms = cp.multi_seed || [];
+        // Two-point lines clutter the plot; draw the longer sweeps and keep every pair in the table.
+        const longSweeps = wdSweeps.filter(g => g.points.length >= 3);
+        const drawn = longSweeps.length ? longSweeps : wdSweeps.slice(0, PALETTE.length);
+        // The pair extractor keys each point by `variant`; the line chart plots `x`.
+        const wdPts = g => g.points.map(p => ({ ...p, x: p.x != null ? p.x : Number(p.variant) }));
+        const wdName = g => `${humanSize(g.points[0].rep)} · ${humanStrategy(g.config.strategy)}`;
         if (wdSweeps.length) {
-          cap.textContent = `${wdSweeps.length} controlled --muon-wd series, ${ms.length} multi-seed groups`;
-          const series = wdSweeps.map(g => ({
-            label: `${g.config.model_preset}${g.config.arch_v2 ? '-v2' : ''} ${g.config.strategy} (blr=${g.config.base_lr})`,
-            points: g.points
+          cap.textContent = 'Each line changes only the weight decay applied by Muon.';
+          const names = drawn.map(wdName);
+          const series = drawn.map((g, i) => ({
+            label: names.filter(n => n === names[i]).length > 1
+              ? `${names[i]} (LR ${fmtSci(g.config.anchor_lr)}, EMA ${g.config.ema_decay})`
+              : names[i],
+            points: wdPts(g)
           }));
-          renderLineSweepSvg(svg, series, x => `wd=${x}`, 'CL-BPB vs Muon weight decay', 'Decoupled weight decay on the 2D Muon parameters');
+          renderLineSweepSvg(svg, series, x => String(x), 'CL-BPB by weight decay', longSweeps.length ? 'Sweeps with three or more values' : 'Lower is better');
         } else {
-          cap.textContent = `${nz.length} runs with nonzero --muon-wd. Lines replace bars once two WD values share a config.`;
+          cap.textContent = `${nz.length} runs with weight decay. No two of them differ only in that setting yet.`;
           const bars = nz.map(r => ({
-            label: `${r.model_preset}-v2 wd=${r.muon_wd}`,
-            sublabel: r.strategy,
+            label: humanSize(r),
+            sublabel: `${r.muon_wd}`,
             val: r.cl_bpb,
             color: SCALE_COLORS[r.model_preset] || 'var(--c1)',
-            tooltip: `<div class="tt-title">${esc(shortRun(r.run_name))}</div>${ttRow('CL-BPB', r.cl_bpb.toFixed(4))}${ttRow('Muon WD / ΔForget', `${r.muon_wd} / ${fmtSign(r.forgetting_delta)}`)}`
+            tooltip: `<div class="tt-title">${esc(humanRunLabel(r))}</div>${ttRow('CL-BPB', r.cl_bpb.toFixed(4))}${ttRow('Weight decay', r.muon_wd)}${ttRow('ΔForget', fmtSign(r.forgetting_delta))}`
           }));
-          renderBarSweepSvg(svg, bars, 'val', it => it.color, 'Runs with Muon weight decay', 'Lines replace bars once two WD values share an identical config', v => v.toFixed(4));
+          renderBarSweepSvg(svg, bars, 'val', it => it.color, 'CL-BPB of runs with weight decay', 'Axis does not start at zero', v => v.toFixed(4));
         }
         const rows = wdSweeps.length
-          ? wdSweeps.flatMap(g => g.points.map(p => sweepRow(
-              `${g.config.model_preset}-v2 ${g.config.strategy} wd=${p.x}`,
-              p.n > 1 ? `n=${p.n} seeds (${p.seeds.join(',')})` : `seed=${p.rep.seed}`,
+          ? wdSweeps.flatMap(g => wdPts(g).map(p => sweepRow(
+              wdName(g),
+              `weight decay ${p.x}, ${p.n > 1 ? `${p.n} seeds` : `seed ${p.rep.seed}`}`,
               p)))
           : nz.map(r => ({
-              label: `${r.model_preset}-v2 ${r.strategy} wd=${r.muon_wd}`,
-              note: shortRun(r.run_name),
+              label: humanRunLabel(r),
+              note: `weight decay ${r.muon_wd}`,
               cl_bpb: r.cl_bpb, fwd: r.mean_forward_bpb, adapt: r.mean_adaptation_bpb, ret: r.mean_retention_bpb, forget: r.forgetting_delta, wall: r.train_wall_sec
             }));
         details.innerHTML = renderSweepTable(rows);
@@ -2600,7 +3118,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       strategies.forEach(st => {
         const opt = document.createElement('option');
         opt.value = st;
-        opt.textContent = st;
+        opt.textContent = humanStrategy(st);
         sel.appendChild(opt);
       });
     }
@@ -2671,6 +3189,25 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       return `<td class="mono rank${rank === 1 ? ' rank-1' : ''}">${String(rank).padStart(2, '0')}</td>`;
     }
 
+    // Strategy, size and settings cells shared by all three leaderboards.
+    function runCells(r) {
+      const settings = runSettings(r);
+      return `<td class="cell-strategy">${esc(humanStrategy(r.strategy))}${isDoubleHorizon(r) ? '<span class="tag dim">2× horizon</span>' : ''}</td>
+          <td class="cell-size"><span class="mono">${humanSize(r)}</span>${r.hyperparams.arch_v2 ? '' : '<span class="tag dim">Arch v1</span>'}</td>
+          <td class="cell-set" title="${esc(settings)}">${esc(settings)}</td>`;
+    }
+
+    function drawerHead(r, btnCls, btnText) {
+      return `<div class="drawer-head">
+              <div>
+                <div class="drawer-title">${esc(humanRunLabel(r))}</div>
+                <div class="drawer-run">Receipt ${esc(r.run_name)}</div>
+                <div class="drawer-meta">${esc(r.hardware)}, dataset sha <code>${esc(r.dataset_sha256)}</code></div>
+              </div>
+              <button type="button" class="btn ${btnCls}" data-run="${esc(r.run_name)}">${btnText}</button>
+            </div>`;
+    }
+
     function forgetCls(fd) {
       return fd <= 0 ? 'pos' : (fd > 0.04 ? 'neg' : '');
     }
@@ -2691,16 +3228,14 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
           return false;
         }
         if (strat && r.strategy !== strat) return false;
-        if (q) {
-          const hay = `${r.run_name} ${r.strategy} ${r.model_preset} ${r.optimizer} ${r.git_commit}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
+        if (q && !runSearchText(r).includes(q)) return false;
         return true;
       });
 
       const getVal = (r, col) => {
-        if (col === 'rank' || col === 'num_parameters') return r[col];
-        if (col === 'run_name' || col === 'model_preset' || col === 'strategy') return r[col];
+        if (col === 'strategy') return humanStrategy(r.strategy);
+        if (col === 'run_name') return runSettings(r);
+        if (col === 'rank' || col === 'num_parameters' || col === 'model_preset') return r[col];
         return r.summary[col];
       };
       filtered.sort((a, b) => {
@@ -2711,7 +3246,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
 
       document.getElementById('lb-showing').textContent = `${filtered.length} of ${RUNS.length}`;
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="11" class="empty-cell">No runs match these filters.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="10" class="empty-cell">No runs match these filters.</td></tr>`;
         return;
       }
 
@@ -2728,12 +3263,9 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         const fgCls = forgetCls(s.forgetting_delta);
         const isExp = state.lbExpanded === r.run_name;
 
-        let html = `<tr class="run-row ${isExp ? 'expanded' : ''}" data-run="${esc(r.run_name)}">
+        let html = `<tr class="run-row ${isExp ? 'expanded' : ''}" data-run="${esc(r.run_name)}" title="${esc(r.run_name)}">
           ${rankCell(r.rank)}
-          <td class="mono cell-run" title="${esc(r.run_name)}">${esc(shortRun(r.run_name))}</td>
-          <td><span class="tag">${esc(r.model_preset)}</span>${hp.arch_v2 ? '<span class="tag">v2</span>' : ''}${hp.muon_bf16_ns ? '<span class="tag dim">bf16-ns</span>' : ''}</td>
-          <td><span class="mono">${esc(r.strategy)}</span><span class="opt">${esc(r.optimizer)}</span></td>
-          <td class="mono r">${(r.num_parameters / 1e6).toFixed(1)}M</td>
+          ${runCells(r)}
           <td class="r"><div class="bar-cell"><span class="mini-bar"><i style="width:${bpbPct.toFixed(0)}%;"></i></span><span class="mono v strong">${s.cl_bpb.toFixed(4)}</span></div></td>
           <td class="mono r">${s.mean_forward_bpb.toFixed(4)}</td>
           <td class="mono r">${s.mean_adaptation_bpb != null ? s.mean_adaptation_bpb.toFixed(4) : '—'}</td>
@@ -2751,23 +3283,17 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
             ['Muon WD', hp.muon_wd], ['BF16-NS', hp.muon_bf16_ns], ['Arch v2', hp.arch_v2],
             ['EWC λ', hp.ewc_lambda], ['Train tokens', fmtCompactTokens(s.total_train_tokens)]
           ];
-          html += `<tr class="detail-row"><td colspan="11">
-            <div class="drawer-head">
-              <div>
-                <div class="drawer-run">${esc(r.run_name)}</div>
-                <div class="drawer-meta">${esc(r.hardware)}, dataset sha <code>${esc(r.dataset_sha256)}</code></div>
-              </div>
-              <button type="button" class="btn pin-run-btn" data-run="${esc(r.run_name)}">Plot in trajectories</button>
-            </div>
+          html += `<tr class="detail-row"><td colspan="10">
+            ${drawerHead(r, 'pin-run-btn', 'Plot in trajectories')}
             <div class="drawer-grid">
               <div class="hp-grid">
                 ${hpEntries.map(([k, v]) => `<div class="hp-cell"><span class="hp-k">${esc(k)}</span><span class="hp-v">${esc(v)}</span></div>`).join('')}
               </div>
               <div class="mini-sparks">
                 ${buildMiniSparkSvg(r, 'forward_bpb', 'Forward BPB', 'var(--c1)', false)}
-                ${buildMiniSparkSvg(r, 'adaptation_bpb', 'Adaptation BPB', 'var(--c5)', false)}
+                ${buildMiniSparkSvg(r, 'adaptation_bpb', 'Adaptation BPB', 'var(--c2)', false)}
                 ${buildMiniSparkSvg(r, 'retention_bpb', 'Retention BPB', 'var(--c3)', false)}
-                ${buildMiniSparkSvg(r, 'base_drift', 'Base drift vs 2000', 'var(--c2)', true)}
+                ${buildMiniSparkSvg(r, 'base_drift', 'Base drift since 2000', 'var(--c8)', true)}
               </div>
             </div>
           </td></tr>`;
@@ -2797,25 +3323,22 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const a = ARCHIVE;
       const live = a.source_mode === 'live';
       const srcBadge = document.getElementById('archive-source-badge');
-      srcBadge.textContent = live ? `live audit: ${a.archive_label}` : 'snapshot 082789120cda7123';
+      srcBadge.textContent = live ? 'audited from disk' : 'saved audit snapshot';
+      srcBadge.title = a.archive_label || '';
       srcBadge.className = 'status' + (live ? ' ok' : '');
 
-      const passRate = a.total_input_docs ? ((a.kept_docs / a.total_input_docs) * 100).toFixed(2) : '—';
-      const canaryPass = a.passed_canary !== false;
+      const passRate = a.total_input_docs ? ((a.kept_docs / a.total_input_docs) * 100).toFixed(0) : '—';
       document.getElementById('archive-kpis').innerHTML = [
-        kpiCell('Kept documents', fmtNum(a.kept_docs), `of ${fmtNum(a.total_input_docs)} raw, ${passRate}% kept`),
-        kpiCell('Base-era BPE tokens', fmtCompactTokens(a.bpe_tokens),
-          `vocab ${a.vocab_size}, ${Number(a.bytes_per_token || 0).toFixed(3)} bytes/token<br>${(Number(a.utf8_bytes || 0) / 1e9).toFixed(2)} GB UTF-8`),
-        kpiCell('Canary violations', String(a.violations_count || 0),
-          `<span class="mono ${canaryPass ? 'pos' : 'neg'}">passed_canary=${String(a.passed_canary)}</span><br>${fmtNum(a.canary_pruned_dirty_artifact)} artifact and ${fmtNum(a.canary_pruned_leakage)} leakage docs pruned`),
-        kpiCell('Leakage drops', fmtNum(a.drop_summary ? a.drop_summary.leakage : 0),
-          `docs dated after their anchor<br>${fmtNum(a.stripped_boilerplate_paragraphs)} boilerplate paragraphs stripped`),
+        kpiCell('Documents kept', fmtCompactTokens(a.kept_docs), `${passRate}% of everything collected`),
+        kpiCell('Tokens', fmtCompactTokens(a.bpe_tokens), `${(Number(a.utf8_bytes || 0) / 1e9).toFixed(1)} GB of text`),
+        kpiCell('Leaked documents removed', fmtNum(a.drop_summary ? a.drop_summary.leakage : 0), 'Text from a later year than its date'),
+        kpiCell('Leaks left after audit', String(a.violations_count || 0), 'Found by the automatic checks'),
       ].join('');
 
       const qSpecs = [
         { title: 'Quality score', q: a.quality_quantiles || {}, min: 0.60, max: 1.00 },
-        { title: 'Educational density', q: a.edu_quantiles || {}, min: 0.30, max: 1.00 },
-        { title: 'zlib compression ratio', q: a.compression_quantiles || {}, min: 0.15, max: 0.70 },
+        { title: 'Educational content', q: a.edu_quantiles || {}, min: 0.30, max: 1.00 },
+        { title: 'Compression ratio', q: a.compression_quantiles || {}, min: 0.15, max: 0.70 },
       ];
       document.getElementById('archive-gauges').innerHTML = qSpecs.map(sp => {
         const q = sp.q;
@@ -2842,45 +3365,62 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       }).join('');
 
       const ds = a.drop_summary || {};
-      const dd = ds.dedup_breakdown || {};
-      const lb = ds.leakage_breakdown || {};
-      document.getElementById('archive-drops-summary').innerHTML =
-        `Quality gates <span class="mono strong">${fmtNum(ds.quality)}</span>, ` +
-        `dedup <span class="mono strong">${fmtNum(ds.dedup)}</span> (doc_id ${fmtNum(dd.doc_id)}, URL ${fmtNum(dd.url)}, exact ${fmtNum(dd.exact)}, MinHash ${fmtNum(dd.near_minhash)}), ` +
-        `temporal leakage <span class="mono strong">${fmtNum(ds.leakage)}</span> (retroactive stamp ${fmtNum(lb.retroactive_stamp)}, future URL year ${fmtNum(lb.future_url_year)}, anachronism ${fmtNum(lb.anachronism)}). Dedup reasons are in blue.`;
-      const reasons = (ds.top_reasons || []).slice(0, 12);
+      document.getElementById('archive-drops-summary').textContent =
+        `${fmtCompactTokens(ds.quality || 0)} for low quality, ${fmtCompactTokens(ds.dedup || 0)} as duplicates (blue), ${fmtCompactTokens(ds.leakage || 0)} for leaking later text.`;
+      const reasonNames = {
+        'quality:nav_menu_scrape': 'Menus and navigation text',
+        'quality:gopher_5gram_repetition': 'Repeated phrases',
+        'quality:low_educational_density': 'Little informative content',
+        'quality:high_symbol_ratio': 'Too many symbols',
+        'quality:non_english(other)': 'Not in English',
+        'quality:gopher_truncated_ellipsis': 'Cut-off lines',
+        'quality:repetitive_lines': 'Repeated lines',
+        'quality:gopher_bullet_list': 'Mostly bullet points',
+        'quality:low_alpha_ratio': 'Too few letters',
+        'quality:too_short': 'Too short',
+        'quality:too_few_words': 'Too few words',
+        'quality:ocr_fragmented': 'Broken scans',
+        'dedup:doc_id': 'Duplicate: same document ID',
+        'dedup:url': 'Duplicate: same URL',
+        'dedup:exact': 'Duplicate: identical text',
+        'dedup:near_minhash': 'Duplicate: nearly identical text'
+      };
+      const reasonName = s => {
+        if (reasonNames[s]) return reasonNames[s];
+        const t = String(s).replace(/^[a-z]+:/, '').replace(/_/g, ' ');
+        return t.charAt(0).toUpperCase() + t.slice(1);
+      };
+      const reasons = (ds.top_reasons || []).slice(0, 10);
       const maxR = Math.max(1, ...reasons.map(x => x.count));
       document.getElementById('archive-drops-bars').innerHTML = reasons.map(x => `
         <div class="hbar-row">
-          <span class="hbar-label mono" title="${esc(x.reason)}">${esc(x.reason)}</span>
+          <span class="hbar-label" title="${esc(x.reason)}">${esc(reasonName(x.reason))}</span>
           <div class="hbar-track"><div class="hbar-fill${x.reason.startsWith('dedup:') ? ' accent' : ''}" style="width:${((x.count / maxR) * 100).toFixed(1)}%;"></div></div>
           <span class="hbar-val">${fmtNum(x.count)}</span>
         </div>
       `).join('');
 
       document.getElementById('archive-src-count').textContent = String(a.source_count || 0);
-      const srcs = (a.top_sources || []).slice(0, 12);
+      const srcs = (a.top_sources || []).slice(0, 10);
       const maxS = Math.max(1, ...srcs.map(x => x.docs));
       document.getElementById('archive-sources-bars').innerHTML = srcs.map(x => `
         <div class="hbar-row">
           <span class="hbar-label" title="${esc(x.source)}">${esc(x.source)}</span>
           <div class="hbar-track"><div class="hbar-fill accent" style="width:${((x.docs / maxS) * 100).toFixed(1)}%;"></div></div>
-          <span class="hbar-val">${fmtNum(x.docs)}<span class="dim">q ${x.mean_quality.toFixed(2)}</span></span>
+          <span class="hbar-val" title="Mean quality score ${x.mean_quality.toFixed(2)}">${fmtNum(x.docs)}</span>
         </div>
       `).join('');
 
       const rows = ARCHIVE.per_year || [];
-      const baseDocs = rows.filter(r => r.era === 'base').reduce((acc, r) => acc + r.total_docs, 0);
       const baseToks = rows.filter(r => r.era === 'base').reduce((acc, r) => acc + r.tokens, 0);
-      const ancDocs = rows.filter(r => r.era === 'anchor').reduce((acc, r) => acc + r.total_docs, 0);
       const ancToks = rows.filter(r => r.era === 'anchor').reduce((acc, r) => acc + r.tokens, 0);
       const eraEl = document.getElementById('arch-era-totals');
       if (eraEl && rows.length) {
-        eraEl.textContent = `base ${fmtCompactTokens(baseToks)} tok, ${fmtCompactTokens(baseDocs)} docs; anchors ${fmtCompactTokens(ancToks)} tok, ${fmtCompactTokens(ancDocs)} docs`;
+        eraEl.textContent = `${fmtCompactTokens(baseToks)} words to 2000, ${fmtCompactTokens(ancToks)} after`;
       }
       const bibStats = document.getElementById('bib-stats');
       if (bibStats) {
-        bibStats.textContent = `${rows.length || 47}-year causal internet archive (${fmtCompactTokens(a.kept_docs)} docs, ${fmtCompactTokens(a.bpe_tokens)} base-era BPE tokens) and ${RUNS.length} verified CL-Speedrun runs`;
+        bibStats.textContent = `${rows.length || 47}-year causal internet archive (${fmtCompactTokens(a.kept_docs)} docs, ${fmtCompactTokens(a.bpe_tokens)} BPE tokens) and ${RUNS.length} verified CL-Speedrun runs`;
       }
       renderArchiveBarChart();
     }
@@ -2976,7 +3516,8 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const viol = (ARCHIVE.violations_count || 0) + (a2.violations_count || 0) + (a3.violations_count || 0);
       const sumEl = document.getElementById('suite-global-summary');
       if (sumEl) {
-        sumEl.innerHTML = `<strong class="mono">${ALL_RUNS.length}</strong> verified receipts across three tracks, <strong class="mono">${totalHrs}</strong> GPU-node hours, <strong class="mono">${viol}</strong> canary violations.`;
+        sumEl.innerHTML = `<strong>${ALL_RUNS.length} verified runs</strong> on three tracks so far, ${viol ? `with ${viol} leakage violations open` : 'with no future text found in the data'}.`;
+        sumEl.title = `${totalHrs} GPU-node hours`;
       }
 
       const best = o => o ? o.cl_bpb.toFixed(4) : '—';
@@ -2984,35 +3525,31 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         {
           key: 'annual',
           id: '10b-cl',
-          runs: k1.total_runs || 0,
-          horizon: 'Base 1980–2000, then 26 yearly anchors to 2026',
-          best: best(k1.best_overall),
-          note: k1.best_overall ? `${esc(k1.best_overall.model_preset)}, ${esc(k1.best_overall.strategy)}` : 'no receipts yet'
+          name: 'Annual',
+          horizon: '26 yearly updates, 2001–2026',
+          best: best(k1.best_overall)
         },
         {
           key: 'weekly',
           id: 'shock-cl-weekly',
-          runs: k2.total_runs || 0,
-          horizon: `Base ${esc(a2.base_era || '1980-2019')}, then ${a2.num_anchors || 261} ISO weeks, 2020–2024`,
-          best: best(k2.best_overall),
-          note: k2.best_shock && k2.best_shock.shock_window_bpb != null ? `shock ${k2.best_shock.shock_window_bpb.toFixed(4)}` : (k2.total_runs ? '' : 'no receipts yet')
+          name: 'Weekly',
+          horizon: `${a2.num_anchors || 261} weekly updates through four shocks, 2020–2024`,
+          best: best(k2.best_overall)
         },
         {
           key: 'daily',
           id: 'stream-cl-daily',
-          runs: k3.total_runs || 0,
-          horizon: `Base ${esc(a3.base_era || '1980-2023')}, then ${a3.num_anchors || 726} days in one pass, 2024–2025`,
-          best: best(k3.best_overall),
-          note: k3.best_forecast && k3.best_forecast.forecast_bpb != null ? `forecast ${k3.best_forecast.forecast_bpb.toFixed(4)}` : (k3.total_runs ? '' : 'no receipts yet')
+          name: 'Daily',
+          horizon: `${a3.num_anchors || 726} days in a single pass, 2024–2025`,
+          best: best(k3.best_overall)
         }
       ];
 
       document.getElementById('suite-switcher').innerHTML = tabs.map(t => {
         const on = state.activeTrack === t.key;
-        return `<button type="button" role="tab" aria-selected="${on}" class="track-tab${on ? ' active' : ''}" onclick="setActiveTrack('${t.key}')">
-          <span class="trk-top"><span class="trk-id">${t.id}</span><span class="trk-runs">${t.runs} runs</span></span>
+        return `<button type="button" role="tab" aria-selected="${on}" class="track-tab${on ? ' active' : ''}" title="Track ${t.id}" onclick="setActiveTrack('${t.key}')">
+          <span class="trk-top"><span class="trk-id">${t.name}</span><span class="trk-best">Best<span class="v">${t.best}</span></span></span>
           <span class="trk-horizon">${t.horizon}</span>
-          <span class="trk-wr"><span class="trk-best">best CL-BPB<span class="v">${t.best}</span></span><span class="trk-note">${t.note}</span></span>
         </button>`;
       }).join('');
     }
@@ -3044,30 +3581,26 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const canaryOk = a.passed_canary !== false && (a.violations_count || 0) === 0;
 
       document.getElementById(trackKey + '-hero-badges').innerHTML = [
-        metaItem('runs', String(k.total_runs || 0)),
+        metaItem('track', isDaily ? 'stream-cl-daily' : 'shock-cl-weekly'),
         metaItem('gpu-node hours', (k.total_compute_hours || 0).toFixed(1)),
         canaryItem(canaryOk, a.violations_count || 0),
-        metaItem(unit, String(a.num_anchors || (isDaily ? 726 : 261))),
-        metaItem('sha', esc(shas)),
+        metaItem('data sha', esc(shas)),
       ].join('');
 
       const bo = k.best_overall;
       const bsh = k.best_shock;
       const bcr = k.best_crisis;
       const bfc = k.best_forecast;
-      const runLine = o => o ? `<code>${esc(shortRun(o.run_name))}</code><br>` : '';
 
       document.getElementById(trackKey + '-kpi-grid').innerHTML = [
-        kpiCell(isDaily ? 'Best prequential CL-BPB' : 'Best CL-BPB', bo ? bo.cl_bpb.toFixed(4) : '—',
-          bo ? `${bo.params_m.toFixed(0)}M ${presetLabel(bo)}, <code>${esc(bo.strategy)}</code><br>ΔForget <span class="mono ${signCls(bo.forgetting_delta)}">${fmtSign(bo.forgetting_delta)}</span>, ${fmtMin(bo.train_wall_sec)}` : 'No verified receipts yet'),
-        kpiCell('Best shock-window BPB', bsh && bsh.shock_window_bpb != null ? bsh.shock_window_bpb.toFixed(4) : '—',
-          `${runLine(bsh)}Forward BPB on ${a.shock_anchor_count || 0} shock ${unit}`),
-        kpiCell('Best crisis retention', bcr && bcr.crisis_retention_bpb != null ? bcr.crisis_retention_bpb.toFixed(4) : '—',
-          `${runLine(bcr)}Re-scored at stream end on ${a.crisis_probe_count || 4} crisis probes`),
-        kpiCell('Best forecast BPB', bfc && bfc.forecast_bpb != null ? bfc.forecast_bpb.toFixed(4) : '—',
-          `${runLine(bfc)}Forecast probes on ${a.forecast_anchor_count || 0} ${unit}`),
-        kpiCell(isDaily ? 'Daily stream' : 'Weekly stream', fmtCompactTokens(a.total_stream_train_bpe || 0),
-          `train tokens, plus ${fmtCompactTokens(a.total_stream_eval_bpe || 0)} eval<br>${fmtNum(a.stream_total_docs)} docs on a ${fmtCompactTokens(a.base_bpe_tokens || 0)} base`),
+        kpiCell('Best CL-BPB', bo ? bo.cl_bpb.toFixed(4) : '—', bo ? `${humanSize(bo)} · ${humanStrategy(bo.strategy)}` : 'No verified runs yet', bo),
+        kpiCell('Best in shock windows', bsh ? fmtOptBpb(bsh.shock_window_bpb) : '—',
+          `${a.shock_anchor_count || 0} shock ${unit} (${isDaily ? '2024–2025' : '2020–2024'})`, bsh),
+        kpiCell('Best crisis retention', bcr ? fmtOptBpb(bcr.crisis_retention_bpb) : '—',
+          `${a.crisis_probe_count || 4} crisis ${unit}, re-scored at the end`, bcr),
+        kpiCell('Best forecast score', bfc ? fmtOptBpb(bfc.forecast_bpb) : '—',
+          `${a.forecast_anchor_count || 0} ${isDaily ? 'daily' : 'weekly'} forecast probes`, bfc),
+        kpiCell('Training stream', fmtCompactTokens(a.total_stream_train_bpe || 0), `tokens over ${a.num_anchors || (isDaily ? 726 : 261)} ${unit}`),
       ].join('');
     }
 
@@ -3126,20 +3659,12 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const box = document.getElementById(trackKey + '-picker-list');
       if (!box) return;
       const q = (document.getElementById(trackKey + '-picker-search').value || '').trim().toLowerCase();
-      const filtered = runs.filter(r => !q || r.run_name.toLowerCase().includes(q) || r.strategy.toLowerCase().includes(q) || r.model_preset.toLowerCase().includes(q));
+      const filtered = runs.filter(r => !q || runSearchText(r).includes(q));
       if (!filtered.length) {
-        box.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:6px;">No verified ${trackKey === 'weekly' ? 'Track 2' : 'Track 3'} runs match filter.</div>`;
+        box.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:6px;">No ${trackKey} runs match this filter.</div>`;
         return;
       }
-      box.innerHTML = filtered.map(r => {
-        const sel = st.runs.includes(r.run_name);
-        return `<div class="picker-item ${sel ? 'selected' : ''}" data-run="${esc(r.run_name)}">
-          <input type="checkbox" ${sel ? 'checked' : ''} tabindex="-1" style="pointer-events:none;" />
-          <span class="mono pk-rank">#${r.rank}</span>
-          <span class="mono" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;" title="${esc(r.run_name)}">${esc(shortRun(r.run_name))}</span>
-          <span class="mono" style="color:var(--muted);">${r.summary.cl_bpb.toFixed(4)}</span>
-        </div>`;
-      }).join('');
+      box.innerHTML = filtered.map(r => pickerItem(r, st.runs.includes(r.run_name))).join('');
       box.querySelectorAll('.picker-item').forEach(el => {
         el.onclick = () => toggleHfRun(trackKey, el.dataset.run);
       });
@@ -3196,7 +3721,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
                 <div class="shock-band-card">
                   <div class="shock-band-label">${esc(b.label)}</div>
                   <div class="shock-band-range mono">${esc(b.start_id)} → ${esc(b.end_id)}</div>
-                  <div class="shock-band-meta">${b.count} tagged shock ${isDaily ? 'days' : 'weeks'} · <code class="mono">${esc(b.tag)}</code></div>
+                  <div class="shock-band-meta">${b.count} ${isDaily ? 'days' : 'weeks'}</div>
                 </div>
               `).join('')}
             </div>
@@ -3243,8 +3768,8 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       }
       if (!allVals.length) {
         const msg = st.metric === 'adaptation_bpb'
-          ? 'Adaptation BPB is not evaluated for 1-pass prequential runs (prequential_only=True).'
-          : `Metric "${st.metric}" has no evaluated points for the selected run(s).`;
+          ? 'One-pass runs have no adaptation score.'
+          : 'The selected runs have no scores for this metric.';
         container.innerHTML = `<div class="chart-shell"><svg viewBox="0 0 980 280"><text x="490" y="140" text-anchor="middle" fill="var(--muted)" font-size="13.5">${esc(msg)}</text></svg></div>`;
         renderHfLegend(trackKey, active);
         return;
@@ -3302,7 +3827,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         if (y0 >= padT && y0 <= H - padB) {
           out.push(`<rect x="${padL}" y="${y0.toFixed(1)}" width="${pw}" height="${Math.max(0, H - padB - y0).toFixed(1)}" fill="var(--pos)" fill-opacity="0.05"/>`);
           out.push(`<line x1="${padL}" y1="${y0.toFixed(1)}" x2="${W - padR}" y2="${y0.toFixed(1)}" stroke="var(--pos)" stroke-width="1" stroke-dasharray="4,3"/>`);
-          out.push(`<text x="${W - padR - 4}" y="${(y0 + 13).toFixed(1)}" text-anchor="end" fill="var(--pos)" font-size="10.5" class="mono">Δ ≤ 0: positive backward transfer</text>`);
+          out.push(`<text x="${W - padR - 4}" y="${(y0 + 13).toFixed(1)}" text-anchor="end" fill="var(--pos)" font-size="10.5">Below zero: nothing was forgotten</text>`);
         }
       }
 
@@ -3371,12 +3896,13 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const hit = document.getElementById(hitId);
       const ch = document.getElementById(chId);
       const dots = document.getElementById(dotsId);
+      const labels = humanRunLabels(active.map(x => x.run));
       const metricNames = {
-        forward_bpb: isDaily ? 'Prequential Forward BPB' : 'Zero-Shot Forward BPB',
-        adaptation_bpb: 'Post-Train Adaptation BPB',
-        retention_bpb: 'Past-Anchor Retention BPB',
-        base_drift: 'Base Forgetting Drift',
-        forecast_bpb: 'Causal Forecast Probe BPB'
+        forward_bpb: 'forward BPB',
+        adaptation_bpb: 'adaptation BPB',
+        retention_bpb: 'retention BPB',
+        base_drift: 'base drift',
+        forecast_bpb: 'forecast BPB'
       };
 
       hit.onmousemove = evt => {
@@ -3400,14 +3926,14 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         const tags = [];
         if (anc.shock_tag) tags.push(`<span class="tag">${esc(SHOCK_TAG_LABELS[anc.shock_tag] || anc.shock_tag)}</span>`);
         if (anc.crisis_probe) tags.push(`<span class="tag">crisis probe</span>`);
-        const smoothNote = effectiveWin > 1 ? ` (${effectiveWin}${isDaily ? 'd' : 'w'} avg)` : '';
-        const ttHtml = `<div class="tt-title">${esc(anc.anchor_id)} · ${metricNames[st.metric] || st.metric}${smoothNote}</div>` +
+        const smoothNote = effectiveWin > 1 ? `, ${effectiveWin}-${isDaily ? 'day' : 'week'} mean` : '';
+        const ttHtml = `<div class="tt-title">${esc(anc.anchor_id)} <span class="muted">${metricNames[st.metric] || esc(st.metric)}${smoothNote}</span></div>` +
           (tags.length ? `<div style="margin-bottom:6px;display:flex;gap:5px;flex-wrap:wrap;">${tags.join('')}</div>` : '') +
           (rows.length ? rows.map(r => `
             <div class="tt-row">
-              <span style="display:flex;align-items:center;gap:6px;max-width:225px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+              <span class="tt-run">
                 <span class="tt-dot" style="background:${r.color};"></span>
-                <span>${esc(shortRun(r.run.run_name))}</span>
+                <span>${esc(labels[r.run.run_name])}</span>
               </span>
               <strong class="mono">${st.metric === 'base_drift' ? fmtSign(r.v, 4) : r.v.toFixed(4)}${effectiveWin > 1 && r.rv != null ? ` <span style="color:var(--muted);font-weight:400;">(${r.rv.toFixed(3)})</span>` : ''}</strong>
             </div>
@@ -3425,15 +3951,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
 
     function renderHfLegend(trackKey, active) {
       const legend = document.getElementById(trackKey + '-legend');
-      legend.innerHTML = active.map(({ run, color }) => `
-        <button type="button" class="legend-chip" data-run="${esc(run.run_name)}" title="Remove from chart">
-          <span class="tt-dot" style="background:${color};"></span>
-          <span class="mono pk-rank">#${run.rank}</span>
-          <span>${esc(shortRun(run.run_name))}</span>
-          <span class="v">${run.summary.cl_bpb.toFixed(4)}</span>
-          <span class="x" aria-hidden="true">×</span>
-        </button>
-      `).join('');
+      legend.innerHTML = legendChips(active);
       legend.querySelectorAll('.legend-chip').forEach(el => {
         el.onclick = () => toggleHfRun(trackKey, el.dataset.run);
       });
@@ -3446,7 +3964,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       strategies.forEach(st => {
         const opt = document.createElement('option');
         opt.value = st;
-        opt.textContent = st;
+        opt.textContent = humanStrategy(st);
         sel.appendChild(opt);
       });
       const runs = getHfRuns(trackKey);
@@ -3532,15 +4050,15 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         if (st.lbFilter === 'arch_v2' && !r.hyperparams.arch_v2) return false;
         if (st.lbFilter === 'pos_transfer' && r.summary.forgetting_delta > 0) return false;
         if (strat && r.strategy !== strat) return false;
-        if (q) {
-          const hay = `${r.run_name} ${r.strategy} ${r.model_preset} ${r.optimizer} ${r.git_commit}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
+        if (q && !runSearchText(r).includes(q)) return false;
         return true;
       });
 
       const getVal = (r, col) => {
-        if (col === 'rank' || col === 'run_name' || col === 'model_preset' || col === 'strategy') return r[col];
+        if (col === 'strategy') return humanStrategy(r.strategy);
+        if (col === 'run_name') return runSettings(r);
+        if (col === 'model_preset') return r.num_parameters;
+        if (col === 'rank') return r.rank;
         return r.summary[col];
       };
       filtered.sort((a, b) => {
@@ -3569,11 +4087,9 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         const fgCls = forgetCls(s.forgetting_delta);
         const isExp = st.lbExpanded === r.run_name;
 
-        let html = `<tr class="run-row ${isExp ? 'expanded' : ''}" data-run="${esc(r.run_name)}">
+        let html = `<tr class="run-row ${isExp ? 'expanded' : ''}" data-run="${esc(r.run_name)}" title="${esc(r.run_name)}">
           ${rankCell(r.rank)}
-          <td class="mono cell-run" style="max-width:280px;" title="${esc(r.run_name)}">${esc(shortRun(r.run_name))}</td>
-          <td><span class="tag">${esc(r.model_preset)}</span>${hp.arch_v2 ? '<span class="tag">v2</span>' : ''}${hp.muon_bf16_ns ? '<span class="tag dim">bf16-ns</span>' : ''}${r.prequential_only ? '<span class="tag dim">1-pass</span>' : ''}</td>
-          <td><span class="mono">${esc(r.strategy)}</span><span class="opt">${esc(r.optimizer)}</span></td>
+          ${runCells(r)}
           <td class="r"><div class="bar-cell"><span class="mini-bar"><i style="width:${bpbPct.toFixed(0)}%;"></i></span><span class="mono v strong">${s.cl_bpb.toFixed(4)}</span></div></td>
           <td class="mono r">${s.mean_forward_bpb.toFixed(4)}</td>
           <td class="mono r">${s.mean_adaptation_bpb != null ? s.mean_adaptation_bpb.toFixed(4) : '<span class="muted" title="Not evaluated in a one-pass run">—</span>'}</td>
@@ -3599,24 +4115,18 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
           ];
           const secondSpark = r.prequential_only
             ? buildHfMiniSparkSvg(r, 'forecast_bpb', 'Forecast BPB', 'var(--c5)', false)
-            : buildHfMiniSparkSvg(r, 'adaptation_bpb', 'Adaptation BPB', 'var(--c5)', false);
+            : buildHfMiniSparkSvg(r, 'adaptation_bpb', 'Adaptation BPB', 'var(--c2)', false);
           html += `<tr class="detail-row"><td colspan="13">
-            <div class="drawer-head">
-              <div>
-                <div class="drawer-run">${esc(r.run_name)}</div>
-                <div class="drawer-meta">${esc(r.hardware)}, dataset sha <code>${esc(r.dataset_sha256)}</code></div>
-              </div>
-              <button type="button" class="btn hf-pin-btn" data-run="${esc(r.run_name)}">Plot on timeline</button>
-            </div>
+            ${drawerHead(r, 'hf-pin-btn', 'Plot on timeline')}
             <div class="drawer-grid">
               <div class="hp-grid">
                 ${hpEntries.map(([k, v]) => `<div class="hp-cell"><span class="hp-k">${esc(k)}</span><span class="hp-v">${esc(v)}</span></div>`).join('')}
               </div>
               <div class="mini-sparks">
-                ${buildHfMiniSparkSvg(r, 'forward_bpb', r.prequential_only ? 'Prequential BPB' : 'Forward BPB', 'var(--c1)', false)}
+                ${buildHfMiniSparkSvg(r, 'forward_bpb', 'Forward BPB', 'var(--c1)', false)}
                 ${secondSpark}
                 ${buildHfMiniSparkSvg(r, 'retention_bpb', 'Retention BPB', 'var(--c3)', false)}
-                ${buildHfMiniSparkSvg(r, 'base_drift', 'Base drift', 'var(--c2)', true)}
+                ${buildHfMiniSparkSvg(r, 'base_drift', 'Base drift', 'var(--c8)', true)}
               </div>
             </div>
           </td></tr>`;
@@ -3642,7 +4152,8 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const badge = document.getElementById(trackKey + '-archive-badge');
       if (badge) {
         const live = a.source_mode === 'live';
-        badge.textContent = live ? `live audit: ${a.archive_label}` : `snapshot ${a.dataset_sha256 || ''}`;
+        badge.textContent = live ? 'audited from disk' : 'saved audit snapshot';
+        badge.title = a.archive_label || '';
         badge.className = 'status' + (live ? ' ok' : '');
       }
       const bands = a.shock_bands || [];
@@ -3650,17 +4161,14 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         <div class="shock-band-card">
           <div class="shock-band-label">${esc(b.label)}</div>
           <div class="shock-band-range">${esc(b.start_id)} – ${esc(b.end_id)}</div>
-          <div class="shock-band-meta">${b.count} shock ${unit}, <code>${esc(b.tag)}</code></div>
+          <div class="shock-band-meta">${b.count} ${unit}</div>
         </div>
       `).join('');
 
-      const probes = (a.crisis_probes || []).map(p => `<code>${esc(p)}</code>`).join(', ');
-      const pass = a.passed_canary !== false;
-      document.getElementById(trackKey + '-crisis-note').innerHTML =
-        `Crisis probes (${a.crisis_probe_count || 0}): ${probes || '—'}. ` +
-        `Per-${isDaily ? 'day' : 'week'} cap: <code>${fmtCompactTokens(a.uniform_train_cap || 0)}</code> train, <code>${fmtCompactTokens(a.uniform_eval_cap || 0)}</code> eval. ` +
-        `Quality and canary drops: <span class="mono">${fmtNum(a.total_drops)}</span>. ` +
-        `<span class="mono ${pass ? 'pos' : 'neg'}">passed_canary=${String(pass)}</span>`;
+      const probes = (a.crisis_probes || []).join(', ');
+      document.getElementById(trackKey + '-crisis-note').textContent =
+        `Crisis ${unit} re-scored at the end: ${probes || 'none'}. ` +
+        `Each ${isDaily ? 'day' : 'week'} holds at most ${fmtCompactTokens(a.uniform_train_cap || 0)} training and ${fmtCompactTokens(a.uniform_eval_cap || 0)} test tokens.`;
 
       const srcs = (a.top_sources || []).slice(0, 8);
       const maxT = Math.max(1, ...srcs.map(x => x.tokens || 0));
@@ -3686,6 +4194,8 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       initDataGlobals(rawData);
       renderSuiteSwitcher();
       renderOverview();
+      renderStrategyKeys();
+      renderRegimeIllustration();
       renderLaws();
       applyTrajPreset('scales', document.querySelector('#traj-presets .pill-btn[data-preset="scales"]'));
       renderScalingChart();
