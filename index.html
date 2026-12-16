@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="color-scheme" content="dark light" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='0.5' y='0.5' width='17' height='17' rx='4' fill='%2309090b' stroke='%23ffffff' stroke-opacity='0.25'/%3E%3Cpath d='M4 13.5h3v-3h3v-3h3V4.5' fill='none' stroke='%23f4f4f5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <title>CL-Speedrun: continual pretraining from 1980 to 2026</title>
+  <title>CL-TimeMachine: the internet from 1980 to 2026, in causal order</title>
   <style>
     :root {
       --bg: #09090b;
@@ -223,8 +223,10 @@
     .trk-id { font-size: 15px; font-weight: 600; letter-spacing: -0.015em; color: var(--text); }
     .track-tab.active .trk-id { color: var(--text-strong); }
     .trk-horizon { font-size: 13px; color: var(--muted); }
-    .trk-best { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
-    .trk-best .v { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 15px; color: var(--text-strong); margin-left: 6px; letter-spacing: -0.02em; }
+    .trk-best, .trk-fc { font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+    .trk-best .v, .trk-fc .v { font-family: var(--font-mono); font-variant-numeric: tabular-nums; margin-left: 6px; }
+    .trk-best .v { font-size: 15px; color: var(--text-strong); letter-spacing: -0.02em; }
+    .trk-fc .v { color: var(--text); }
 
     /* Hero */
     .hero { margin-bottom: 48px; }
@@ -252,7 +254,7 @@
     .meta-bar .warn::before { background: var(--neg); }
     h1.hero-title {
       margin: 0 0 14px;
-      max-width: 34ch;
+      max-width: 42ch;
       font-size: clamp(25px, 3.2vw, 34px);
       font-weight: 600;
       line-height: 1.14;
@@ -261,7 +263,7 @@
       text-wrap: balance;
     }
     .hero-desc { margin: 0 0 12px; max-width: 74ch; font-size: 15.5px; line-height: 1.6; color: var(--text); }
-    .hero-desc.problem { color: var(--muted); }
+    .hero-desc code { white-space: nowrap; color: var(--text-strong); }
 
     /* Conceptual illustrations: classes, not attributes, so both themes resolve from the same tokens */
     .illus { margin: 0 0 20px; }
@@ -277,9 +279,13 @@
     .illus .ih { font-size: 13.5px; font-weight: 600; fill: var(--text-strong); }
     .illus .ibig { font-size: 18px; font-weight: 600; letter-spacing: -0.02em; fill: var(--text-strong); }
     .illus .il { fill: var(--text); }
+    .illus .isub { font-size: 12px; font-weight: 400; fill: var(--muted); }
     .illus .ineg { fill: var(--neg); }
     .illus .imono, .illus .imono text { font-family: var(--font-mono); font-size: 11.5px; }
     .illus .inum { font-family: var(--font-mono); font-size: 11px; font-weight: 600; fill: var(--bg); }
+    /* Future periods: solid = scored every step, dashed = optional longer horizon */
+    .illus .ifut { fill: none; stroke: var(--c1); stroke-width: 1.2; stroke-dasharray: 3 3; }
+    .illus .ifutnum { font-family: var(--font-mono); font-size: 11px; fill: var(--c1); }
     .illus .ibox { fill: var(--bg); stroke: var(--border-strong); stroke-width: 1; }
     .illus .iloop { fill: none; stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 4 4; }
     .illus .ighost { fill: none; stroke: var(--border-strong); stroke-width: 1; }
@@ -316,6 +322,9 @@
     .def dt { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; font-size: 13.5px; font-weight: 600; letter-spacing: -0.01em; color: var(--text-strong); }
     .def dd { margin: 0; font-size: 13px; line-height: 1.5; color: var(--text); }
     .def-dot { flex-shrink: 0; width: 8px; height: 8px; border-radius: 50%; }
+    .def-dot.open { background: none; border: 1.5px dashed var(--c1); }
+    .def-tag { margin-left: auto; font-size: 11.5px; font-weight: 400; letter-spacing: 0; white-space: nowrap; color: var(--muted); }
+    .def-tag.primary { color: var(--accent); }
     .def-foot { margin: 10px 0 24px; max-width: 100ch; font-size: 13px; line-height: 1.55; color: var(--muted); }
     .def-foot strong { font-weight: 500; color: var(--text); }
 
@@ -583,8 +592,14 @@
     table.lb th:hover { color: var(--text-strong); }
     table.lb.static th { cursor: default; }
     table.lb.static th:hover { color: var(--muted); }
-    table.lb th span[id] { margin-left: 3px; font-size: 9px; color: var(--text-strong); }
+    table.lb .sort-ind { margin-left: 3px; font-size: 9px; color: var(--text-strong); }
     table.lb th.r, table.lb td.r { text-align: right; }
+    /* All Metrics view: a second sticky header row separates ranked columns from diagnostics */
+    table.lb tr.lb-groups th { padding: 4px 12px; font-size: 11px; line-height: 18px; cursor: default; }
+    table.lb tr.lb-groups th:hover { color: var(--muted); }
+    table.lb tr.lb-groups + tr th { top: 26px; }
+    table.lb .diag-first { border-left: 1px solid var(--border-strong); }
+    table.lb td.diag { color: var(--muted); }
     table.lb td.mono { font-variant-numeric: tabular-nums; }
     table.lb tbody tr:last-child td { border-bottom: 0; }
     table.lb tr.run-row { cursor: pointer; }
@@ -597,9 +612,7 @@
     .rank-1 { color: var(--accent); font-weight: 600; }
     .cell-strategy { font-size: 13px; font-weight: 500; color: var(--text-strong); }
     .cell-strategy .tag { margin-left: 8px; font-weight: 400; }
-    .cell-size { color: var(--text-strong); }
-    .cell-size .tag { margin-left: 6px; }
-    table.lb td.cell-set { max-width: 236px; overflow: hidden; text-overflow: ellipsis; font-size: 12px; color: var(--muted); }
+    .cell-set { max-width: 360px; overflow: hidden; text-overflow: ellipsis; font-size: 12px; color: var(--muted); }
     .opt { margin-left: 8px; font-size: 12px; color: var(--muted); }
     .disclose { margin: 0 0 14px; font-size: 13px; }
     .disclose > summary { width: fit-content; color: var(--muted); cursor: pointer; }
@@ -622,11 +635,9 @@
     .tag + .tag { margin-left: 4px; }
     .tag.dim { color: var(--muted); }
     .bar-cell { display: flex; align-items: center; justify-content: flex-end; gap: 10px; }
-    .bar-cell .v { min-width: 7ch; text-align: right; }
-    .mini-bar { flex-shrink: 0; width: 52px; height: 3px; overflow: hidden; border-radius: 2px; background: var(--surface-hover); }
-    .mini-bar > i { display: block; height: 100%; background: var(--muted); }
-    .mini-bar > i.pos { background: var(--pos); }
-    .mini-bar > i.neg { background: var(--neg); }
+    .bar-cell .v { min-width: 6ch; text-align: right; font-weight: 600; color: var(--text-strong); }
+    .mini-bar { flex-shrink: 0; width: 72px; height: 4px; overflow: hidden; border-radius: 2px; background: var(--surface-hover); }
+    .mini-bar > i { display: block; height: 100%; background: var(--accent); }
 
     /* Expanded row drawer */
     .drawer-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin-bottom: 14px; }
@@ -634,6 +645,15 @@
     .drawer-run { margin-top: 3px; font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
     .drawer-meta { margin-top: 2px; font-size: 12px; color: var(--muted); }
     .drawer-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.85fr); gap: 16px; align-items: start; }
+    .fh-strip { margin-bottom: 16px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 6px; }
+    .fh-head { margin-bottom: 8px; font-size: 12.5px; color: var(--text); }
+    .fh-head .muted { margin-left: 6px; }
+    .fh-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+    .fh-cell { display: grid; grid-template-columns: auto auto; gap: 0 8px; align-items: baseline; }
+    .fh-k { font-size: 12px; color: var(--muted); }
+    .fh-v { font-family: var(--font-mono); font-size: 15px; font-variant-numeric: tabular-nums; color: var(--text-strong); }
+    .fh-d { grid-column: 1 / -1; font-size: 11.5px; color: var(--muted); }
+    .fh-arrow { color: var(--faint); }
     .hp-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(138px, 1fr));
@@ -807,6 +827,7 @@
       <nav class="nav" aria-label="Sections">
         <div id="nav-links-annual" class="nav-group">
           <a class="nav-link" href="#sec-overview">How it works</a>
+          <a class="nav-link" href="#sec-speeds">Three speeds</a>
           <a class="nav-link" href="#sec-trajectory">Trajectories</a>
           <a class="nav-link" href="#sec-scaling">Scaling</a>
           <a class="nav-link" href="#sec-laws">Findings</a>
@@ -839,16 +860,16 @@
   </header>
 
   <main>
-    <section id="sec-suite" class="suite" aria-label="What CL-Speedrun is">
-      <h1 class="hero-title">CL-Speedrun tests whether a language model can keep learning without forgetting</h1>
-      <p class="hero-desc problem">
-        Most continual-learning tests for language models are broken: they quiz a modern pretrained model on old text
-        it has already read, through a tokenizer built with hindsight.
+    <section id="sec-suite" class="suite" aria-label="What CL-TimeMachine is">
+      <h1 class="hero-title">CL-TimeMachine replays the internet from 1980 to 2026, with no future leaking in</h1>
+      <p class="hero-desc">
+        CL-TimeMachine is an open-source archive of dated text that can only be read forward: its tokenizer is fit on the
+        past alone, no document appears before its own date, and every yearly, weekly and daily stream can be reproduced.
       </p>
       <p class="hero-desc">
-        CL-Speedrun starts from random weights, learns the older archive, then moves forward through real internet history
-        year by year (2001–2026), week by week (2020–2024) or day by day (2024–2025), and never goes back.
-        Every new period is scored before the model is allowed to train on it.
+        CL-Speedrun is the benchmark that shows how to use it: train a model on everything up to time <code>t</code>, then
+        test whether it can predict the unseen next period, <code>t+1</code>, before reading it. The same model can also be
+        scored further ahead, at <code>t+2</code> to <code>t+k</code>, without training on any of it.
       </p>
       <p class="suite-summary" id="suite-global-summary"></p>
       <div class="suite-grid" id="suite-switcher" role="tablist" aria-label="Benchmark track"></div>
@@ -859,11 +880,11 @@
     <section id="sec-overview" class="hero">
       <figure class="illus">
         <figcaption class="illus-cap">
-          <h2 class="sec-title">The causal ratchet: how one run works</h2>
-          <p class="sec-subtitle">Every year goes through the same three steps. Nothing dated after the current year can reach the model.</p>
+          <h2 class="sec-title">The causal ratchet: score the unseen future, then train on it</h2>
+          <p class="sec-subtitle">Every year is scored while the model has never seen it. Only then can the model read it, and it never goes back.</p>
         </figcaption>
         <div class="illus-frame">
-          <svg id="illus-ratchet" viewBox="0 0 1120 396" role="img" aria-label="Top: a standard evaluation tests a 2024 model and tokenizer on 2020 to 2023 text, so the future leaks into the past. Bottom: CL-Speedrun trains a tokenizer and a model on 1980 to 2000, passes a one-way wall, then for each year from 2001 to 2026 scores the unseen year, trains on it, and scores again.">
+          <svg id="illus-ratchet" viewBox="0 0 1120 470" role="img" aria-label="Top: a standard evaluation tests a 2024 model and tokenizer on 2020 to 2023 text, so the future leaks into the past. Bottom: CL-Speedrun fits a causal tokenizer and initial weights on 1980 to 2000 and passes a one-way wall. Then, at every step t, it scores the unseen next year t plus 1, and optionally t plus 2 to t plus k, trains on t plus 1, and advances. Adaptation and retention are logged as diagnostics and do not affect the rank.">
             <defs>
               <marker id="ia-head" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ihead" d="M0 0.5L8 4L0 7.5Z"/></marker>
               <marker id="ia-leak" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ileakhead" d="M0 0.5L8 4L0 7.5Z"/></marker>
@@ -896,80 +917,101 @@
             </g>
 
             <!-- Causal ratchet -->
-            <text class="ih" x="16" y="142">CL-Speedrun</text>
-            <text x="112" y="142">the causal ratchet</text>
+            <text class="ih" x="16" y="142">CL-Speedrun<tspan class="isub" dx="10">one causal run</tspan></text>
 
-            <rect class="ibox" x="16" y="160" width="232" height="172" rx="8"/>
+            <rect class="ibox" x="16" y="160" width="232" height="212" rx="8"/>
             <text x="36" y="186">Base era</text>
             <text class="ibig" x="36" y="211">1980–2000</text>
-            <text class="il" x="36" y="244">Fit and freeze the tokenizer</text>
-            <text class="il" x="36" y="265">Train from random weights</text>
-            <text class="il" x="36" y="286">Score it as the baseline</text>
+            <text class="ih" x="36" y="246">Causal tokenizer</text>
+            <text x="36" y="264">Fit on this era, then frozen</text>
+            <text class="ih" x="36" y="295">Initial weights</text>
+            <text x="36" y="313">Trained from random</text>
+            <text class="il" x="36" y="350">Nothing after 2000 is used</text>
 
-            <path class="iarrow" d="M250 246H294" marker-end="url(#ia-head)"/>
+            <path class="iarrow" d="M250 266H294" marker-end="url(#ia-head)"/>
             <text class="imono" x="304" y="150" text-anchor="middle">t₀</text>
-            <path class="iwall" d="M300 160L309 174.3H300L309 188.7H300L309 203H300L309 217.3H300L309 231.7H300L309 246H300L309 260.3H300L309 274.7H300L309 289H300L309 303.3H300L309 317.7H300L309 332H300V160"/>
-            <text x="304" y="352" text-anchor="middle">No way back</text>
-            <path class="iarrow" d="M314 246H349" marker-end="url(#ia-head)"/>
+            <path class="iwall" d="M300 160L309 177.7H300L309 195.3H300L309 213H300L309 230.7H300L309 248.3H300L309 266H300L309 283.7H300L309 301.3H300L309 319H300L309 336.7H300L309 354.3H300L309 372H300V160"/>
+            <text x="304" y="392" text-anchor="middle">No way back</text>
+            <path class="iarrow" d="M314 266H349" marker-end="url(#ia-head)"/>
 
-            <rect class="iloop" x="352" y="160" width="624" height="172" rx="10"/>
-            <text class="ih" x="372" y="186">For every year t, from 2001 to 2026</text>
+            <rect class="iloop" x="352" y="160" width="752" height="212" rx="10"/>
+            <text class="ih" x="372" y="186">Repeat for t = 2000 to 2025<tspan class="isub" dx="10">The model has read every year up to t, and nothing later</tspan></text>
 
-            <rect class="ibox" x="372" y="200" width="176" height="116" rx="8"/>
+            <!-- Step 1 leads: the solid tile sets the rank, the dashed tiles are optional longer horizons -->
+            <rect class="ibox" x="372" y="200" width="276" height="120" rx="8"/>
             <circle class="ibadge" cx="392" cy="222" r="9"/><text class="inum" x="392" y="226" text-anchor="middle">1</text>
-            <text class="ih" x="408" y="226.5">Score year t</text>
-            <text x="388" y="248">Text this model has</text>
-            <text x="388" y="264">never seen before</text>
-            <circle class="k-fwd" cx="392" cy="282" r="4"/><text class="il" x="402" y="286">Forward BPB</text>
+            <text class="ih" x="408" y="226.5">Score the unseen future</text>
+            <rect class="k-fwd" x="388" y="242" width="84" height="26" rx="4"/><text class="inum" x="430" y="259" text-anchor="middle">t + 1</text>
+            <rect class="ifut" x="496" y="242" width="46" height="26" rx="4"/><text class="ifutnum" x="519" y="259" text-anchor="middle">t + 2</text>
+            <text class="ifutnum" x="556" y="259" text-anchor="middle">…</text>
+            <rect class="ifut" x="570" y="242" width="46" height="26" rx="4"/><text class="ifutnum" x="593" y="259" text-anchor="middle">t + k</text>
+            <text class="il" x="388" y="288">Next-Future BPB</text>
+            <text x="388" y="305">Sets the rank</text>
+            <text class="il" x="496" y="288">Multi-horizon</text>
+            <text x="496" y="305">Optional, no training</text>
 
-            <path class="iarrow" d="M550 258H574" marker-end="url(#ia-head)"/>
-            <rect class="ibox" x="576" y="200" width="176" height="116" rx="8"/>
-            <circle class="ibadge" cx="596" cy="222" r="9"/><text class="inum" x="596" y="226" text-anchor="middle">2</text>
-            <text class="ih" x="612" y="226.5">Train on year t</text>
-            <text x="592" y="248">May replay older text,</text>
-            <text x="592" y="264">never newer text</text>
+            <path class="iarrow" d="M650 260H673" marker-end="url(#ia-head)"/>
+            <rect class="ibox" x="676" y="200" width="200" height="120" rx="8"/>
+            <circle class="ibadge" cx="696" cy="222" r="9"/><text class="inum" x="696" y="226" text-anchor="middle">2</text>
+            <text class="ih" x="712" y="226.5">Train on t + 1</text>
+            <text x="692" y="254">Only after it is scored.</text>
+            <text x="692" y="276">May replay history up to t,</text>
+            <text x="692" y="293">never anything newer</text>
 
-            <path class="iarrow" d="M754 258H778" marker-end="url(#ia-head)"/>
-            <rect class="ibox" x="780" y="200" width="176" height="116" rx="8"/>
-            <circle class="ibadge" cx="800" cy="222" r="9"/><text class="inum" x="800" y="226" text-anchor="middle">3</text>
-            <text class="ih" x="816" y="226.5">Score again</text>
-            <text x="796" y="248">Year t once more, then</text>
-            <text x="796" y="264">all earlier years</text>
-            <circle class="k-adapt" cx="800" cy="282" r="4"/><text class="il" x="810" y="286">Adaptation BPB</text>
-            <circle class="k-ret" cx="800" cy="300" r="4"/><text class="il" x="810" y="304">Retention BPB</text>
+            <path class="iarrow" d="M878 260H901" marker-end="url(#ia-head)"/>
+            <rect class="ibox" x="904" y="200" width="180" height="120" rx="8"/>
+            <circle class="ibadge" cx="924" cy="222" r="9"/><text class="inum" x="924" y="226" text-anchor="middle">3</text>
+            <text class="ih" x="940" y="226.5">Advance to t + 1</text>
+            <text x="920" y="254">That year is now history.</text>
+            <text x="920" y="276">The one after it is the</text>
+            <text x="920" y="293">new unseen future</text>
 
-            <path class="iarrow" d="M978 246H1013" marker-end="url(#ia-head)"/>
-            <rect class="ibox" x="1016" y="206" width="88" height="80" rx="8"/>
-            <g text-anchor="middle">
-              <text class="ih" x="1060" y="243">t + 1</text>
-              <text x="1060" y="262">repeat</text>
-            </g>
+            <path class="iarrow" d="M994 322V344Q994 352 986 352H518Q510 352 510 344V323" marker-end="url(#ia-head)"/>
+            <text class="il ihalo" x="752" y="356" text-anchor="middle">26 steps, always forward</text>
 
-            <text x="364" y="350">26 yearly steps, always forward</text>
-            <path class="iarrow" d="M364 364H1103" marker-end="url(#ia-head)"/>
-            <path class="idots" d="M364 364H1084.5"/>
+            <text x="364" y="396">Diagnostics</text>
+            <circle class="k-adapt" cx="450" cy="392" r="3.5"/><text x="459" y="396">Adaptation on t + 1</text>
+            <circle class="k-ret" cx="594" cy="392" r="3.5"/><text x="603" y="396">Retention on years up to t</text>
+            <text x="776" y="396">Logged alongside, never part of the rank</text>
+
+            <text class="il" x="364" y="424">Each year below is scored before the model trains on it</text>
+            <path class="iarrow" d="M364 438H1103" marker-end="url(#ia-head)"/>
+            <path class="idots" d="M364 438H1084.5"/>
             <g class="imono" text-anchor="middle">
-              <text x="364" y="385">2001</text>
-              <text x="508" y="385">2006</text>
-              <text x="652" y="385">2011</text>
-              <text x="796" y="385">2016</text>
-              <text x="940" y="385">2021</text>
-              <text x="1084" y="385">2026</text>
+              <text x="364" y="459">2001</text>
+              <text x="508" y="459">2006</text>
+              <text x="652" y="459">2011</text>
+              <text x="796" y="459">2016</text>
+              <text x="940" y="459">2021</text>
+              <text x="1084" y="459">2026</text>
             </g>
           </svg>
         </div>
       </figure>
 
       <dl class="defs">
-        <div class="def"><dt><span class="def-dot" style="background:var(--c1);"></span>Forward BPB</dt><dd>How well the model compresses the next, unseen year before it trains on it.</dd></div>
-        <div class="def"><dt><span class="def-dot" style="background:var(--c2);"></span>Adaptation BPB</dt><dd>The same year scored again after the update: how fast new events are absorbed.</dd></div>
-        <div class="def"><dt><span class="def-dot" style="background:var(--c3);"></span>Retention BPB</dt><dd>All earlier years re-scored after moving on: how much old knowledge survives.</dd></div>
+        <div class="def"><dt><span class="def-dot" style="background:var(--c1);"></span>Next-Future BPB (t+1)<span class="def-tag primary">Primary</span></dt><dd>How well the model compresses the next unseen year, scored before it trains on it. This sets the rank.</dd></div>
+        <div class="def"><dt><span class="def-dot open"></span>Multi-Horizon (t+2 … t+k)<span class="def-tag">Pure forward eval</span></dt><dd>The same model scored several years further ahead, with no training on any of them. Optional.</dd></div>
+        <div class="def"><dt><span class="def-dot" style="background:var(--c3);"></span>Retention &amp; Adaptation<span class="def-tag">Diagnostics</span></dt><dd>Retention and ΔForget show whether older years survive. Adaptation shows how well the new year was absorbed.</dd></div>
       </dl>
       <p class="def-foot">
         <strong>BPB is bits per byte</strong>: how many bits the model needs to encode one byte of text, so lower is always better.
-        The ranking score, <strong>CL-BPB</strong>, is 35% Forward, 30% Adaptation and 35% Retention.
+        Runs are ranked by <strong>Next-Future BPB</strong> averaged over the 26 years; ties go to the faster run.
+        <strong>CL-BPB</strong>, the older blended score (35% Next-Future, 30% Adaptation, 35% Retention), is kept as a diagnostic.
       </p>
       <div class="kpi-grid" id="kpi-grid"></div>
+    </section>
+
+    <section id="sec-speeds">
+      <figure class="illus" style="margin-bottom:0;">
+        <figcaption class="illus-cap">
+          <h2 class="sec-title" id="speeds-title">One archive, three update speeds</h2>
+          <p class="sec-subtitle" id="speeds-caption"></p>
+        </figcaption>
+        <div class="illus-frame">
+          <svg id="illus-speeds" viewBox="0 0 1120 342" role="img" aria-label="Timeline from 1980 to 2026 with the annual, weekly and daily tracks stacked, and the recipe with the best Next-Future score on each"></svg>
+        </div>
+      </figure>
     </section>
 
     <section id="sec-trajectory">
@@ -982,10 +1024,10 @@
       <div class="card">
         <div class="toolbar">
           <div class="seg" id="traj-metric-tabs" role="tablist" aria-label="Trajectory metric">
-            <button class="pill-btn active" data-metric="forward_bpb" onclick="setTrajMetric('forward_bpb', this)">Forward</button>
-            <button class="pill-btn" data-metric="adaptation_bpb" onclick="setTrajMetric('adaptation_bpb', this)">Adaptation</button>
-            <button class="pill-btn" data-metric="retention_bpb" onclick="setTrajMetric('retention_bpb', this)">Retention</button>
-            <button class="pill-btn" data-metric="base_drift" onclick="setTrajMetric('base_drift', this)">Base drift</button>
+            <button class="pill-btn active" data-metric="forward_bpb" onclick="setTrajMetric('forward_bpb', this)">Next-Future (t+1)</button>
+            <button class="pill-btn" data-metric="adaptation_bpb" onclick="setTrajMetric('adaptation_bpb', this)">Adaptation (diag)</button>
+            <button class="pill-btn" data-metric="retention_bpb" onclick="setTrajMetric('retention_bpb', this)">Retention (diag)</button>
+            <button class="pill-btn" data-metric="base_drift" onclick="setTrajMetric('base_drift', this)">Base drift (diag)</button>
           </div>
           <div class="ctl-row">
             <button class="btn" type="button" onclick="toggleRunPicker()">Select runs <span class="count" id="traj-count">0</span></button>
@@ -1033,13 +1075,13 @@
           <div class="toolbar">
             <div>
               <h3 class="h3">Score by model size</h3>
-              <p class="h3-sub">Best run per strategy at each size.</p>
+              <p class="h3-sub">Best Next-Future run per strategy at each size.</p>
             </div>
             <div class="seg" id="scale-metric-tabs">
-              <button class="pill-btn active" onclick="setScaleMetric('cl_bpb', this)">CL-BPB</button>
-              <button class="pill-btn" onclick="setScaleMetric('mean_forward_bpb', this)">Fwd</button>
+              <button class="pill-btn active" onclick="setScaleMetric('mean_forward_bpb', this)">Next-Future (t+1)</button>
               <button class="pill-btn" onclick="setScaleMetric('mean_adaptation_bpb', this)">Adapt</button>
-              <button class="pill-btn" onclick="setScaleMetric('mean_retention_bpb', this)">Ret</button>
+              <button class="pill-btn" onclick="setScaleMetric('mean_retention_bpb', this)">Ret (diag)</button>
+              <button class="pill-btn" onclick="setScaleMetric('cl_bpb', this)">CL-BPB (diag)</button>
             </div>
           </div>
           <div class="chart-shell">
@@ -1052,7 +1094,7 @@
           <div class="toolbar">
             <div>
               <h3 class="h3">Score by training time</h3>
-              <p class="h3-sub">Each point is one run. Click it to open its row.</p>
+              <p class="h3-sub">Next-Future BPB (t+1) against wall-clock. Click a run to open its row.</p>
             </div>
             <div class="seg" id="pareto-scale-tabs">
               <button class="pill-btn active" onclick="setParetoFilter('all', this)">All</button>
@@ -1062,7 +1104,7 @@
             </div>
           </div>
           <div class="chart-shell">
-            <svg id="pareto-svg" viewBox="0 0 580 355" role="img" aria-label="CL-BPB vs wall-clock"></svg>
+            <svg id="pareto-svg" viewBox="0 0 580 355" role="img" aria-label="Next-Future BPB vs wall-clock"></svg>
           </div>
           <div class="legend-bar" id="pareto-legend"></div>
         </div>
@@ -1095,17 +1137,11 @@
     </section>
 
     <section id="sec-laws">
-      <figure class="illus" style="margin-bottom:32px;">
-        <figcaption class="illus-cap">
-          <h2 class="sec-title" id="regimes-title">One archive, three update speeds</h2>
-          <p class="sec-subtitle" id="regimes-caption"></p>
-        </figcaption>
-        <div class="illus-frame">
-          <svg id="illus-regimes" viewBox="0 0 1120 342" role="img" aria-label="Timeline from 1980 to 2026 with the annual, weekly and daily tracks stacked, and the winning recipe for each"></svg>
-        </div>
-      </figure>
       <div class="sec-head">
-        <h3 class="sec-title">Key takeaways from the annual track</h3>
+        <div>
+          <h2 class="sec-title">Key takeaways from the annual track</h2>
+          <p class="sec-subtitle">Scores are Next-Future BPB (t+1) unless a card says otherwise.</p>
+        </div>
       </div>
       <div class="laws-grid" id="laws-grid"></div>
     </section>
@@ -1113,10 +1149,11 @@
     <section id="sec-leaderboard">
       <div class="sec-head">
         <div>
-          <h2 class="sec-title">Leaderboard<span class="count" id="lb-total-badge">0</span></h2>
+          <h2 class="sec-title">Leaderboard<span class="count" id="annual-lb-total">0</span></h2>
           <p class="sec-subtitle">
-            Click a header to sort, or a row for its full settings, curves and receipt ID. ΔForget is how much worse the final model is on
-            1980–2000 text than right after base training. Runs marked 2× horizon train 320 steps per year instead of 160.
+            Ranked by Next-Future BPB (t+1). This track has no forecast probe. Click a header to sort, or a row for its settings,
+            curves and receipt ID. ΔForget is how much worse the final model is on 1980–2000 text than right after base training.
+            Runs marked 2× steps train 320 steps per year instead of 160.
           </p>
         </div>
       </div>
@@ -1126,41 +1163,36 @@
       </details>
       <div class="card">
         <div class="toolbar">
-          <div class="seg" id="lb-filter-pills">
-            <button class="pill-btn active" data-filter="all" onclick="setLbFilter('all', this)">All</button>
-            <button class="pill-btn" data-filter="small" onclick="setLbFilter('small', this)">88M</button>
-            <button class="pill-btn" data-filter="medium" onclick="setLbFilter('medium', this)">308M</button>
-            <button class="pill-btn" data-filter="large" onclick="setLbFilter('large', this)">560M</button>
-            <button class="pill-btn" data-filter="arch_v2" onclick="setLbFilter('arch_v2', this)">Arch v2</button>
-            <button class="pill-btn" data-filter="bf16_ns" onclick="setLbFilter('bf16_ns', this)">BF16 Muon</button>
-            <button class="pill-btn" data-filter="pos_transfer" onclick="setLbFilter('pos_transfer', this)">No forgetting</button>
+          <div class="seg" id="annual-lb-views" role="group" aria-label="Leaderboard columns">
+            <button class="pill-btn active" data-view="primary" onclick="setLbView('annual', 'primary', this)">Next-Future + Forecast</button>
+            <button class="pill-btn" data-view="horizons" onclick="setLbView('annual', 'horizons', this)">Multi-Horizon (t+1..k)</button>
+            <button class="pill-btn" data-view="all" onclick="setLbView('annual', 'all', this)">All Metrics (+ Diagnostics)</button>
+          </div>
+          <span id="annual-lb-showing" class="showing"></span>
+        </div>
+        <div class="toolbar">
+          <div class="seg" id="annual-lb-filters">
+            <button class="pill-btn active" data-filter="all" onclick="setLbFilter('annual', 'all', this)">All</button>
+            <button class="pill-btn" data-filter="small" onclick="setLbFilter('annual', 'small', this)">88M</button>
+            <button class="pill-btn" data-filter="medium" onclick="setLbFilter('annual', 'medium', this)">308M</button>
+            <button class="pill-btn" data-filter="large" onclick="setLbFilter('annual', 'large', this)">560M</button>
+            <button class="pill-btn" data-filter="arch_v2" onclick="setLbFilter('annual', 'arch_v2', this)">Arch v2</button>
+            <button class="pill-btn" data-filter="bf16_ns" onclick="setLbFilter('annual', 'bf16_ns', this)">BF16 Muon</button>
+            <button class="pill-btn" data-filter="pos_transfer" onclick="setLbFilter('annual', 'pos_transfer', this)">No forgetting</button>
           </div>
           <div class="ctl-row">
-            <input id="lb-search" class="ctrl" type="text" placeholder="Search strategy, size, receipt ID" oninput="renderLeaderboard()" style="min-width:220px;" />
-            <select id="lb-strategy" class="ctrl" onchange="renderLeaderboard()" aria-label="Filter by strategy">
+            <input id="annual-lb-search" class="ctrl" type="text" placeholder="Search strategy, size, receipt ID" oninput="renderLeaderboard('annual')" style="min-width:220px;" />
+            <select id="annual-lb-strategy" class="ctrl" onchange="renderLeaderboard('annual')" aria-label="Filter by strategy">
               <option value="">All strategies</option>
             </select>
-            <span id="lb-showing" class="showing"></span>
           </div>
         </div>
+        <p class="note hidden" id="annual-lb-note" style="margin:0 0 12px;"></p>
 
         <div class="table-wrap lb-wrap">
           <table class="lb">
-            <thead>
-              <tr>
-                <th onclick="sortLb('rank')">#<span id="sort-rank">▲</span></th>
-                <th onclick="sortLb('strategy')">Strategy<span id="sort-strategy"></span></th>
-                <th onclick="sortLb('num_parameters')">Size<span id="sort-num_parameters"></span><span id="sort-model_preset"></span></th>
-                <th onclick="sortLb('run_name')">Settings<span id="sort-run_name"></span></th>
-                <th class="r" onclick="sortLb('cl_bpb')">CL-BPB<span id="sort-cl_bpb"></span></th>
-                <th class="r" onclick="sortLb('mean_forward_bpb')">Fwd<span id="sort-mean_forward_bpb"></span></th>
-                <th class="r" onclick="sortLb('mean_adaptation_bpb')">Adapt<span id="sort-mean_adaptation_bpb"></span></th>
-                <th class="r" onclick="sortLb('mean_retention_bpb')">Ret<span id="sort-mean_retention_bpb"></span></th>
-                <th class="r" onclick="sortLb('forgetting_delta')">ΔForget<span id="sort-forgetting_delta"></span></th>
-                <th class="r" onclick="sortLb('train_wall_sec')">Time<span id="sort-train_wall_sec"></span></th>
-              </tr>
-            </thead>
-            <tbody id="lb-tbody"></tbody>
+            <thead id="annual-lb-head"></thead>
+            <tbody id="annual-lb-tbody"></tbody>
           </table>
         </div>
       </div>
@@ -1221,7 +1253,7 @@
           <div class="code-box" id="cmd-box"><button class="copy-btn" type="button" onclick="copyText('cmd-box', this)">Copy</button>OMP_NUM_THREADS=4 uv run --offline python speedrun/build_dashboard.py
 uv run python speedrun/verify.py
 OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
-          <p class="code-label">Train the current 10b-cl record config (560M, arch v2) on 8×H100:</p>
+          <p class="code-label">Train the best 560M recipe at the standard 160 steps per year on 8×H100. New runs also score t+2 and t+5 by default:</p>
           <div class="code-box" id="train-box"><button class="copy-btn" type="button" onclick="copyText('train-box', this)">Copy</button>uv run torchrun --standalone --nproc_per_node=8 speedrun/train_cl_gpt.py \
   --bin-dir ./archive_10b/exports/bin_causal_bpe --track 10b-cl \
   --model large --arch-v2 --strategy ema_size_log_replay \
@@ -1234,11 +1266,11 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
           <h3 class="h3">Protocol and citation</h3>
           <p class="note" style="margin:3px 0 14px;">
             BPB is byte-normalized, <code>BPB = L_nats / (N_bytes · ln 2)</code>, so runs with different tokenizers compare directly.
-            A run shows positive backward transfer when <code>ΔForget = BPB_base(2026) − BPB_base(2000) ≤ 0</code>:
+            The rank is the mean of that score on each unseen next period. As a diagnostic, a run shows positive backward transfer when <code>ΔForget = BPB_base(2026) − BPB_base(2000) ≤ 0</code>:
             its loss on 1980–2000 text ends lower than it was right after base pretraining.
           </p>
           <div class="code-box" id="bib-box"><button class="copy-btn" type="button" onclick="copyText('bib-box', this)">Copy</button>@software{cl_timemachine_2026,
-  title   = {CL-TimeMachine \&amp; CL-Speedrun: A Strictly Causal 1980--2026 Benchmark for Continual Pretraining},
+  title   = {CL-TimeMachine \&amp; CL-Speedrun: A Strictly Causal 1980--2026 Internet Archive and Continual Pretraining Benchmark},
   author  = {Dang, Xingyu},
   year    = {2026},
   note    = {<span id="bib-stats">47-year causal internet archive and 8xH100 Continual Learning Speedrun</span>}
@@ -1253,14 +1285,14 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       <section id="sec-weekly-overview" class="hero">
         <figure class="illus">
           <figcaption class="illus-cap">
-            <h2 class="sec-title">Weekly track: 261 updates through four shocks</h2>
+            <h2 class="sec-title">Weekly track: predict the next week, 261 times, through four shocks</h2>
             <p class="sec-subtitle">
-              Every run starts from the same model, trained only on text up to 2019, and then lives through 2020–2024 one week at a time.
-              Can it keep up when the news suddenly changes, and does it still remember the crisis years later?
+              Every run starts from the same model, trained only on text up to 2019, then lives through 2020–2024.
+              Each week it is scored on the next one before reading it, including the weeks when the news broke sharply from the past.
             </p>
           </figcaption>
           <div class="illus-frame">
-            <svg id="illus-weekly" viewBox="0 0 1120 282" role="img" aria-label="A model frozen at the end of 2019 moves through 261 weekly updates, passing the COVID-19, Ukraine and CPI, SVB and GPT-4, and yen carry shock windows. At the end of 2024 the final model is re-scored on the COVID-19 and SVB weeks.">
+            <svg id="illus-weekly" viewBox="0 0 1120 398" role="img" aria-label="Top: each week, a model that has read everything up to week t is scored on the unseen week t plus 1 and on a forecast probe, and optionally on weeks t plus 4 and t plus 13, then trains on week t plus 1 and advances. Bottom: a model frozen at the end of 2019 moves through 261 weeks, passing the COVID-19, Ukraine and CPI, SVB and GPT-4, and yen carry shock windows. As a diagnostic, the final model is re-scored on the COVID-19 and SVB weeks.">
               <defs>
                 <marker id="iw-head" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ihead" d="M0 0.5L8 4L0 7.5Z"/></marker>
                 <marker id="iw-probe" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="k-ret" d="M0 0.5L8 4L0 7.5Z"/></marker>
@@ -1268,6 +1300,42 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
                 <pattern id="iw-weeks" x="232" y="94" width="2.943" height="32" patternUnits="userSpaceOnUse"><rect class="k-fwd" x="0" y="0" width="1.3" height="32"/></pattern>
               </defs>
 
+              <!-- One weekly step -->
+              <rect class="ibox" x="16" y="16" width="180" height="90" rx="8"/>
+              <text class="ih" x="32" y="42.5">Model at week t</text>
+              <text x="32" y="66">Has read everything up</text>
+              <text x="32" y="83">to t, nothing after it</text>
+              <path class="iarrow" d="M198 61H229" marker-end="url(#iw-head)"/>
+
+              <rect class="ibox" x="232" y="16" width="476" height="90" rx="8"/>
+              <circle class="ibadge" cx="252" cy="38" r="9"/><text class="inum" x="252" y="42" text-anchor="middle">1</text>
+              <text class="ih" x="268" y="42.5">Score the unseen next week<tspan class="isub" dx="10">Next-Future sets the rank</tspan></text>
+              <rect class="k-fwd" x="248" y="53" width="52" height="22" rx="4"/><text class="inum" x="274" y="68" text-anchor="middle">t + 1</text>
+              <text class="il" x="308" y="68">Next-Future BPB</text>
+              <text x="248" y="94">All text from that week</text>
+              <rect class="k-fc" x="424" y="53" width="52" height="22" rx="4"/><text class="inum" x="450" y="68" text-anchor="middle">t + 1</text>
+              <text class="il" x="484" y="68">Forecast probe</text>
+              <text x="424" y="94">Finance and policy text</text>
+              <rect class="ifut" x="592" y="53" width="44" height="22" rx="4"/><text class="ifutnum" x="614" y="68" text-anchor="middle">t + 4</text>
+              <rect class="ifut" x="642" y="53" width="50" height="22" rx="4"/><text class="ifutnum" x="667" y="68" text-anchor="middle">t + 13</text>
+              <text x="592" y="94">Optional horizons</text>
+              <path class="iarrow" d="M710 61H741" marker-end="url(#iw-head)"/>
+
+              <rect class="ibox" x="744" y="16" width="172" height="90" rx="8"/>
+              <circle class="ibadge" cx="764" cy="38" r="9"/><text class="inum" x="764" y="42" text-anchor="middle">2</text>
+              <text class="ih" x="780" y="42.5">Train on t + 1</text>
+              <text x="760" y="66">Only after it is scored.</text>
+              <text x="760" y="83">Replay goes up to t</text>
+              <path class="iarrow" d="M918 61H945" marker-end="url(#iw-head)"/>
+
+              <rect class="ibox" x="948" y="16" width="156" height="90" rx="8"/>
+              <circle class="ibadge" cx="968" cy="38" r="9"/><text class="inum" x="968" y="42" text-anchor="middle">3</text>
+              <text class="ih" x="984" y="42.5">Advance</text>
+              <text x="964" y="66">t + 1 becomes history.</text>
+              <text x="964" y="83">Repeat 261 times</text>
+
+              <!-- The five-year stream -->
+              <g transform="translate(0 116)">
               <rect class="ibox" x="16" y="64" width="180" height="92" rx="8"/>
               <text x="32" y="88">Frozen base model</text>
               <text class="ibig" x="32" y="112">1980–2019</text>
@@ -1307,29 +1375,31 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
               <path class="iprobe" d="M1050 158C1050 220 725 220 725 139" marker-end="url(#iw-probe)"/>
               <path class="iprobe" d="M1078 158C1078 294 269 294 269 139" marker-end="url(#iw-probe)"/>
               <g text-anchor="middle">
-                <text class="ih" x="545" y="184">Crisis amnesia probes</text>
+                <text class="ih" x="545" y="184">Diagnostic: crisis amnesia probes</text>
                 <text x="545" y="203">Does the 2024 model still remember 2020 and 2023?</text>
               </g>
 
-              <text class="il" x="16" y="196">Every week:</text>
-              <text x="16" y="214">score it, train on it, score it again</text>
-              <rect class="igate" x="16" y="238" width="9" height="18" rx="2"/>
-              <text x="34" y="251">Shock window</text>
+              <rect class="igate" x="16" y="186" width="9" height="18" rx="2"/>
+              <text x="36" y="199">Shock window (diagnostic)</text>
+              <path class="iprobe" d="M12 228H28"/>
+              <text x="36" y="232">Re-scored at the end (diagnostic)</text>
+              </g>
             </svg>
           </div>
         </figure>
 
         <dl class="defs">
-          <div class="def"><dt><span class="def-dot" style="background:var(--c1);"></span>Forward BPB</dt><dd>How well the model compresses the next, unseen week before it trains on it.</dd></div>
-          <div class="def"><dt><span class="def-dot" style="background:var(--c2);"></span>Adaptation BPB</dt><dd>The same week scored again after the update: how fast new events are absorbed.</dd></div>
-          <div class="def"><dt><span class="def-dot" style="background:var(--c3);"></span>Retention BPB</dt><dd>Earlier text re-scored every eight weeks: how much old knowledge survives.</dd></div>
-          <div class="def"><dt><span class="def-dot" style="background:var(--c4);"></span>Shock window</dt><dd>Forward BPB on only the 20 weeks when the news broke sharply from the past.</dd></div>
-          <div class="def"><dt><span class="def-dot" style="background:var(--c3);"></span>Crisis retention</dt><dd>The final 2024 model re-scored on four crisis weeks from 2020 and 2023.</dd></div>
-          <div class="def"><dt><span class="def-dot" style="background:var(--c5);"></span>Forecast probe</dt><dd>Compression of new finance and policy text, such as filings, rates and prediction markets, before training on that week.</dd></div>
+          <div class="def"><dt><span class="def-dot" style="background:var(--c1);"></span>Next-Future BPB (t+1)<span class="def-tag primary">Primary</span></dt><dd>How well the model compresses the next unseen week, scored before it trains on it. This sets the rank.</dd></div>
+          <div class="def"><dt><span class="def-dot" style="background:var(--c5);"></span>Forecast probe (t+1)<span class="def-tag primary">Primary, breaks ties</span></dt><dd>The same test on next week's finance and policy text only: filings, rates and prediction markets.</dd></div>
+          <div class="def"><dt><span class="def-dot open"></span>Multi-Horizon (t+4, t+13)<span class="def-tag">Pure forward eval</span></dt><dd>The same model scored a month and a quarter ahead, with no training on those weeks. Optional.</dd></div>
+          <div class="def"><dt><span class="def-dot" style="background:var(--c4);"></span>Shock window<span class="def-tag">Diagnostic</span></dt><dd>Next-Future BPB on only the 20 weeks when the news broke sharply from the past.</dd></div>
+          <div class="def"><dt><span class="def-dot" style="background:var(--c3);"></span>Crisis retention<span class="def-tag">Diagnostic</span></dt><dd>The final 2024 model re-scored on four crisis weeks from 2020 and 2023.</dd></div>
+          <div class="def"><dt><span class="def-dot" style="background:var(--c2);"></span>Retention &amp; Adaptation<span class="def-tag">Diagnostics</span></dt><dd>Earlier text re-scored every eight weeks, and each week scored again right after training on it.</dd></div>
         </dl>
         <p class="def-foot">
           <strong>BPB is bits per byte</strong>: how many bits the model needs to encode one byte of text, so lower is always better.
-          The ranking score, <strong>CL-BPB</strong>, is 35% Forward, 30% Adaptation and 35% Retention.
+          Runs are ranked by <strong>Next-Future BPB</strong> averaged over the 261 weeks; ties go to the better forecast score.
+          <strong>CL-BPB</strong>, the older blended score (35% Next-Future, 30% Adaptation, 35% Retention), is kept as a diagnostic.
         </p>
         <div class="kpi-grid" id="weekly-kpi-grid"></div>
       </section>
@@ -1344,11 +1414,11 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         <div class="card">
           <div class="toolbar">
             <div class="seg" id="weekly-metric-tabs" role="tablist" aria-label="Weekly metric">
-              <button class="pill-btn active" data-metric="forward_bpb" onclick="setHfMetric('weekly', 'forward_bpb', this)">Forward</button>
-              <button class="pill-btn" data-metric="adaptation_bpb" onclick="setHfMetric('weekly', 'adaptation_bpb', this)">Adaptation</button>
-              <button class="pill-btn" data-metric="retention_bpb" onclick="setHfMetric('weekly', 'retention_bpb', this)">Retention</button>
-              <button class="pill-btn" data-metric="base_drift" onclick="setHfMetric('weekly', 'base_drift', this)">Base drift</button>
+              <button class="pill-btn active" data-metric="forward_bpb" onclick="setHfMetric('weekly', 'forward_bpb', this)">Next-Future (t+1)</button>
               <button class="pill-btn" data-metric="forecast_bpb" onclick="setHfMetric('weekly', 'forecast_bpb', this)">Forecast</button>
+              <button class="pill-btn" data-metric="adaptation_bpb" onclick="setHfMetric('weekly', 'adaptation_bpb', this)">Adaptation (diag)</button>
+              <button class="pill-btn" data-metric="retention_bpb" onclick="setHfMetric('weekly', 'retention_bpb', this)">Retention (diag)</button>
+              <button class="pill-btn" data-metric="base_drift" onclick="setHfMetric('weekly', 'base_drift', this)">Base drift (diag)</button>
             </div>
             <div class="ctl-row">
               <div class="seg" id="weekly-smooth-tabs">
@@ -1378,8 +1448,8 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
           <div>
             <h2 class="sec-title">Leaderboard<span class="count" id="weekly-lb-total">0</span></h2>
             <p class="sec-subtitle">
-              Click a header to sort, or a row for its full settings, curves and receipt ID. ΔForget is how much worse the final model is on
-              1980–2019 text than when the stream began.
+              Ranked by Next-Future BPB (t+1), then by forecast score. Click a header to sort, or a row for its settings, curves and
+              receipt ID. ΔForget is how much worse the final model is on 1980–2019 text than when the stream began.
             </p>
           </div>
         </div>
@@ -1389,41 +1459,33 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         </details>
         <div class="card">
           <div class="toolbar">
+            <div class="seg" id="weekly-lb-views" role="group" aria-label="Leaderboard columns">
+              <button class="pill-btn active" data-view="primary" onclick="setLbView('weekly', 'primary', this)">Next-Future + Forecast</button>
+              <button class="pill-btn" data-view="horizons" onclick="setLbView('weekly', 'horizons', this)">Multi-Horizon (t+1..k)</button>
+              <button class="pill-btn" data-view="all" onclick="setLbView('weekly', 'all', this)">All Metrics (+ Diagnostics)</button>
+            </div>
+            <span id="weekly-lb-showing" class="showing"></span>
+          </div>
+          <div class="toolbar">
             <div class="seg" id="weekly-lb-filters">
-              <button class="pill-btn active" data-filter="all" onclick="setHfLbFilter('weekly', 'all', this)">All</button>
-              <button class="pill-btn" data-filter="small" onclick="setHfLbFilter('weekly', 'small', this)">88M</button>
-              <button class="pill-btn" data-filter="medium" onclick="setHfLbFilter('weekly', 'medium', this)">308M</button>
-              <button class="pill-btn" data-filter="large" onclick="setHfLbFilter('weekly', 'large', this)">560M</button>
-              <button class="pill-btn" data-filter="arch_v2" onclick="setHfLbFilter('weekly', 'arch_v2', this)">Arch v2</button>
-              <button class="pill-btn" data-filter="pos_transfer" onclick="setHfLbFilter('weekly', 'pos_transfer', this)">No forgetting</button>
+              <button class="pill-btn active" data-filter="all" onclick="setLbFilter('weekly', 'all', this)">All</button>
+              <button class="pill-btn" data-filter="small" onclick="setLbFilter('weekly', 'small', this)">88M</button>
+              <button class="pill-btn" data-filter="medium" onclick="setLbFilter('weekly', 'medium', this)">308M</button>
+              <button class="pill-btn" data-filter="large" onclick="setLbFilter('weekly', 'large', this)">560M</button>
+              <button class="pill-btn" data-filter="arch_v2" onclick="setLbFilter('weekly', 'arch_v2', this)">Arch v2</button>
+              <button class="pill-btn" data-filter="pos_transfer" onclick="setLbFilter('weekly', 'pos_transfer', this)">No forgetting</button>
             </div>
             <div class="ctl-row">
-              <input id="weekly-lb-search" class="ctrl" type="text" placeholder="Search runs" oninput="renderHfLeaderboard('weekly')" style="min-width:200px;" />
-              <select id="weekly-lb-strategy" class="ctrl" onchange="renderHfLeaderboard('weekly')" aria-label="Filter by strategy">
+              <input id="weekly-lb-search" class="ctrl" type="text" placeholder="Search strategy, size, receipt ID" oninput="renderLeaderboard('weekly')" style="min-width:220px;" />
+              <select id="weekly-lb-strategy" class="ctrl" onchange="renderLeaderboard('weekly')" aria-label="Filter by strategy">
                 <option value="">All strategies</option>
               </select>
-              <span id="weekly-lb-showing" class="showing"></span>
             </div>
           </div>
+          <p class="note hidden" id="weekly-lb-note" style="margin:0 0 12px;"></p>
           <div class="table-wrap lb-wrap">
             <table class="lb">
-              <thead>
-                <tr>
-                  <th onclick="sortHfLb('weekly', 'rank')">#<span id="weekly-sort-rank">▲</span></th>
-                  <th onclick="sortHfLb('weekly', 'strategy')">Strategy<span id="weekly-sort-strategy"></span></th>
-                  <th onclick="sortHfLb('weekly', 'model_preset')">Size<span id="weekly-sort-model_preset"></span></th>
-                  <th onclick="sortHfLb('weekly', 'run_name')">Settings<span id="weekly-sort-run_name"></span></th>
-                  <th class="r" onclick="sortHfLb('weekly', 'cl_bpb')">CL-BPB<span id="weekly-sort-cl_bpb"></span></th>
-                  <th class="r" onclick="sortHfLb('weekly', 'mean_forward_bpb')">Fwd<span id="weekly-sort-mean_forward_bpb"></span></th>
-                  <th class="r" onclick="sortHfLb('weekly', 'mean_adaptation_bpb')">Adapt<span id="weekly-sort-mean_adaptation_bpb"></span></th>
-                  <th class="r" onclick="sortHfLb('weekly', 'mean_retention_bpb')">Ret<span id="weekly-sort-mean_retention_bpb"></span></th>
-                  <th class="r" onclick="sortHfLb('weekly', 'shock_window_bpb')">Shock<span id="weekly-sort-shock_window_bpb"></span></th>
-                  <th class="r" onclick="sortHfLb('weekly', 'crisis_retention_bpb')">Crisis<span id="weekly-sort-crisis_retention_bpb"></span></th>
-                  <th class="r" onclick="sortHfLb('weekly', 'forecast_bpb')">Forecast<span id="weekly-sort-forecast_bpb"></span></th>
-                  <th class="r" onclick="sortHfLb('weekly', 'forgetting_delta')">ΔForget<span id="weekly-sort-forgetting_delta"></span></th>
-                  <th class="r" onclick="sortHfLb('weekly', 'train_wall_sec')">Time<span id="weekly-sort-train_wall_sec"></span></th>
-                </tr>
-              </thead>
+              <thead id="weekly-lb-head"></thead>
               <tbody id="weekly-lb-tbody"></tbody>
             </table>
           </div>
@@ -1458,79 +1520,85 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       <section id="sec-daily-overview" class="hero">
         <figure class="illus">
           <figcaption class="illus-cap">
-            <h2 class="sec-title">Daily track: one pass over 726 days of news</h2>
+            <h2 class="sec-title">Daily track: predict tomorrow, 726 days in a row</h2>
             <p class="sec-subtitle">
               Every run starts from the same model, trained only on text up to 2023, then reads 2024–2025 as it happened.
-              Each day is scored first, then trained on in one short pass. After that it can only come back as replayed memory.
+              Each day it is scored on the next one before reading it, then trains on that day in one short pass.
             </p>
           </figcaption>
           <div class="illus-frame">
-            <svg id="illus-daily" viewBox="0 0 1120 298" role="img" aria-label="Daily loop: the model that knows days up to t minus 1 is scored on day t news and code and on a forecast probe, trains on day t in one pass mixed with a memory of earlier text, and becomes the model for day t, which starts the next day. The loop repeats 726 times.">
+            <svg id="illus-daily" viewBox="0 0 1120 316" role="img" aria-label="Daily loop: a model that has read every day up to t is scored on the unseen day t plus 1, and on a forecast probe for that day, and optionally on days t plus 7 and t plus 30. It then trains once on day t plus 1, mixed with a memory of earlier text, and becomes the model at day t plus 1. The loop repeats 726 times. Retention is checked every two weeks as a diagnostic.">
               <defs>
                 <marker id="id-head" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ihead" d="M0 0.5L8 4L0 7.5Z"/></marker>
               </defs>
 
-              <rect class="ibox" x="16" y="86" width="176" height="116" rx="8"/>
-              <text class="ih" x="32" y="116">Model, day t − 1</text>
-              <text x="32" y="140">Has read every day</text>
-              <text x="32" y="157">up to t − 1, and</text>
-              <text x="32" y="174">nothing after it</text>
+              <rect class="ibox" x="16" y="94" width="176" height="116" rx="8"/>
+              <text class="ih" x="32" y="124">Model at day t</text>
+              <text x="32" y="148">Has read every day</text>
+              <text x="32" y="165">up to t, and</text>
+              <text x="32" y="182">nothing after it</text>
 
-              <path class="iarrow" d="M194 144H222V88H249" marker-end="url(#id-head)"/>
-              <path class="iarrow" d="M194 144H222V200H249" marker-end="url(#id-head)"/>
+              <path class="iarrow" d="M194 152H222V97H249" marker-end="url(#id-head)"/>
+              <path class="iarrow" d="M194 152H222V216H249" marker-end="url(#id-head)"/>
 
               <circle class="ibadge" cx="261" cy="22" r="9"/><text class="inum" x="261" y="26" text-anchor="middle">1</text>
-              <text class="il" x="277" y="26">Score before training</text>
-              <rect class="ibox" x="252" y="42" width="280" height="92" rx="8"/>
-              <text class="ih" x="268" y="68">Day t news and code</text>
-              <text x="268" y="88">Today's text, unseen until now</text>
-              <circle class="k-fwd" cx="272" cy="112" r="4"/><text class="il" x="282" y="116">Forward BPB</text>
-              <rect class="ibox" x="252" y="154" width="280" height="92" rx="8"/>
-              <text class="ih" x="268" y="180">Forecast probe</text>
-              <text x="268" y="200">Polymarket, SEC filings, FOMC</text>
-              <circle class="k-fc" cx="272" cy="224" r="4"/><text class="il" x="282" y="228">Forecast BPB</text>
+              <text class="ih" x="277" y="26.5">Score the unseen next day</text>
+              <rect class="ibox" x="252" y="42" width="280" height="110" rx="8"/>
+              <rect class="k-fwd" x="268" y="56" width="52" height="22" rx="4"/><text class="inum" x="294" y="71" text-anchor="middle">t + 1</text>
+              <text class="ih" x="330" y="71.5">Next-Future BPB</text>
+              <text x="268" y="98">Tomorrow's news and code. Sets the rank</text>
+              <rect class="ifut" x="268" y="114" width="44" height="22" rx="4"/><text class="ifutnum" x="290" y="129" text-anchor="middle">t + 7</text>
+              <rect class="ifut" x="318" y="114" width="50" height="22" rx="4"/><text class="ifutnum" x="343" y="129" text-anchor="middle">t + 30</text>
+              <text x="378" y="129">Optional, no training</text>
+              <rect class="ibox" x="252" y="170" width="280" height="92" rx="8"/>
+              <rect class="k-fc" x="268" y="184" width="52" height="22" rx="4"/><text class="inum" x="294" y="199" text-anchor="middle">t + 1</text>
+              <text class="ih" x="330" y="199.5">Forecast probe</text>
+              <text x="268" y="226">Tomorrow's prediction-market,</text>
+              <text x="268" y="243">SEC filing and FOMC text only</text>
 
-              <path class="iarrow" d="M534 88H589" marker-end="url(#id-head)"/>
+              <path class="iarrow" d="M534 97H589" marker-end="url(#id-head)"/>
 
               <circle class="ibadge" cx="601" cy="22" r="9"/><text class="inum" x="601" y="26" text-anchor="middle">2</text>
-              <text class="il" x="617" y="26">Train once</text>
-              <rect class="ibox" x="592" y="42" width="280" height="92" rx="8"/>
-              <text class="ih" x="608" y="68">One short pass on day t</text>
-              <text x="608" y="88">May mix in replayed older text</text>
-              <text x="608" y="116">No extra epochs, no peeking ahead</text>
-              <rect class="ibox" x="592" y="154" width="280" height="92" rx="8"/>
-              <text class="ih" x="608" y="180">Causal memory</text>
-              <text x="608" y="200">1980–2023 base text</text>
-              <text x="608" y="217">and days up to t − 1</text>
-              <path class="iarrow" d="M732 152V137" marker-end="url(#id-head)"/>
+              <text class="ih" x="617" y="26.5">Train once on t + 1</text>
+              <rect class="ibox" x="592" y="42" width="280" height="110" rx="8"/>
+              <text class="ih" x="608" y="71.5">One short pass</text>
+              <text x="608" y="98">Only after day t + 1 is scored.</text>
+              <text x="608" y="129">No extra epochs, no peeking ahead</text>
+              <rect class="ibox" x="592" y="170" width="280" height="92" rx="8"/>
+              <text class="ih" x="608" y="199.5">Causal memory for replay</text>
+              <text x="608" y="226">1980–2023 base text</text>
+              <text x="608" y="243">and days up to t</text>
+              <path class="iarrow" d="M732 168V155" marker-end="url(#id-head)"/>
 
-              <path class="iarrow" d="M874 88H902V144H929" marker-end="url(#id-head)"/>
+              <path class="iarrow" d="M874 97H902V152H929" marker-end="url(#id-head)"/>
 
-              <circle class="ibadge" cx="941" cy="66" r="9"/><text class="inum" x="941" y="70" text-anchor="middle">3</text>
-              <text class="il" x="957" y="70">Move on</text>
-              <rect class="ibox" x="932" y="86" width="172" height="116" rx="8"/>
-              <text class="ih" x="948" y="116">Model, day t</text>
-              <text x="948" y="140">Older text re-scored</text>
-              <text x="948" y="157">every two weeks</text>
-              <circle class="k-ret" cx="952" cy="180" r="4"/><text class="il" x="962" y="184">Retention BPB</text>
+              <circle class="ibadge" cx="941" cy="74" r="9"/><text class="inum" x="941" y="78" text-anchor="middle">3</text>
+              <text class="ih" x="957" y="78.5">Advance</text>
+              <rect class="ibox" x="932" y="94" width="172" height="116" rx="8"/>
+              <text class="ih" x="948" y="124">Model at day t + 1</text>
+              <text x="948" y="148">Diagnostic, not ranked:</text>
+              <text x="948" y="165">older text re-scored</text>
+              <text x="948" y="182">every two weeks</text>
+              <circle class="k-ret" cx="952" cy="196" r="3.5"/><text x="961" y="200">Retention BPB</text>
 
-              <path class="iarrow" d="M1018 204V272Q1018 280 1010 280H112Q104 280 104 272V205" marker-end="url(#id-head)"/>
-              <text class="il" x="561" y="270" text-anchor="middle">Next day: repeat 726 times, always forward</text>
+              <path class="iarrow" d="M1018 212V290Q1018 298 1010 298H112Q104 298 104 290V213" marker-end="url(#id-head)"/>
+              <text class="il" x="561" y="288" text-anchor="middle">Next day: repeat 726 times, always forward</text>
             </svg>
           </div>
         </figure>
 
         <dl class="defs">
-          <div class="def"><dt><span class="def-dot" style="background:var(--c1);"></span>Forward BPB</dt><dd>How well the model compresses today's unseen text before it trains on it.</dd></div>
-          <div class="def"><dt><span class="def-dot" style="background:var(--c2);"></span>Adaptation BPB</dt><dd>Not scored on this track: the model gets one short pass per day and moves on.</dd></div>
-          <div class="def"><dt><span class="def-dot" style="background:var(--c3);"></span>Retention BPB</dt><dd>Earlier text re-scored every two weeks: how much old knowledge survives.</dd></div>
-          <div class="def"><dt><span class="def-dot" style="background:var(--c4);"></span>Shock window</dt><dd>Forward BPB on only the 44 days around the yen carry unwind, the US election, DeepSeek and the tariffs.</dd></div>
-          <div class="def"><dt><span class="def-dot" style="background:var(--c3);"></span>Crisis retention</dt><dd>The final model re-scored on four crisis days from 2024 and 2025.</dd></div>
-          <div class="def"><dt><span class="def-dot" style="background:var(--c5);"></span>Forecast probe</dt><dd>Compression of new prediction-market, filing and policy text before training on that day.</dd></div>
+          <div class="def"><dt><span class="def-dot" style="background:var(--c1);"></span>Next-Future BPB (t+1)<span class="def-tag primary">Primary</span></dt><dd>How well the model compresses the next unseen day, scored before it trains on it. This sets the rank.</dd></div>
+          <div class="def"><dt><span class="def-dot" style="background:var(--c5);"></span>Forecast probe (t+1)<span class="def-tag primary">Primary, breaks ties</span></dt><dd>The same test on the next day's prediction-market, filing and policy text only.</dd></div>
+          <div class="def"><dt><span class="def-dot open"></span>Multi-Horizon (t+7, t+30)<span class="def-tag">Pure forward eval</span></dt><dd>The same model scored a week and a month ahead, with no training on those days. Optional.</dd></div>
+          <div class="def"><dt><span class="def-dot" style="background:var(--c4);"></span>Shock window<span class="def-tag">Diagnostic</span></dt><dd>Next-Future BPB on only the 44 days around the yen carry unwind, the US election, DeepSeek and the tariffs.</dd></div>
+          <div class="def"><dt><span class="def-dot" style="background:var(--c3);"></span>Crisis retention<span class="def-tag">Diagnostic</span></dt><dd>The final model re-scored on four crisis days from 2024 and 2025.</dd></div>
+          <div class="def"><dt><span class="def-dot" style="background:var(--c3);"></span>Retention<span class="def-tag">Diagnostic</span></dt><dd>Earlier text re-scored every two weeks. Adaptation is not scored here: each day gets one pass.</dd></div>
         </dl>
         <p class="def-foot">
           <strong>BPB is bits per byte</strong>: how many bits the model needs to encode one byte of text, so lower is always better.
-          The ranking score, <strong>CL-BPB</strong>, is 50% Forward and 50% Retention on this track.
+          Runs are ranked by <strong>Next-Future BPB</strong> averaged over the 726 days; ties go to the better forecast score.
+          <strong>CL-BPB</strong>, the older blended score (50% Next-Future, 50% Retention on this track), is kept as a diagnostic.
         </p>
         <div class="kpi-grid" id="daily-kpi-grid"></div>
       </section>
@@ -1545,10 +1613,10 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         <div class="card">
           <div class="toolbar">
             <div class="seg" id="daily-metric-tabs" role="tablist" aria-label="Daily metric">
-              <button class="pill-btn active" data-metric="forward_bpb" onclick="setHfMetric('daily', 'forward_bpb', this)">Forward</button>
+              <button class="pill-btn active" data-metric="forward_bpb" onclick="setHfMetric('daily', 'forward_bpb', this)">Next-Future (t+1)</button>
               <button class="pill-btn" data-metric="forecast_bpb" onclick="setHfMetric('daily', 'forecast_bpb', this)">Forecast</button>
-              <button class="pill-btn" data-metric="retention_bpb" onclick="setHfMetric('daily', 'retention_bpb', this)">Retention</button>
-              <button class="pill-btn" data-metric="base_drift" onclick="setHfMetric('daily', 'base_drift', this)">Base drift</button>
+              <button class="pill-btn" data-metric="retention_bpb" onclick="setHfMetric('daily', 'retention_bpb', this)">Retention (diag)</button>
+              <button class="pill-btn" data-metric="base_drift" onclick="setHfMetric('daily', 'base_drift', this)">Base drift (diag)</button>
             </div>
             <div class="ctl-row">
               <div class="seg" id="daily-smooth-tabs">
@@ -1578,8 +1646,8 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
           <div>
             <h2 class="sec-title">Leaderboard<span class="count" id="daily-lb-total">0</span></h2>
             <p class="sec-subtitle">
-              Click a header to sort, or a row for its full settings, curves and receipt ID. ΔForget is how much worse the final model is on
-              1980–2023 text than when the stream began.
+              Ranked by Next-Future BPB (t+1), then by forecast score. Click a header to sort, or a row for its settings, curves and
+              receipt ID. ΔForget is how much worse the final model is on 1980–2023 text than when the stream began.
             </p>
           </div>
         </div>
@@ -1589,41 +1657,33 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         </details>
         <div class="card">
           <div class="toolbar">
+            <div class="seg" id="daily-lb-views" role="group" aria-label="Leaderboard columns">
+              <button class="pill-btn active" data-view="primary" onclick="setLbView('daily', 'primary', this)">Next-Future + Forecast</button>
+              <button class="pill-btn" data-view="horizons" onclick="setLbView('daily', 'horizons', this)">Multi-Horizon (t+1..k)</button>
+              <button class="pill-btn" data-view="all" onclick="setLbView('daily', 'all', this)">All Metrics (+ Diagnostics)</button>
+            </div>
+            <span id="daily-lb-showing" class="showing"></span>
+          </div>
+          <div class="toolbar">
             <div class="seg" id="daily-lb-filters">
-              <button class="pill-btn active" data-filter="all" onclick="setHfLbFilter('daily', 'all', this)">All</button>
-              <button class="pill-btn" data-filter="small" onclick="setHfLbFilter('daily', 'small', this)">88M</button>
-              <button class="pill-btn" data-filter="medium" onclick="setHfLbFilter('daily', 'medium', this)">308M</button>
-              <button class="pill-btn" data-filter="large" onclick="setHfLbFilter('daily', 'large', this)">560M</button>
-              <button class="pill-btn" data-filter="arch_v2" onclick="setHfLbFilter('daily', 'arch_v2', this)">Arch v2</button>
-              <button class="pill-btn" data-filter="pos_transfer" onclick="setHfLbFilter('daily', 'pos_transfer', this)">No forgetting</button>
+              <button class="pill-btn active" data-filter="all" onclick="setLbFilter('daily', 'all', this)">All</button>
+              <button class="pill-btn" data-filter="small" onclick="setLbFilter('daily', 'small', this)">88M</button>
+              <button class="pill-btn" data-filter="medium" onclick="setLbFilter('daily', 'medium', this)">308M</button>
+              <button class="pill-btn" data-filter="large" onclick="setLbFilter('daily', 'large', this)">560M</button>
+              <button class="pill-btn" data-filter="arch_v2" onclick="setLbFilter('daily', 'arch_v2', this)">Arch v2</button>
+              <button class="pill-btn" data-filter="pos_transfer" onclick="setLbFilter('daily', 'pos_transfer', this)">No forgetting</button>
             </div>
             <div class="ctl-row">
-              <input id="daily-lb-search" class="ctrl" type="text" placeholder="Search runs" oninput="renderHfLeaderboard('daily')" style="min-width:200px;" />
-              <select id="daily-lb-strategy" class="ctrl" onchange="renderHfLeaderboard('daily')" aria-label="Filter by strategy">
+              <input id="daily-lb-search" class="ctrl" type="text" placeholder="Search strategy, size, receipt ID" oninput="renderLeaderboard('daily')" style="min-width:220px;" />
+              <select id="daily-lb-strategy" class="ctrl" onchange="renderLeaderboard('daily')" aria-label="Filter by strategy">
                 <option value="">All strategies</option>
               </select>
-              <span id="daily-lb-showing" class="showing"></span>
             </div>
           </div>
+          <p class="note hidden" id="daily-lb-note" style="margin:0 0 12px;"></p>
           <div class="table-wrap lb-wrap">
             <table class="lb">
-              <thead>
-                <tr>
-                  <th onclick="sortHfLb('daily', 'rank')">#<span id="daily-sort-rank">▲</span></th>
-                  <th onclick="sortHfLb('daily', 'strategy')">Strategy<span id="daily-sort-strategy"></span></th>
-                  <th onclick="sortHfLb('daily', 'model_preset')">Size<span id="daily-sort-model_preset"></span></th>
-                  <th onclick="sortHfLb('daily', 'run_name')">Settings<span id="daily-sort-run_name"></span></th>
-                  <th class="r" onclick="sortHfLb('daily', 'cl_bpb')">CL-BPB<span id="daily-sort-cl_bpb"></span></th>
-                  <th class="r" onclick="sortHfLb('daily', 'mean_forward_bpb')">Fwd<span id="daily-sort-mean_forward_bpb"></span></th>
-                  <th class="r" onclick="sortHfLb('daily', 'mean_adaptation_bpb')">Adapt<span id="daily-sort-mean_adaptation_bpb"></span></th>
-                  <th class="r" onclick="sortHfLb('daily', 'mean_retention_bpb')">Ret<span id="daily-sort-mean_retention_bpb"></span></th>
-                  <th class="r" onclick="sortHfLb('daily', 'shock_window_bpb')">Shock<span id="daily-sort-shock_window_bpb"></span></th>
-                  <th class="r" onclick="sortHfLb('daily', 'crisis_retention_bpb')">Crisis<span id="daily-sort-crisis_retention_bpb"></span></th>
-                  <th class="r" onclick="sortHfLb('daily', 'forecast_bpb')">Forecast<span id="daily-sort-forecast_bpb"></span></th>
-                  <th class="r" onclick="sortHfLb('daily', 'forgetting_delta')">ΔForget<span id="daily-sort-forgetting_delta"></span></th>
-                  <th class="r" onclick="sortHfLb('daily', 'train_wall_sec')">Time<span id="daily-sort-train_wall_sec"></span></th>
-                </tr>
-              </thead>
+              <thead id="daily-lb-head"></thead>
               <tbody id="daily-lb-tbody"></tbody>
             </table>
           </div>
@@ -1661,7 +1721,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
 
   <div id="tooltip" class="tooltip-box" role="status" aria-live="polite"></div>
 
-  <script id="cl-dashboard-data" type="application/json" data-src="./data.json?v=3b986308fb"></script>
+  <script id="cl-dashboard-data" type="application/json" data-src="./data.json?v=64f6bdc8a0"></script>
   <script>
     let DATA = {};
     let ALL_RUNS = [];
@@ -1720,6 +1780,8 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const ret = decodeOptSeries(pa.r, n);
       const baseRet = decodeOptSeries(pa.b, n);
       const fc = decodeOptSeries(pa.fc, n);
+      // Scores for k >= 2, keyed by horizon. Entry i is the model that also scored forward[i], looking k - 1 anchors past it.
+      const fh = Object.entries(pa.fh || {}).map(([k, spec]) => [k, decodeOptSeries(spec, n)]);
       const stMap = {};
       if (Array.isArray(pa.st)) {
         for (const pair of pa.st) stMap[pair[0]] = pair[1];
@@ -1729,6 +1791,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       for (let i = 0; i < n; i++) {
         const fv = fwd[i];
         const av = adapt[i];
+        const far = fh.filter(([, vals]) => vals[i] != null).map(([k, vals]) => [k, vals[i]]);
         perAnchor[i] = {
           anchor_year: yrs ? yrs[i] : null,
           anchor_id: ids ? ids[i] : (yrs && yrs[i] != null ? String(yrs[i]) : String(i)),
@@ -1739,6 +1802,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
           base_retention_bpb: baseRet[i],
           plasticity_gain: (fv != null && av != null) ? Number((fv - av).toFixed(4)) : null,
           forecast_bpb: fc[i],
+          future_horizon_bpb: far.length ? Object.fromEntries([['1', fv], ...far]) : null,
           shock_tag: stMap[i] || '',
           crisis_probe: cpSet.has(i)
         };
@@ -1790,34 +1854,18 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       activeTrack: 'annual',
       trajMetric: 'forward_bpb',
       trajRuns: [],
-      scaleMetric: 'cl_bpb',
+      scaleMetric: 'mean_forward_bpb',
       paretoFilter: 'all',
       sweepTab: 'anchor_lr',
-      lbFilter: 'all',
-      lbSortCol: 'rank',
-      lbSortAsc: true,
-      lbExpanded: null,
-      lbHighlighted: null,
       archMetric: 'tokens',
+      lb: {
+        annual: { view: 'primary', filter: 'all', sortCol: 'rank', sortAsc: true, expanded: null },
+        weekly: { view: 'primary', filter: 'all', sortCol: 'rank', sortAsc: true, expanded: null },
+        daily: { view: 'primary', filter: 'all', sortCol: 'rank', sortAsc: true, expanded: null }
+      },
       hf: {
-        weekly: {
-          metric: 'forward_bpb',
-          smoothWin: 1,
-          runs: [],
-          lbFilter: 'all',
-          lbSortCol: 'rank',
-          lbSortAsc: true,
-          lbExpanded: null
-        },
-        daily: {
-          metric: 'forward_bpb',
-          smoothWin: 7,
-          runs: [],
-          lbFilter: 'all',
-          lbSortCol: 'rank',
-          lbSortAsc: true,
-          lbExpanded: null
-        }
+        weekly: { metric: 'forward_bpb', smoothWin: 1, runs: [] },
+        daily: { metric: 'forward_bpb', smoothWin: 7, runs: [] }
       }
     };
 
@@ -1852,7 +1900,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
     }
 
     /* ---------------- Human-readable run names ----------------
-       Raw receipt IDs (run_name) appear only in the leaderboard drawer and in hover titles. */
+       Raw receipt IDs (run_name) appear only in the leaderboard drawer. */
     const STRATEGIES = {
       naive: ['Naive Online', 'Trains on the new period only. This is the baseline.'],
       ewc: ['EWC', 'Penalizes changes to the weights that mattered most for earlier text.'],
@@ -1886,14 +1934,14 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       return RUN_MAP[r.run_name] || WEEKLY_MAP[r.run_name] || DAILY_MAP[r.run_name] || r;
     }
 
-    function isDoubleHorizon(r) {
+    // Runs that train 320 steps per year instead of 160. Called "2× steps" because "horizon" means t+k here.
+    function isDoubleSteps(r) {
       return String((fullRun(r) || {}).track || '').toLowerCase() === '10b-cl-2x';
     }
 
-    // Matched groups ignore run length, so reject any that compare a 2× horizon run with a 1× run.
-    function sameHorizon(group) {
-      const runs = group.points.flatMap(p => p.run_names || [p.rep.run_name]).map(n => RUN_MAP[n]).filter(Boolean);
-      return new Set(runs.map(r => r.track)).size <= 1;
+    // "560M · Volume + Recency + EMA", flagged when the run trained twice as long per year.
+    function recipeLabel(r) {
+      return `${humanSize(r)} · ${humanStrategy(r.strategy)}${isDoubleSteps(r) ? ', 2× steps' : ''}`;
     }
 
     // Settings in the order a reader would use to tell two similar runs apart.
@@ -1924,7 +1972,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       base.forEach((b, i) => { (groups[b] = groups[b] || []).push(i); });
       const out = {};
       for (const [label, idxs] of Object.entries(groups)) {
-        const quals = idxs.map(i => (isDoubleHorizon(list[i]) ? ['2× horizon'] : []));
+        const quals = idxs.map(i => (isDoubleSteps(list[i]) ? ['2× steps'] : []));
         const isV1 = idxs.map(i => {
           const full = fullRun(list[i]);
           return !(full.hyperparams || full).arch_v2;
@@ -2043,10 +2091,15 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       return `<span class="${ok ? 'ok' : 'warn'}"><span class="v">${ok ? 'no leakage found' : `${count} leakage violations`}</span></span>`;
     }
 
-    // One label, one number, one plain line. The receipt behind a number is available on hover only.
-    function kpiCell(label, value, sub, run) {
-      const title = run ? ` title="Receipt: ${esc(run.run_name)}"` : '';
-      return `<div class="kpi-card"${title}><div class="kpi-label">${label}</div><div class="kpi-value">${value}</div><div class="kpi-sub">${sub}</div></div>`;
+    // One label, one number, one plain line.
+    function kpiCell(label, value, sub) {
+      return `<div class="kpi-card"><div class="kpi-label">${label}</div><div class="kpi-value">${value}</div><div class="kpi-sub">${sub}</div></div>`;
+    }
+
+    // KPI for the leading run on one metric: its score, then the recipe that got it.
+    function leaderKpi(label, run, key, note = '') {
+      if (!run) return kpiCell(label, '—', 'No verified runs yet');
+      return kpiCell(label, fmtOptBpb(run[key]), esc(recipeLabel(run)) + (note ? `<br>${note}` : ''));
     }
 
     function signCls(v) {
@@ -2062,7 +2115,6 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       document.getElementById('gen-ts').textContent = DATA.generated_at || '';
       document.getElementById('footer-runs').textContent = String(nAll);
       document.getElementById('footer-sha').textContent = shas;
-      document.getElementById('lb-total-badge').textContent = String(k.total_runs || 0);
 
       document.getElementById('hero-badges').innerHTML = [
         metaItem('track', '10b-cl'),
@@ -2071,23 +2123,19 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         metaItem('data sha', esc(shas)),
       ].join('');
 
-      const bo = k.best_overall;
-      const bm = k.best_medium;
-      const bs = k.best_small;
       const bp = k.by_preset || {};
       const nSizes = ['small', 'medium', 'large'].filter(p => bp[p]).length;
-      const none = 'No verified runs yet';
 
       document.getElementById('kpi-grid').innerHTML = [
-        kpiCell('Best CL-BPB', bo ? bo.cl_bpb.toFixed(4) : '—', bo ? `${humanSize(bo)} · ${humanStrategy(bo.strategy)}` : none, bo),
-        kpiCell('Best at 308M', bm ? bm.cl_bpb.toFixed(4) : '—', bm ? humanStrategy(bm.strategy) : none, bm),
-        kpiCell('Best at 88M', bs ? bs.cl_bpb.toFixed(4) : '—', bs ? humanStrategy(bs.strategy) : none, bs),
+        leaderKpi('Best Next-Future (t+1)', k.best_overall, 'mean_forward_bpb'),
+        leaderKpi('Best 308M (t+1)', k.best_medium, 'mean_forward_bpb'),
+        leaderKpi('Best 88M (t+1)', k.best_small, 'mean_forward_bpb'),
         kpiCell('Verified runs', String(k.total_runs || 0), `across ${nSizes} model size${nSizes === 1 ? '' : 's'}`),
         kpiCell('Archive tokens', fmtCompactTokens(ARCHIVE.bpe_tokens || 0), `1980–2026, ${ARCHIVE.source_count || 0} sources`),
       ].join('');
     }
 
-    /* ---------------- Illustration B: three update speeds ---------------- */
+    /* ---------------- Illustration 2: three update speeds ---------------- */
     // Week or day anchor id ("2020-W10", "2024-08-01") to a fractional year.
     function anchorYear(id) {
       const wk = /^(\d{4})-W(\d{2})$/.exec(id || '');
@@ -2096,10 +2144,31 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       return d ? Number(d[1]) + (Number(d[2]) - 1) / 12 + Number(d[3]) / 366 : null;
     }
 
-    function renderRegimeIllustration() {
-      const svg = document.getElementById('illus-regimes');
+    function joinAnd(xs) {
+      return xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : (xs[0] || '');
+    }
+
+    function renderSpeedIllustration() {
+      const svg = document.getElementById('illus-speeds');
       const a2 = getHfArchive('weekly'), a3 = getHfArchive('daily');
-      const bestOf = { annual: (ANALYTICS.kpis || {}).best_overall, weekly: getHfAnalytics('weekly').best_overall, daily: getHfAnalytics('daily').best_overall };
+      const rows = [
+        { key: 'annual', name: 'Annual', word: 'yearly', period: 'year', sub: '26 steps, slow drift', from: 2001, to: 2027 },
+        { key: 'weekly', name: 'Weekly', word: 'weekly', period: 'week', sub: `${a2.num_anchors || 261} steps, sudden shocks`, from: 2020, to: 2025 },
+        { key: 'daily', name: 'Daily', word: 'daily', period: 'day', sub: `${a3.num_anchors || 726} steps, one pass`, from: 2024, to: 2026 }
+      ];
+      // Each row shows its Next-Future winner, plus the forecast-probe winner when that is a different strategy.
+      const top = 64, rowH = 80, blockH = 56;
+      let bottom = top;
+      for (const r of rows) {
+        const k = getTrackKpis(r.key);
+        const next = k.best_overall, fc = k.best_forecast;
+        r.winners = next ? [{ run: next, metric: 't+1', score: next.mean_forward_bpb }] : [];
+        if (next && fc && fc.strategy !== next.strategy) r.winners.push({ run: fc, metric: 'Forecast', score: fc.forecast_bpb });
+        r.cy = bottom + rowH / 2;
+        bottom += rowH + Math.max(0, r.winners.length - 1) * blockH;
+        r.bottom = bottom;
+      }
+      svg.setAttribute('viewBox', `0 0 1120 ${bottom + 38}`);
 
       // Piecewise-linear time axis: recent years get more room. Knots are the starts of these years.
       const knots = [[1980, 200], [2001, 290], [2020, 410], [2024, 600], [2027, 762]];
@@ -2115,92 +2184,101 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
 
       // Header, dated cutoffs and row rules
       const cols = { volume: 836, recency: 900, ema: 958, replay: 1000 };
-      out.push(`<text class="ih" x="804" y="30">Winning recipe</text>`);
+      out.push(`<text class="ih" x="804" y="30">Winning recipe<tspan class="isub" dx="8">by Next-Future BPB (t+1)</tspan></text>`);
       out.push(`<text x="${cols.volume}" y="54" text-anchor="middle">Volume</text>`);
       out.push(`<text x="${cols.recency}" y="54" text-anchor="middle">Recency</text>`);
       out.push(`<text x="${cols.ema}" y="54" text-anchor="middle">EMA</text>`);
       out.push(`<text x="${cols.replay}" y="54">Replay share</text>`);
       [[1980, '1980'], [2001, '2000'], [2020, '2019'], [2024, '2023'], [2027, '2026']].forEach(([y, label]) => {
         out.push(`<text class="imono" x="${f(tx(y))}" y="54" text-anchor="middle">${label}</text>`);
-        out.push(`<line class="irule" x1="${f(tx(y))}" y1="64" x2="${f(tx(y))}" y2="304"/>`);
+        out.push(`<line class="irule" x1="${f(tx(y))}" y1="${top}" x2="${f(tx(y))}" y2="${bottom}"/>`);
       });
-      [64, 144, 224, 304].forEach(y => out.push(`<line class="irule" x1="16" y1="${y}" x2="1104" y2="${y}"/>`));
-      out.push(`<line class="irule" x1="784" y1="16" x2="784" y2="304"/>`);
+      [top, ...rows.map(r => r.bottom)].forEach(y => out.push(`<line class="irule" x1="16" y1="${y}" x2="1104" y2="${y}"/>`));
+      out.push(`<line class="irule" x1="784" y1="16" x2="784" y2="${bottom}"/>`);
 
-      const rows = [
-        { key: 'annual', name: 'Annual', sub: '26 steps, slow drift', cy: 104, from: 2001, to: 2027 },
-        { key: 'weekly', name: 'Weekly', sub: `${a2.num_anchors || 261} steps, sudden shocks`, cy: 184, from: 2020, to: 2025 },
-        { key: 'daily', name: 'Daily', sub: `${a3.num_anchors || 726} steps, one pass`, cy: 264, from: 2024, to: 2026 }
-      ];
       for (const r of rows) {
-        const top = r.cy + 6, h = 14;
+        const y0 = r.cy + 6, h = 14;
         const x0 = tx(1980), xs = tx(r.from), xe = tx(r.to);
         out.push(`<text class="ih" x="16" y="${r.cy - 2}">${r.name}</text><text x="16" y="${r.cy + 17}">${esc(r.sub)}</text>`);
-        out.push(`<rect class="k-base" x="${f(x0)}" y="${top}" width="${f(xs - x0 - 2)}" height="${h}" rx="2"/>`);
+        out.push(`<rect class="k-base" x="${f(x0)}" y="${y0}" width="${f(xs - x0 - 2)}" height="${h}" rx="2"/>`);
         if (r.key === 'annual') {
           for (let y = r.from; y < r.to; y++) {
-            out.push(`<rect class="k-fwd" x="${f(tx(y))}" y="${top}" width="${f(tx(y + 1) - tx(y) - 1.6)}" height="${h}" rx="1"/>`);
+            out.push(`<rect class="k-fwd" x="${f(tx(y))}" y="${y0}" width="${f(tx(y + 1) - tx(y) - 1.6)}" height="${h}" rx="1"/>`);
           }
         } else if (r.key === 'weekly') {
           // Drawn as one tick per four weeks; single weeks would be under one pixel.
           const n = Math.round((r.to - r.from) * 13), step = (xe - xs) / n;
-          for (let i = 0; i < n; i++) out.push(`<rect class="k-fwd" x="${f(xs + i * step)}" y="${top}" width="${f(step - 1.2)}" height="${h}"/>`);
+          for (let i = 0; i < n; i++) out.push(`<rect class="k-fwd" x="${f(xs + i * step)}" y="${y0}" width="${f(step - 1.2)}" height="${h}"/>`);
         } else {
-          out.push(`<rect class="k-fwd" x="${f(xs)}" y="${top}" width="${f(xe - xs)}" height="${h}"/>`);
+          out.push(`<rect class="k-fwd" x="${f(xs)}" y="${y0}" width="${f(xe - xs)}" height="${h}"/>`);
         }
       }
 
       // Weekly shock pins
+      const weekly = rows[1], daily = rows[2];
       const pinNames = { covid_2020: 'COVID-19', ukraine_inflation_2022: 'Ukraine', svb_gpt4_2023: 'SVB', yen_carry_2024: 'Yen carry' };
       for (const b of a2.shock_bands || []) {
         const y0 = anchorYear(b.start_id), y1 = anchorYear(b.end_id);
         if (y0 == null || y1 == null || !pinNames[b.tag]) continue;
         const x = tx((y0 + y1) / 2);
-        out.push(`<rect class="k-shock" x="${f(x - 1)}" y="172" width="2" height="32"/><circle class="k-shock" cx="${f(x)}" cy="172" r="3.5"/>`);
-        out.push(`<text class="il ihalo" x="${f(x)}" y="162" text-anchor="middle">${pinNames[b.tag]}</text>`);
+        out.push(`<rect class="k-shock" x="${f(x - 1)}" y="${weekly.cy - 12}" width="2" height="32"/><circle class="k-shock" cx="${f(x)}" cy="${weekly.cy - 12}" r="3.5"/>`);
+        out.push(`<text class="il ihalo" x="${f(x)}" y="${weekly.cy - 22}" text-anchor="middle">${pinNames[b.tag]}</text>`);
       }
       // Daily forecast probes
       const fx0 = tx(2024), fx1 = tx(2026);
-      for (let i = 0; i < 14; i++) out.push(`<circle class="k-fc" cx="${f(fx0 + 4 + (i * (fx1 - fx0 - 8)) / 13)}" cy="259" r="2"/>`);
-      out.push(`<text class="il ihalo" x="${f(fx1)}" y="247" text-anchor="end">${a3.forecast_anchor_count || 0} days with forecast probes</text>`);
+      for (let i = 0; i < 14; i++) out.push(`<circle class="k-fc" cx="${f(fx0 + 4 + (i * (fx1 - fx0 - 8)) / 13)}" cy="${daily.cy - 5}" r="2"/>`);
+      out.push(`<text class="il ihalo" x="${f(fx1)}" y="${daily.cy - 17}" text-anchor="end">${a3.forecast_anchor_count || 0} days with forecast probes</text>`);
 
       // What each winning recipe uses
       for (const r of rows) {
-        const b = bestOf[r.key];
-        if (!b) {
-          out.push(`<text x="804" y="${r.cy + 4}">No verified runs yet</text>`);
-          continue;
-        }
-        const s = String(b.strategy);
-        const uses = { volume: /size|adaptive|^(ema_)?replay$/.test(s), recency: /log/.test(s), ema: /^ema_/.test(s) };
-        out.push(`<text class="ih" x="804" y="${r.cy - 10}">${esc(humanStrategy(s))}</text>`);
-        for (const c of ['volume', 'recency', 'ema']) {
-          out.push(uses[c]
-            ? `<circle class="ibadge" cx="${cols[c]}" cy="${r.cy + 14}" r="6"/>`
-            : `<circle class="ioff" cx="${cols[c]}" cy="${r.cy + 14}" r="5.5"/>`);
-        }
-        const share = Math.max(0, Math.min(1, Number(b.replay_ratio) || 0));
-        out.push(`<rect class="ioff" x="${cols.replay}" y="${r.cy + 10}" width="56" height="8" rx="2"/>`);
-        if (share > 0) out.push(`<rect class="ibadge" x="${cols.replay}" y="${r.cy + 10}" width="${f(56 * share)}" height="8" rx="2"/>`);
-        out.push(`<text class="il" x="1104" y="${r.cy + 18}" text-anchor="end">${fmtPct(share)}</text>`);
+        if (!r.winners.length) out.push(`<text x="804" y="${r.cy + 4}">No verified runs yet</text>`);
+        r.winners.forEach((w, i) => {
+          const y = r.cy + i * blockH;
+          const s = String(w.run.strategy);
+          const uses = { volume: /size|adaptive|^(ema_)?replay$/.test(s), recency: /log/.test(s), ema: /^ema_/.test(s) };
+          out.push(`<text class="ih" x="804" y="${y - 10}">${esc(humanStrategy(s))}</text>`);
+          out.push(`<text class="imono" x="1104" y="${y - 10}" text-anchor="end">${w.metric} <tspan class="il">${fmtOptBpb(w.score)}</tspan></text>`);
+          for (const c of ['volume', 'recency', 'ema']) {
+            out.push(uses[c]
+              ? `<circle class="ibadge" cx="${cols[c]}" cy="${y + 14}" r="6"/>`
+              : `<circle class="ioff" cx="${cols[c]}" cy="${y + 14}" r="5.5"/>`);
+          }
+          const share = Math.max(0, Math.min(1, Number(w.run.replay_ratio) || 0));
+          out.push(`<rect class="ioff" x="${cols.replay}" y="${y + 10}" width="56" height="8" rx="2"/>`);
+          if (share > 0) out.push(`<rect class="ibadge" x="${cols.replay}" y="${y + 10}" width="${f(56 * share)}" height="8" rx="2"/>`);
+          out.push(`<text class="il" x="1104" y="${y + 18}" text-anchor="end">${fmtPct(share)}</text>`);
+        });
       }
 
       // Key
-      out.push(`<rect class="k-base" x="200" y="318" width="14" height="10" rx="2"/><text x="221" y="327">Base training</text>`);
-      out.push(`<rect class="k-fwd" x="324" y="318" width="14" height="10" rx="2"/><text x="345" y="327">Updates in order</text>`);
-      out.push(`<circle class="k-shock" cx="470" cy="323" r="3.5"/><text x="480" y="327">Shock window</text>`);
-      out.push(`<text x="762" y="327" text-anchor="end">Recent years are stretched</text>`);
+      const ky = bottom + 14;
+      out.push(`<rect class="k-base" x="200" y="${ky}" width="14" height="10" rx="2"/><text x="221" y="${ky + 9}">Base training</text>`);
+      out.push(`<rect class="k-fwd" x="324" y="${ky}" width="14" height="10" rx="2"/><text x="345" y="${ky + 9}">Scored, then trained on</text>`);
+      out.push(`<circle class="k-shock" cx="506" cy="${ky + 5}" r="3.5"/><text x="516" y="${ky + 9}">Shock window</text>`);
+      out.push(`<text x="762" y="${ky + 9}" text-anchor="end">Recent years are stretched</text>`);
       svg.innerHTML = out.join('');
 
-      const winners = ['annual', 'weekly', 'daily'].map(k => bestOf[k]).filter(Boolean);
-      const distinct = new Set(winners.map(b => b.strategy)).size;
-      document.getElementById('regimes-title').textContent = distinct > 1
+      // Caption sentences come from the data, so they stay true as new receipts land.
+      const ran = rows.filter(r => r.winners.length);
+      const byStrategy = new Map();
+      for (const r of ran) {
+        const s = r.winners[0].run.strategy;
+        byStrategy.set(s, [...(byStrategy.get(s) || []), r.word]);
+      }
+      document.getElementById('speeds-title').textContent = byStrategy.size > 1
         ? 'The winning recipe flips with update frequency'
         : 'One archive, three update speeds';
-      document.getElementById('regimes-caption').textContent = (distinct === 3
-        ? 'Update once a year, once a week or once a day, and a different strategy wins each time.'
-        : 'Three update speeds, with the best strategy found so far for each.') +
-        ' Filled dots show what the winner uses; EMA means scoring a slow running average of the weights.';
+      const lead = [...byStrategy].map(([s, words]) => `${joinAnd(words)} updates predict the next period best with ${humanStrategy(s)}`).join('; ');
+      const splits = ran.filter(r => r.winners.length > 1).map(r => {
+        const [next, fc] = r.winners.map(w => w.run.strategy);
+        const rival = Math.min(...getTrackRuns(r.key).filter(x => x.strategy === fc).map(x => x.summary.mean_forward_bpb));
+        return `On the ${r.word} track ${humanStrategy(next)} leads the next ${r.period} by ${(rival - r.winners[0].score).toFixed(4)} BPB, but ${humanStrategy(fc)} leads the forecast probe.`;
+      });
+      document.getElementById('speeds-caption').textContent = [
+        lead ? `${lead.charAt(0).toUpperCase()}${lead.slice(1)}.` : '',
+        ...splits,
+        'Filled dots show what each winner uses; EMA means scoring a slow running average of the weights.'
+      ].filter(Boolean).join(' ');
     }
 
     /* ---------------- Section 2: Findings ---------------- */
@@ -2212,25 +2290,26 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const mean = xs => xs.reduce((a, b) => a + b, 0) / xs.length;
       const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
       // Two-sided comparisons that differ in exactly one setting; `on` is the variant under test.
-      const matched = (pairs, on, off) => (pairs || []).filter(sameHorizon).map(p => {
+      const matched = (pairs, on, off) => (pairs || []).map(p => {
         const a = p.points.find(x => x.variant === on), b = p.points.find(x => x.variant === off);
-        return a && b ? { d: a.cl_bpb_mean - b.cl_bpb_mean, speed: b.wall_mean / a.wall_mean } : null;
+        return a && b ? { d: a.fwd_mean - b.fwd_mean, speed: b.wall_mean / a.wall_mean } : null;
       }).filter(Boolean);
-      const bestRun = pred => RUNS.filter(pred).sort((a, b) => a.summary.cl_bpb - b.summary.cl_bpb)[0] || null;
+      // RUNS is already in rank order, so the first match is the best on Next-Future BPB.
+      const bestRun = pred => RUNS.find(pred) || null;
       const cards = [];
 
       // Smaller model with the recipe vs a larger naive one, at the same number of training steps
       const nl = fullRun(k.naive_large);
       const bm = nl && bestRun(r => r.model_preset === 'medium' && r.track === nl.track && r.strategy !== 'naive');
-      if (bm && nl && bm.summary.cl_bpb < nl.summary.cl_bpb) {
+      if (bm && nl && bm.summary.mean_forward_bpb < nl.summary.mean_forward_bpb) {
         cards.push({
           title: 'A good recipe beats a bigger model',
           big: `${(nl.num_parameters / bm.num_parameters).toFixed(1)}× smaller`,
-          body: `The best ${humanSize(bm)} run scores ${m4(bm.summary.cl_bpb)}; naive training at ${humanSize(nl)} scores ${m4(nl.summary.cl_bpb)} with the same training steps.`
+          body: `The best ${humanSize(bm)} run predicts the next year at ${m4(bm.summary.mean_forward_bpb)}; naive training at ${humanSize(nl)} scores ${m4(nl.summary.mean_forward_bpb)} with the same training steps.`
         });
       }
 
-      // Forgetting against the naive run of the same size and horizon
+      // Forgetting against the naive run of the same size and steps per year
       const bo = fullRun(k.best_overall);
       const twin = bo && bestRun(r => r.strategy === 'naive' && r.model_preset === bo.model_preset && r.track === bo.track);
       if (bo && twin && twin.summary.forgetting_delta > 0 && bo.summary.forgetting_delta < twin.summary.forgetting_delta) {
@@ -2239,7 +2318,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         cards.push({
           title: cut >= 0.9 ? 'The best run barely forgets' : 'The best run forgets less',
           big: `${Math.round(cut * 100)}% less`,
-          body: `After 26 years the naive ${humanSize(twin)} model is ${m4(twin.summary.forgetting_delta)} BPB worse on 1980–2000 text. The best run is ${left > 0 ? `${m4(left)} worse` : 'no worse at all'}.`
+          body: `Diagnostic: after 26 years the naive ${humanSize(twin)} model is ${m4(twin.summary.forgetting_delta)} BPB worse on 1980–2000 text. The best run is ${left > 0 ? `${m4(left)} worse` : 'no worse at all'}.`
         });
       }
 
@@ -2272,10 +2351,10 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       }
 
       const sched = Object.fromEntries((sw.schedule || []).map(p => [p.rep.anchor_schedule, p]));
-      if (sched.flat && sched.cosine && sched.flat.cl_bpb_mean < sched.cosine.cl_bpb_mean) {
+      if (sched.flat && sched.cosine && sched.flat.fwd_mean < sched.cosine.fwd_mean) {
         cards.push({
           title: 'Keep the learning rate constant',
-          big: `${fmtSign(sched.flat.cl_bpb_mean - sched.cosine.cl_bpb_mean)} BPB`,
+          big: `${fmtSign(sched.flat.fwd_mean - sched.cosine.fwd_mean)} BPB`,
           body: 'A constant rate within each year against cosine decay, with everything else fixed.'
         });
       }
@@ -2352,20 +2431,21 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
     }
 
     function pickerItem(r, sel) {
-      return `<div class="picker-item ${sel ? 'selected' : ''}" data-run="${esc(r.run_name)}" title="${esc(r.run_name)}">
+      const label = humanRunLabel(r), settings = runSettings(r);
+      return `<div class="picker-item ${sel ? 'selected' : ''}" data-run="${esc(r.run_name)}" title="${esc(`${label}: ${settings}`)}">
           <input type="checkbox" ${sel ? 'checked' : ''} tabindex="-1" style="pointer-events:none;" />
-          <span class="pk-name">${esc(humanRunLabel(r))}<span class="muted">${esc(runSettings(r))}</span></span>
-          <span class="mono muted">${r.summary.cl_bpb.toFixed(4)}</span>
+          <span class="pk-name">${esc(label)}<span class="muted">${esc(settings)}</span></span>
+          <span class="mono muted" title="Next-Future BPB (t+1)">${r.summary.mean_forward_bpb.toFixed(4)}</span>
         </div>`;
     }
 
-    // Legend chip shared by all three tracks: readable name and score, click to remove.
+    // Legend chip shared by all three tracks: readable name and Next-Future score, click to remove.
     function legendChips(active) {
       const labels = humanRunLabels(active.map(a => a.run));
       return active.map(({ run, color }) => `
-        <button type="button" class="legend-chip" data-run="${esc(run.run_name)}" title="Click to remove. Receipt: ${esc(run.run_name)}">
+        <button type="button" class="legend-chip" data-run="${esc(run.run_name)}" title="Mean Next-Future BPB (t+1). Click to remove.">
           <span class="tt-dot" style="background:${color};"></span>
-          <span>${esc(labels[run.run_name])} · <span class="v">${run.summary.cl_bpb.toFixed(4)}</span></span>
+          <span>${esc(labels[run.run_name])} · <span class="v">${run.summary.mean_forward_bpb.toFixed(4)}</span></span>
           <span class="x" aria-hidden="true">×</span>
         </button>
       `).join('');
@@ -2420,10 +2500,10 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const sy = v => padT + (1 - (v - yMin) / Math.max(1e-9, yMax - yMin)) * ph;
 
       const yCaption = {
-        forward_bpb: 'Forward BPB: the unseen year, before training on it',
-        adaptation_bpb: 'Adaptation BPB: the same year, after training on it',
-        retention_bpb: 'Retention BPB: all earlier years',
-        base_drift: 'Base drift: how much worse 1980–2000 text scores than right after base training'
+        forward_bpb: 'Next-Future BPB (t+1): each year scored while unseen, before training on it',
+        adaptation_bpb: 'Adaptation BPB (diagnostic): the same year, after training on it',
+        retention_bpb: 'Retention BPB (diagnostic): all earlier years',
+        base_drift: 'Base drift (diagnostic): how much worse 1980–2000 text scores than right after base training'
       };
       const out = [];
       out.push(`<text x="${padL}" y="${padT - 14}" fill="var(--muted)" font-size="11">${yCaption[state.trajMetric]}</text>`);
@@ -2477,7 +2557,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const ch = document.getElementById('traj-crosshair');
       const dots = document.getElementById('traj-dots');
       const metricNames = {
-        forward_bpb: 'forward BPB',
+        forward_bpb: 'Next-Future BPB',
         adaptation_bpb: 'adaptation BPB',
         retention_bpb: 'retention BPB',
         base_drift: 'base drift'
@@ -2547,10 +2627,10 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
     };
     const seriesLabel = s => SCALE_SERIES_LABELS[s.id] || s.label;
     const SCALE_METRIC_NAMES = {
-      cl_bpb: 'CL-BPB',
-      mean_forward_bpb: 'forward BPB',
-      mean_adaptation_bpb: 'adaptation BPB',
-      mean_retention_bpb: 'retention BPB'
+      mean_forward_bpb: 'Next-Future BPB (t+1)',
+      mean_adaptation_bpb: 'Adaptation BPB',
+      mean_retention_bpb: 'Retention BPB (diagnostic)',
+      cl_bpb: 'CL-BPB (diagnostic)'
     };
 
     function setScaleMetric(metric, btn) {
@@ -2569,8 +2649,11 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         return;
       }
 
+      const nl = ANALYTICS.kpis && ANALYTICS.kpis.naive_large;
+      const hasRef = nl && nl[state.scaleMetric] != null;
       const W = 580, H = 355;
-      const padL = 54, padR = 22, padT = 30, padB = 44;
+      // The reference line is labeled in its own right-hand gutter, so no curve can ever cross the label.
+      const padL = 54, padR = hasRef ? 84 : 22, padT = 30, padB = 44;
       const pw = W - padL - padR, ph = H - padT - padB;
       const mName = SCALE_METRIC_NAMES[state.scaleMetric] || state.scaleMetric;
 
@@ -2578,8 +2661,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const logs = allPts.map(p => Math.log10(p.num_parameters));
       const xMin = Math.min(...logs) - 0.08, xMax = Math.max(...logs) + 0.08;
       const vals = allPts.map(p => p[state.scaleMetric]);
-      const nl = ANALYTICS.kpis && ANALYTICS.kpis.naive_large;
-      if (nl && nl[state.scaleMetric] != null) vals.push(nl[state.scaleMetric]);
+      if (hasRef) vals.push(nl[state.scaleMetric]);
 
       let yMin = Math.min(...vals), yMax = Math.max(...vals);
       const span = Math.max(0.02, yMax - yMin);
@@ -2607,10 +2689,12 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       }
       out.push(`<text x="${padL + pw / 2}" y="${H - 8}" text-anchor="middle" fill="var(--muted)" font-size="10.5">model parameters, log scale</text>`);
 
-      if (nl && nl[state.scaleMetric] != null) {
+      if (hasRef) {
         const yRef = sy(nl[state.scaleMetric]);
+        const yLab = Math.max(padT + 8, Math.min(H - padB - 14, yRef - 2));
         out.push(`<line x1="${padL}" y1="${yRef.toFixed(1)}" x2="${W - padR}" y2="${yRef.toFixed(1)}" stroke="var(--muted)" stroke-opacity="0.8" stroke-dasharray="4,3"/>`);
-        out.push(`<text x="${W - padR - 4}" y="${(yRef - 5).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="10.5" class="mono">${(nl.num_parameters / 1e6).toFixed(0)}M naive ${nl[state.scaleMetric].toFixed(4)}</text>`);
+        out.push(`<text x="${W - padR + 7}" y="${yLab.toFixed(1)}" fill="var(--text)" font-size="10.5">${humanSize(nl)} naive</text>`);
+        out.push(`<text x="${W - padR + 7}" y="${(yLab + 13).toFixed(1)}" fill="var(--muted)" font-size="10.5" class="mono">${nl[state.scaleMetric].toFixed(4)}</text>`);
       }
 
       for (const s of series) {
@@ -2634,9 +2718,9 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
           showTooltip(evt, `
             <div class="tt-title">${esc(el.getAttribute('data-series'))}</div>
             <div class="muted" style="margin-bottom:4px;">${esc(humanRunLabel(r))}</div>
-            ${state.scaleMetric === 'cl_bpb' ? '' : `<div class="tt-row"><span>${esc(mName)}</span><strong class="mono">${v.toFixed(4)}</strong></div>`}
-            <div class="tt-row"><span>CL-BPB</span><strong class="mono">${r.summary.cl_bpb.toFixed(4)}</strong></div>
-            <div class="tt-row"><span>ΔForget</span><strong class="mono ${signCls(r.summary.forgetting_delta)}">${fmtSign(r.summary.forgetting_delta)}</strong></div>
+            <div class="tt-row"><span>Next-Future BPB (t+1)</span><strong class="mono">${r.summary.mean_forward_bpb.toFixed(4)}</strong></div>
+            ${state.scaleMetric === 'mean_forward_bpb' ? '' : `<div class="tt-row"><span>${esc(mName)}</span><strong class="mono">${fmtOptBpb(v)}</strong></div>`}
+            <div class="tt-row"><span>ΔForget (diag)</span><strong class="mono ${signCls(r.summary.forgetting_delta)}">${fmtSign(r.summary.forgetting_delta)}</strong></div>
           `);
         };
         el.onmouseleave = hideTooltip;
@@ -2671,7 +2755,8 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const pw = W - padL - padR, ph = H - padT - padB;
 
       const times = visible.map(r => r.summary.train_wall_sec / 60.0);
-      const bpbs = visible.map(r => r.summary.cl_bpb);
+      const score = r => r.summary.mean_forward_bpb;
+      const bpbs = visible.map(score);
       const xMin = Math.max(0, Math.min(...times) * 0.85), xMax = Math.max(...times) * 1.07;
       let yMin = Math.min(...bpbs), yMax = Math.max(...bpbs);
       const ySpan = Math.max(0.015, yMax - yMin);
@@ -2682,7 +2767,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const sy = v => padT + (1 - (v - yMin) / Math.max(1e-6, yMax - yMin)) * ph;
 
       const out = [];
-      out.push(`<text x="${padL}" y="${padT - 14}" fill="var(--muted)" font-size="11">CL-BPB, lower is better</text>`);
+      out.push(`<text x="${padL}" y="${padT - 14}" fill="var(--muted)" font-size="11">Next-Future BPB (t+1), lower is better</text>`);
       for (let i = 0; i <= 5; i++) {
         const v = yMin + (i / 5) * (yMax - yMin);
         const yy = sy(v);
@@ -2697,24 +2782,24 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       }
       out.push(`<text x="${padL + pw / 2}" y="${H - 8}" text-anchor="middle" fill="var(--muted)" font-size="10.5">wall-clock on 8×H100, minutes</text>`);
 
-      const sortedVis = [...visible].sort((a, b) => a.summary.train_wall_sec - b.summary.train_wall_sec || a.summary.cl_bpb - b.summary.cl_bpb);
+      const sortedVis = [...visible].sort((a, b) => a.summary.train_wall_sec - b.summary.train_wall_sec || score(a) - score(b));
       const hull = [];
       let bestYet = Infinity;
       for (const r of sortedVis) {
-        if (r.summary.cl_bpb < bestYet - 1e-9) {
+        if (score(r) < bestYet - 1e-9) {
           hull.push(r);
-          bestYet = r.summary.cl_bpb;
+          bestYet = score(r);
         }
       }
       const hullSet = new Set(hull.map(r => r.run_name));
       if (hull.length >= 2) {
-        const hPts = hull.map(r => `${sx(r.summary.train_wall_sec / 60).toFixed(1)},${sy(r.summary.cl_bpb).toFixed(1)}`).join(' ');
+        const hPts = hull.map(r => `${sx(r.summary.train_wall_sec / 60).toFixed(1)},${sy(score(r)).toFixed(1)}`).join(' ');
         out.push(`<polyline fill="none" stroke="var(--text-strong)" stroke-opacity="0.55" stroke-width="1.25" stroke-dasharray="4,3" points="${hPts}"/>`);
       }
 
       for (const r of visible) {
         const cx = sx(r.summary.train_wall_sec / 60);
-        const cy = sy(r.summary.cl_bpb);
+        const cy = sy(score(r));
         const col = SCALE_COLORS[r.model_preset] || 'var(--c1)';
         const isPareto = hullSet.has(r.run_name);
         const stroke = isPareto ? 'var(--text-strong)' : 'var(--bg)';
@@ -2736,9 +2821,9 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
           showTooltip(evt, `
             <div class="tt-title">${esc(humanRunLabel(r))}</div>
             <div class="tt-row"><span>Rank</span><strong class="mono">#${r.rank}</strong></div>
-            <div class="tt-row"><span>CL-BPB</span><strong class="mono">${r.summary.cl_bpb.toFixed(4)}</strong></div>
+            <div class="tt-row"><span>Next-Future BPB (t+1)</span><strong class="mono">${score(r).toFixed(4)}</strong></div>
             <div class="tt-row"><span>Wall-clock</span><strong class="mono">${(r.summary.train_wall_sec / 60).toFixed(1)} min</strong></div>
-            <div class="tt-row"><span>ΔForget</span><strong class="mono ${signCls(r.summary.forgetting_delta)}">${fmtSign(r.summary.forgetting_delta)}</strong></div>
+            <div class="tt-row"><span>ΔForget (diag)</span><strong class="mono ${signCls(r.summary.forgetting_delta)}">${fmtSign(r.summary.forgetting_delta)}</strong></div>
             <div class="tt-hint">Click to open in the leaderboard</div>
           `);
         };
@@ -2756,13 +2841,12 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
     }
 
     function focusLeaderboardRun(runName) {
-      state.lbFilter = 'all';
-      document.querySelectorAll('#lb-filter-pills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
-      document.getElementById('lb-search').value = '';
-      document.getElementById('lb-strategy').value = '';
-      state.lbExpanded = runName;
-      state.lbHighlighted = runName;
-      renderLeaderboard();
+      state.lb.annual.filter = 'all';
+      state.lb.annual.expanded = runName;
+      document.querySelectorAll('#annual-lb-filters .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+      document.getElementById('annual-lb-search').value = '';
+      document.getElementById('annual-lb-strategy').value = '';
+      renderLeaderboard('annual');
       document.getElementById('sec-leaderboard').scrollIntoView({ behavior: 'smooth' });
     }
 
@@ -2772,6 +2856,27 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       document.querySelectorAll('#sweep-tabs .pill-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
       renderSweepLab();
+    }
+
+    /* Baseline y for one value label per point. Points are visited top to bottom and each label goes above its
+       marker (dy -10) unless that touches another marker or label, in which case it goes below (dy +14), then
+       further out. So where two curves run close, the higher one is labeled above and the lower one below. */
+    function placeValueLabels(pts) {
+      const halfW = 21, asc = 8, r = 6;
+      const markers = pts.map(p => ({ x0: p.cx - r, x1: p.cx + r, y0: p.top - 1, y1: p.bottom + 1 }));
+      const hits = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+      const placed = [], out = new Array(pts.length);
+      const order = pts.map((_, i) => i).sort((a, b) => pts[a].cy - pts[b].cy);
+      for (const i of order) {
+        const p = pts[i];
+        const slots = [p.top - 5, p.bottom + 9, p.bottom + 21, p.top - 17];
+        const boxAt = y => ({ x0: p.cx - halfW, x1: p.cx + halfW, y0: y - asc, y1: y + 1 });
+        const free = y => !placed.some(b => hits(boxAt(y), b)) && !markers.some((m, j) => j !== i && hits(boxAt(y), m));
+        const y = slots.find(free);
+        out[i] = y == null ? slots[0] : y;
+        placed.push(boxAt(out[i]));
+      }
+      return out;
     }
 
     function renderLineSweepSvg(svg, seriesList, xFormat, title, subtitle) {
@@ -2788,7 +2893,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const xs = [...new Set(allPts.map(p => p.x))].sort((a, b) => a - b);
       const xMin = xs[0], xMax = xs[xs.length - 1];
       const xSpan = xMax - xMin;
-      const vals = allPts.flatMap(p => [p.cl_bpb_min, p.cl_bpb_max]);
+      const vals = allPts.flatMap(p => [p.fwd_min, p.fwd_max]);
       let yMin = Math.min(...vals), yMax = Math.max(...vals);
       const span = Math.max(0.004, yMax - yMin);
       yMin -= span * 0.22;
@@ -2822,23 +2927,33 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         out.push(`<text x="${xx.toFixed(1)}" y="${H - 20}" text-anchor="middle" fill="var(--text)" font-size="10.5" class="mono">${esc(xFormat(xVal))}</text>`);
       }
 
+      const marks = [];
       seriesList.forEach((s, si) => {
         const col = PALETTE[si % PALETTE.length];
         const sorted = [...s.points].sort((a, b) => a.x - b.x);
         if (sorted.length >= 2) {
-          const pts = sorted.map(p => `${sx(p.x).toFixed(1)},${sy(p.cl_bpb_mean).toFixed(1)}`).join(' ');
+          const pts = sorted.map(p => `${sx(p.x).toFixed(1)},${sy(p.fwd_mean).toFixed(1)}`).join(' ');
           out.push(`<polyline fill="none" stroke="${col}" stroke-width="1.9" stroke-linejoin="round" points="${pts}"/>`);
         }
-        const bestPt = sorted.reduce((a, b) => a.cl_bpb_mean < b.cl_bpb_mean ? a : b);
+        const bestPt = sorted.reduce((a, b) => a.fwd_mean < b.fwd_mean ? a : b);
         sorted.forEach((p, pi) => {
-          const cx = sx(p.x).toFixed(1), cy = sy(p.cl_bpb_mean).toFixed(1);
-          if (p.n > 1) {
-            out.push(`<line x1="${cx}" y1="${sy(p.cl_bpb_min).toFixed(1)}" x2="${cx}" y2="${sy(p.cl_bpb_max).toFixed(1)}" stroke="${col}" stroke-width="1.5"/>`);
-          }
-          const isBest = p === bestPt;
-          out.push(`<circle class="sw-pt" data-si="${si}" data-pi="${pi}" cx="${cx}" cy="${cy}" r="${isBest ? 5 : 3.8}" fill="${col}" stroke="${isBest ? 'var(--text-strong)' : 'var(--bg)'}" stroke-width="1.5" style="cursor:pointer;"/>`);
-          out.push(`<text x="${cx}" y="${(Number(cy) - 10).toFixed(1)}" text-anchor="middle" fill="${isBest ? 'var(--text-strong)' : 'var(--muted)'}" font-size="10.5" font-weight="${isBest ? 600 : 400}" class="mono">${p.cl_bpb_mean.toFixed(4)}</text>`);
+          const cx = sx(p.x), cy = sy(p.fwd_mean);
+          // Extent of the marker plus its seed-range whisker, when there is one.
+          const top = p.n > 1 ? Math.min(cy - 5, sy(p.fwd_max)) : cy - 5;
+          const bottom = p.n > 1 ? Math.max(cy + 5, sy(p.fwd_min)) : cy + 5;
+          marks.push({ p, si, pi, col, cx, cy, top, bottom, best: p === bestPt });
         });
+      });
+      for (const m of marks) {
+        const cx = m.cx.toFixed(1);
+        if (m.p.n > 1) {
+          out.push(`<line x1="${cx}" y1="${sy(m.p.fwd_min).toFixed(1)}" x2="${cx}" y2="${sy(m.p.fwd_max).toFixed(1)}" stroke="${m.col}" stroke-width="1.5"/>`);
+        }
+        out.push(`<circle class="sw-pt" data-si="${m.si}" data-pi="${m.pi}" cx="${cx}" cy="${m.cy.toFixed(1)}" r="${m.best ? 5 : 3.8}" fill="${m.col}" stroke="${m.best ? 'var(--text-strong)' : 'var(--bg)'}" stroke-width="1.5" style="cursor:pointer;"/>`);
+      }
+      const labelY = placeValueLabels(marks);
+      marks.forEach((m, i) => {
+        out.push(`<text x="${m.cx.toFixed(1)}" y="${labelY[i].toFixed(1)}" text-anchor="middle" fill="${m.best ? 'var(--text-strong)' : 'var(--muted)'}" font-size="10.5" font-weight="${m.best ? 600 : 400}" class="mono" style="paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;pointer-events:none;">${m.p.fwd_mean.toFixed(4)}</text>`);
       });
 
       svg.innerHTML = out.join('');
@@ -2849,9 +2964,9 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         el.onmousemove = evt => {
           showTooltip(evt, `
             <div class="tt-title">${esc(s.label)} <span class="muted">at ${esc(xFormat(p.x))}</span></div>
-            <div class="tt-row"><span>CL-BPB</span><strong class="mono">${p.cl_bpb_mean.toFixed(4)}${p.n > 1 ? ` ± ${p.cl_bpb_std.toFixed(4)} (n=${p.n})` : ''}</strong></div>
-            <div class="tt-row"><span>Fwd / Adapt / Ret</span><strong class="mono">${p.fwd_mean.toFixed(4)} / ${p.adapt_mean.toFixed(4)} / ${p.ret_mean.toFixed(4)}</strong></div>
-            <div class="tt-row"><span>ΔForget</span><strong class="mono ${signCls(p.forget_mean)}">${fmtSign(p.forget_mean)}</strong></div>
+            <div class="tt-row"><span>Next-Future BPB (t+1)</span><strong class="mono">${p.fwd_mean.toFixed(4)}${p.n > 1 ? ` ± ${p.fwd_std.toFixed(4)} (n=${p.n})` : ''}</strong></div>
+            <div class="tt-row"><span>Adapt / Ret (diag)</span><strong class="mono">${fmtOptBpb(p.adapt_mean)} / ${p.ret_mean.toFixed(4)}</strong></div>
+            <div class="tt-row"><span>ΔForget (diag)</span><strong class="mono ${signCls(p.forget_mean)}">${fmtSign(p.forget_mean)}</strong></div>
             <div class="tt-row"><span>EMA decay, weight decay</span><strong class="mono">${p.rep.ema_decay}, ${p.rep.muon_wd}</strong></div>
           `);
         };
@@ -2915,14 +3030,14 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
     function renderSweepTable(rows) {
       if (!rows.length) return '';
       return `<div class="table-wrap"><table class="lb static">
-        <thead><tr><th>Configuration</th><th class="r">CL-BPB</th><th class="r">Fwd</th><th class="r">Adapt</th><th class="r">Ret</th><th class="r">ΔForget</th><th class="r">Time</th></tr></thead>
+        <thead><tr><th>Configuration</th><th class="r">Next-Future (t+1) ↓</th><th class="r">Adapt</th><th class="r">Ret (diag)</th><th class="r">ΔForget (diag)</th><th class="r">CL-BPB (diag)</th><th class="r">Time</th></tr></thead>
         <tbody>${rows.map(r => `<tr>
           <td><span class="strong">${esc(r.label)}</span><span class="opt">${esc(r.note || '')}</span></td>
-          <td class="mono r strong">${r.cl_bpb.toFixed(4)}</td>
-          <td class="mono r">${r.fwd.toFixed(4)}</td>
-          <td class="mono r">${r.adapt != null ? r.adapt.toFixed(4) : '—'}</td>
-          <td class="mono r">${r.ret.toFixed(4)}</td>
-          <td class="mono r ${signCls(r.forget)}">${fmtSign(r.forget)}</td>
+          <td class="mono r strong">${r.fwd.toFixed(4)}</td>
+          <td class="mono r diag">${fmtOptBpb(r.adapt)}</td>
+          <td class="mono r diag">${r.ret.toFixed(4)}</td>
+          <td class="mono r diag ${signCls(r.forget)}">${fmtSign(r.forget)}</td>
+          <td class="mono r diag">${r.cl_bpb.toFixed(4)}</td>
           <td class="mono r">${r.wall.toFixed(1)}s</td>
         </tr>`).join('')}</tbody>
       </table></div>`;
@@ -2940,8 +3055,11 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const cp = ANALYTICS.controlled_pairs || {};
       const tab = state.sweepTab;
       const ttRow = (k, v) => `<div class="tt-row"><span>${k}</span><strong class="mono">${v}</strong></div>`;
+      // Every sweep plots the ranking metric; diagnostics stay in the tooltip and the table.
+      const M = 'Next-Future BPB (t+1)';
+      const ttMain = v => ttRow(M, v.toFixed(4));
       const lowest = (pts, fmt) => pts.length
-        ? `Lowest at ${fmt(pts.reduce((a, b) => (a.cl_bpb_mean <= b.cl_bpb_mean ? a : b)).x)}`
+        ? `Lowest at ${fmt(pts.reduce((a, b) => (a.fwd_mean <= b.fwd_mean ? a : b)).x)}`
         : 'No runs yet';
 
       if (tab === 'anchor_lr') {
@@ -2951,12 +3069,12 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         const series = [];
         if (prim.length) series.push({ label: humanStrategy('ema_replay'), points: prim });
         if (sl.length) series.push({ label: humanStrategy('ema_size_log_replay'), points: sl });
-        renderLineSweepSvg(svg, series, fmtSci, 'CL-BPB by yearly learning rate', lowest(prim, fmtSci));
+        renderLineSweepSvg(svg, series, fmtSci, `${M} by yearly learning rate`, `${humanStrategy('ema_replay')}: ${lowest(prim, fmtSci).toLowerCase()}`);
         details.innerHTML = renderSweepTable([...prim, ...sl].map(p => sweepRow(humanStrategy(p.rep.strategy), `yearly LR ${fmtSci(p.x)}`, p)));
       } else if (tab === 'base_lr') {
         const pts = (sw.base_lr && sw.base_lr.v2_points) || [];
         cap.textContent = `88M, Arch v2, ${humanStrategy('ema_size_log_replay')}. The learning rate for base training changes.`;
-        renderLineSweepSvg(svg, [{ label: humanStrategy('ema_size_log_replay'), points: pts }], fmtSci, 'CL-BPB by base learning rate', `${lowest(pts, fmtSci)}. Hover a point for its EMA and weight decay.`);
+        renderLineSweepSvg(svg, [{ label: humanStrategy('ema_size_log_replay'), points: pts }], fmtSci, `${M} by base learning rate`, `${lowest(pts, fmtSci)}. Hover a point for its EMA and weight decay.`);
         details.innerHTML = renderSweepTable(pts.map(p => sweepRow(`Base LR ${fmtSci(p.x)}`, `EMA ${p.rep.ema_decay}, weight decay ${p.rep.muon_wd}`, p)));
       } else if (tab === 'ema_decay') {
         const v2p = (sw.ema_decay && sw.ema_decay.v2_points) || [];
@@ -2965,7 +3083,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         const series = [];
         if (v2p.length) series.push({ label: 'Arch v2', points: v2p });
         if (v1p.length) series.push({ label: 'Arch v1', points: v1p });
-        renderLineSweepSvg(svg, series, x => x.toFixed(3), 'CL-BPB by EMA decay', lowest(v2p.length ? v2p : v1p, x => x.toFixed(3)));
+        renderLineSweepSvg(svg, series, x => x.toFixed(3), `${M} by EMA decay`, `${v2p.length ? 'Arch v2' : 'Arch v1'}: ${lowest(v2p.length ? v2p : v1p, x => x.toFixed(3)).toLowerCase()}`);
         details.innerHTML = renderSweepTable([...v2p, ...v1p].map(p => sweepRow(`EMA decay ${p.x}`, `${p.rep.arch_v2 ? 'Arch v2' : 'Arch v1'}, base LR ${fmtSci(p.rep.base_lr)}`, p)));
       } else if (tab === 'schedule') {
         const sc = sw.schedule || [];
@@ -2977,26 +3095,26 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
           ...sc.map(p => ({
             label: schedName[p.rep.anchor_schedule] || p.rep.anchor_schedule,
             sublabel: 'schedule',
-            val: p.cl_bpb_mean,
+            val: p.fwd_mean,
             color: p.rep.anchor_schedule === 'flat' ? 'var(--c1)' : 'var(--bar)',
-            tooltip: `<div class="tt-title">${esc(schedName[p.rep.anchor_schedule] || p.rep.anchor_schedule)} schedule</div>${ttRow('CL-BPB', p.cl_bpb_mean.toFixed(4))}${ttRow('Adapt / Ret', `${p.adapt_mean.toFixed(4)} / ${p.ret_mean.toFixed(4)}`)}`
+            tooltip: `<div class="tt-title">${esc(schedName[p.rep.anchor_schedule] || p.rep.anchor_schedule)} schedule</div>${ttMain(p.fwd_mean)}${ttRow('Adapt / Ret (diag)', `${fmtOptBpb(p.adapt_mean)} / ${p.ret_mean.toFixed(4)}`)}`
           })),
           ...rr.map(p => ({
             label: fmtPct(p.x),
             sublabel: 'replay',
-            val: p.cl_bpb_mean,
+            val: p.fwd_mean,
             color: 'var(--c2)',
-            tooltip: `<div class="tt-title">${fmtPct(p.x)} replayed text</div>${ttRow('CL-BPB', p.cl_bpb_mean.toFixed(4))}${ttRow('ΔForget', fmtSign(p.forget_mean))}`
+            tooltip: `<div class="tt-title">${fmtPct(p.x)} replayed text</div>${ttMain(p.fwd_mean)}${ttRow('ΔForget (diag)', fmtSign(p.forget_mean))}`
           })),
           ...ewc.map(r => ({
             label: humanStrategy(r.strategy),
             sublabel: r.strategy === 'naive' ? 'no replay' : `λ ${r.ewc_lambda}`,
-            val: r.cl_bpb,
+            val: r.mean_forward_bpb,
             color: 'var(--neg)',
-            tooltip: `<div class="tt-title">${esc(humanStrategy(r.strategy))}${r.ewc_lambda > 0 ? `, λ ${r.ewc_lambda}` : ''}</div>${ttRow('CL-BPB', r.cl_bpb.toFixed(4))}${ttRow('ΔForget', fmtSign(r.forgetting_delta))}`
+            tooltip: `<div class="tt-title">${esc(humanStrategy(r.strategy))}${r.ewc_lambda > 0 ? `, λ ${r.ewc_lambda}` : ''}</div>${ttMain(r.mean_forward_bpb)}${ttRow('ΔForget (diag)', fmtSign(r.forgetting_delta))}`
           }))
         ];
-        renderBarSweepSvg(svg, bars, 'val', it => it.color, 'CL-BPB by schedule, replay share and method', 'Axis does not start at zero', v => v.toFixed(4));
+        renderBarSweepSvg(svg, bars, 'val', it => it.color, `${M} by schedule, replay share and method`, 'Axis does not start at zero', v => v.toFixed(4));
         details.innerHTML = renderSweepTable([
           ...sc.map(p => sweepRow(`${schedName[p.rep.anchor_schedule] || p.rep.anchor_schedule} schedule`, humanStrategy(p.rep.strategy), p)),
           ...rr.map(p => sweepRow(`${fmtPct(p.x)} replay`, humanStrategy(p.rep.strategy), p)),
@@ -3014,9 +3132,9 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
             bars.push({
               label: optName(pt.variant),
               sublabel: humanStrategy(p.config.strategy),
-              val: pt.cl_bpb_mean,
+              val: pt.fwd_mean,
               color: pt.variant === 'muon' ? 'var(--c1)' : 'var(--c2)',
-              tooltip: `<div class="tt-title">${optName(pt.variant)} <span class="muted">${esc(humanStrategy(p.config.strategy))}</span></div>${ttRow('CL-BPB', pt.cl_bpb_mean.toFixed(4))}${ttRow('Time', pt.wall_mean.toFixed(1) + 's')}`
+              tooltip: `<div class="tt-title">${optName(pt.variant)} <span class="muted">${esc(humanStrategy(p.config.strategy))}</span></div>${ttMain(pt.fwd_mean)}${ttRow('Time', pt.wall_mean.toFixed(1) + 's')}`
             });
           }
         }
@@ -3026,13 +3144,13 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
             bars.push({
               label: nm,
               sublabel: `${pt.wall_mean.toFixed(0)}s`,
-              val: pt.cl_bpb_mean,
+              val: pt.fwd_mean,
               color: pt.variant ? 'var(--c1)' : 'var(--bar)',
-              tooltip: `<div class="tt-title">${esc(nm)}</div>${ttRow('CL-BPB', pt.cl_bpb_mean.toFixed(4))}${ttRow('Wall-clock', pt.wall_mean.toFixed(1) + 's')}`
+              tooltip: `<div class="tt-title">${esc(nm)}</div>${ttMain(pt.fwd_mean)}${ttRow('Wall-clock', pt.wall_mean.toFixed(1) + 's')}`
             });
           }
         }
-        renderBarSweepSvg(svg, bars, 'val', it => it.color, 'CL-BPB by optimizer and Muon precision', 'Axis does not start at zero. Seconds are training time.', v => v.toFixed(4));
+        renderBarSweepSvg(svg, bars, 'val', it => it.color, `${M} by optimizer and Muon precision`, 'Axis does not start at zero. Seconds are training time.', v => v.toFixed(4));
         const rows = [];
         for (const p of [...mPairs, ...bPairs]) {
           for (const pt of p.points) {
@@ -3045,7 +3163,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         const wfS = (sw.waterfall && sw.waterfall.small) || [];
         const wfM = (sw.waterfall && sw.waterfall.medium) || [];
         cap.textContent = 'From naive training to the best run, at 88M and then 308M.';
-        const longer = [...wfS, ...wfM].some(isDoubleHorizon);
+        const longer = [...wfS, ...wfM].some(isDoubleSteps);
         // Short names that fit under a bar; the builder's step labels are the keys.
         const stepNames = {
           '1. v1 naive': 'Naive', '2. +EMA Replay': 'EMA + replay', '3. +Flat/SizeLog/SlowEMA': 'Tuned replay',
@@ -3056,19 +3174,19 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         const mk = list => list.map((r, i) => ({
           label: stepName(r),
           sublabel: humanSize(r),
-          val: r.cl_bpb,
+          val: r.mean_forward_bpb,
           color: i === list.length - 1 ? 'var(--accent)' : 'var(--bar)',
-          tooltip: `<div class="tt-title">${esc(stepName(r))}</div><div class="muted" style="margin-bottom:4px;">${esc(humanRunLabel(r))}</div>${ttRow('CL-BPB', r.cl_bpb.toFixed(4))}${ttRow('Time', r.train_wall_sec.toFixed(1) + 's')}`
+          tooltip: `<div class="tt-title">${esc(stepName(r))}</div><div class="muted" style="margin-bottom:4px;">${esc(humanRunLabel(r))}</div>${ttMain(r.mean_forward_bpb)}${ttRow('Time', r.train_wall_sec.toFixed(1) + 's')}`
         }));
         const bars = [...mk(wfS), ...mk(wfM)];
-        renderBarSweepSvg(svg, bars, 'val', it => it.color, 'CL-BPB at each step of the recipe', `Axis does not start at zero. v2 is the newer architecture.${longer ? ' Some v2 runs also train twice as long per year; hover a bar to see which.' : ''}`, v => v.toFixed(4));
+        renderBarSweepSvg(svg, bars, 'val', it => it.color, `${M} at each step of the recipe`, `Axis does not start at zero. v2 is the newer architecture.${longer ? ' Some v2 runs also train twice as long per year; hover a bar to see which.' : ''}`, v => v.toFixed(4));
         details.innerHTML = renderSweepTable([...wfS, ...wfM].map(r => ({
           label: `${humanSize(r)}, ${stepName(r)}`,
           note: humanStrategy(r.strategy),
           cl_bpb: r.cl_bpb, fwd: r.mean_forward_bpb, adapt: r.mean_adaptation_bpb, ret: r.mean_retention_bpb, forget: r.forgetting_delta, wall: r.train_wall_sec
         })));
       } else if (tab === 'muon_wd') {
-        const wdSweeps = ((sw.muon_wd && sw.muon_wd.controlled_sweeps) || []).filter(sameHorizon);
+        const wdSweeps = (sw.muon_wd && sw.muon_wd.controlled_sweeps) || [];
         const nz = (sw.muon_wd && sw.muon_wd.nonzero_runs) || [];
         // Two-point lines clutter the plot; draw the longer sweeps and keep every pair in the table.
         const longSweeps = wdSweeps.filter(g => g.points.length >= 3);
@@ -3085,17 +3203,17 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
               : names[i],
             points: wdPts(g)
           }));
-          renderLineSweepSvg(svg, series, x => String(x), 'CL-BPB by weight decay', longSweeps.length ? 'Sweeps with three or more values' : 'Lower is better');
+          renderLineSweepSvg(svg, series, x => String(x), `${M} by weight decay`, longSweeps.length ? 'Sweeps with three or more values' : 'Lower is better');
         } else {
           cap.textContent = `${nz.length} runs with weight decay. No two of them differ only in that setting yet.`;
           const bars = nz.map(r => ({
             label: humanSize(r),
             sublabel: `${r.muon_wd}`,
-            val: r.cl_bpb,
+            val: r.mean_forward_bpb,
             color: SCALE_COLORS[r.model_preset] || 'var(--c1)',
-            tooltip: `<div class="tt-title">${esc(humanRunLabel(r))}</div>${ttRow('CL-BPB', r.cl_bpb.toFixed(4))}${ttRow('Weight decay', r.muon_wd)}${ttRow('ΔForget', fmtSign(r.forgetting_delta))}`
+            tooltip: `<div class="tt-title">${esc(humanRunLabel(r))}</div>${ttMain(r.mean_forward_bpb)}${ttRow('Weight decay', r.muon_wd)}${ttRow('ΔForget (diag)', fmtSign(r.forgetting_delta))}`
           }));
-          renderBarSweepSvg(svg, bars, 'val', it => it.color, 'CL-BPB of runs with weight decay', 'Axis does not start at zero', v => v.toFixed(4));
+          renderBarSweepSvg(svg, bars, 'val', it => it.color, `${M} of runs with weight decay`, 'Axis does not start at zero', v => v.toFixed(4));
         }
         const rows = wdSweeps.length
           ? wdSweeps.flatMap(g => wdPts(g).map(p => sweepRow(
@@ -3111,41 +3229,159 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       }
     }
 
-    /* ---------------- Section 5: Live Verified Leaderboard ---------------- */
-    function initLeaderboardControls() {
-      const sel = document.getElementById('lb-strategy');
-      const strategies = (ANALYTICS.kpis && ANALYTICS.kpis.strategies) || [];
-      strategies.forEach(st => {
+    /* ---------------- Section 5: Leaderboards, one implementation for all three tracks ----------------
+       Element ids are `<track>-lb-<part>`. Columns come from lbColumns, so views differ only in that list. */
+    const DEFAULT_HORIZONS = { annual: [2, 5], weekly: [4, 13], daily: [7, 30] };
+
+    // Forward scores beyond t+1 as sorted [k, bpb] pairs. Receipts that predate multi-horizon scoring have none.
+    function futureHorizons(r) {
+      const fh = r.summary.future_horizon_bpb || {};
+      return Object.keys(fh)
+        .map(Number)
+        .filter(k => k >= 2 && fh[k] != null)
+        .sort((a, b) => a - b)
+        .map(k => [k, Number(fh[k])]);
+    }
+
+    function recordedHorizons(trackKey) {
+      return getTrackKpis(trackKey).available_horizons || [];
+    }
+
+    function forgetCls(fd) {
+      return fd <= 0 ? 'pos' : (fd > 0.04 ? 'neg' : '');
+    }
+
+    function modelCell(r) {
+      const settings = runSettings(r);
+      const tags = [isDoubleSteps(r) ? '2× steps' : '', r.hyperparams.arch_v2 ? '' : 'Arch v1'].filter(Boolean);
+      return `<div class="cell-strategy">${humanSize(r)} · ${esc(humanStrategy(r.strategy))}${tags.map(t => `<span class="tag dim">${t}</span>`).join('')}</div>
+        <div class="cell-set" title="${esc(settings)}">${esc(settings)}</div>`;
+    }
+
+    function futureCell(r) {
+      return futureHorizons(r)
+        .map(([k, v]) => `<span class="muted">t+${k}</span> ${v.toFixed(4)}`)
+        .join(' <span class="muted">/</span> ') || '—';
+    }
+
+    // Ranked columns come first. Columns marked `diag` are logged on every receipt but never affect the rank.
+    function lbColumns(trackKey, view, runs) {
+      const annual = trackKey === 'annual';
+      const scores = runs.map(r => r.summary.mean_forward_bpb);
+      const lo = Math.min(...scores), span = Math.max(0.01, Math.max(...scores) - lo);
+      const bpb = (key, label, diag = false) => ({ key, label, num: true, diag, cell: r => fmtOptBpb(r.summary[key]) });
+
+      const rank = {
+        key: 'rank', label: 'Rank',
+        cell: r => `<span class="mono rank${r.rank === 1 ? ' rank-1' : ''}">${String(r.rank).padStart(2, '0')}</span>`
+      };
+      const model = { key: 'model', label: 'Model &amp; strategy', cell: modelCell };
+      const next = {
+        key: 'mean_forward_bpb', label: 'Next-Future (t+1) ↓', num: true,
+        cell: r => {
+          const v = r.summary.mean_forward_bpb;
+          const pct = (1 - (v - lo) / span) * 85 + 15;
+          return `<div class="bar-cell"><span class="mini-bar"><i style="width:${pct.toFixed(0)}%;"></i></span><span class="v">${v.toFixed(4)}</span></div>`;
+        }
+      };
+      const future = { key: 'future', label: 'Future (t+2..k) ↓', num: true, cell: futureCell };
+      const time = {
+        key: 'train_wall_sec', label: 'Time', num: true,
+        cell: r => `<span title="${r.summary.train_wall_sec.toFixed(1)} s">${(r.summary.train_wall_sec / 60).toFixed(1)}m</span>`
+      };
+
+      if (view === 'horizons') {
+        const seen = recordedHorizons(trackKey);
+        const perHorizon = (seen.length ? seen : DEFAULT_HORIZONS[trackKey]).map(k => ({
+          key: `t+${k}`, label: `t+${k} ↓`, num: true,
+          cell: r => fmtOptBpb((r.summary.future_horizon_bpb || {})[k])
+        }));
+        return [rank, model, next, ...perHorizon, time];
+      }
+
+      const ranked = [rank, model, next, ...(annual ? [] : [bpb('forecast_bpb', 'Forecast ↓')]), future];
+      if (view !== 'all') return [...ranked, time];
+      const diagnostics = [
+        ...(annual ? [] : [bpb('shock_window_bpb', 'Shock', true)]),
+        bpb('mean_adaptation_bpb', 'Adapt', true),
+        bpb('mean_retention_bpb', 'Ret (diag)', true),
+        ...(annual ? [] : [bpb('crisis_retention_bpb', 'Crisis (diag)', true)]),
+        {
+          key: 'forgetting_delta', label: 'ΔForget (diag)', num: true, diag: true,
+          cell: r => `<span class="${forgetCls(r.summary.forgetting_delta)}">${fmtSign(r.summary.forgetting_delta)}</span>`
+        },
+        bpb('cl_bpb', 'CL-BPB (diag)', true)
+      ];
+      diagnostics[0].first = true;
+      return [...ranked, ...diagnostics, time];
+    }
+
+    function lbSortValue(r, key) {
+      if (key === 'rank') return r.rank;
+      if (key === 'model') return `${humanStrategy(r.strategy)} ${String(r.num_parameters).padStart(12, '0')}`;
+      if (key === 'future') return (futureHorizons(r)[0] || [])[1];
+      if (key.startsWith('t+')) return (r.summary.future_horizon_bpb || {})[key.slice(2)];
+      return r.summary[key];
+    }
+
+    function lbColClass(c) {
+      return [c.num ? 'r' : '', c.diag ? 'diag' : '', c.first ? 'diag-first' : ''].filter(Boolean).join(' ');
+    }
+
+    function lbHead(trackKey, cols) {
+      const st = state.lb[trackKey];
+      const heads = cols.map(c => {
+        const on = st.sortCol === c.key;
+        const aria = on ? ` aria-sort="${st.sortAsc ? 'ascending' : 'descending'}"` : '';
+        return `<th class="${lbColClass(c)}"${aria} onclick="sortLb('${trackKey}', '${c.key}')">${c.label}<span class="sort-ind">${on ? (st.sortAsc ? '▲' : '▼') : ''}</span></th>`;
+      });
+      const nDiag = cols.filter(c => c.diag).length;
+      const before = cols.findIndex(c => c.diag);
+      const groups = nDiag
+        ? `<tr class="lb-groups"><th colspan="${before}">Primary</th><th class="diag-first" colspan="${nDiag}">Diagnostics, never part of the rank</th><th></th></tr>`
+        : '';
+      return `${groups}<tr>${heads.join('')}</tr>`;
+    }
+
+    function initLeaderboardControls(trackKey) {
+      const sel = document.getElementById(trackKey + '-lb-strategy');
+      (getTrackKpis(trackKey).strategies || []).forEach(s => {
         const opt = document.createElement('option');
-        opt.value = st;
-        opt.textContent = humanStrategy(st);
+        opt.value = s;
+        opt.textContent = humanStrategy(s);
         sel.appendChild(opt);
       });
     }
 
-    function setLbFilter(f, btn) {
-      state.lbFilter = f;
-      document.querySelectorAll('#lb-filter-pills .pill-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      renderLeaderboard();
-    }
-
-    function sortLb(col) {
-      if (state.lbSortCol === col) {
-        state.lbSortAsc = !state.lbSortAsc;
-      } else {
-        state.lbSortCol = col;
-        state.lbSortAsc = col !== 'num_parameters';
+    function setLbView(trackKey, view, btn) {
+      const st = state.lb[trackKey];
+      st.view = view;
+      // Never leave the table sorted by a column the new view does not show.
+      if (!lbColumns(trackKey, view, []).some(c => c.key === st.sortCol)) {
+        st.sortCol = 'rank';
+        st.sortAsc = true;
       }
-      document.querySelectorAll('table.lb th span[id^="sort-"]').forEach(sp => { sp.textContent = ''; });
-      const indicator = document.getElementById('sort-' + col);
-      if (indicator) indicator.textContent = state.lbSortAsc ? '▲' : '▼';
-      renderLeaderboard();
+      document.querySelectorAll(`#${trackKey}-lb-views .pill-btn`).forEach(b => b.classList.toggle('active', b === btn));
+      renderLeaderboard(trackKey);
     }
 
-    function toggleExpandRow(runName) {
-      state.lbExpanded = state.lbExpanded === runName ? null : runName;
-      renderLeaderboard();
+    function setLbFilter(trackKey, f, btn) {
+      state.lb[trackKey].filter = f;
+      document.querySelectorAll(`#${trackKey}-lb-filters .pill-btn`).forEach(b => b.classList.toggle('active', b === btn));
+      renderLeaderboard(trackKey);
+    }
+
+    function sortLb(trackKey, key) {
+      const st = state.lb[trackKey];
+      st.sortAsc = st.sortCol === key ? !st.sortAsc : true;
+      st.sortCol = key;
+      renderLeaderboard(trackKey);
+    }
+
+    function toggleExpandRow(trackKey, runName) {
+      const st = state.lb[trackKey];
+      st.expanded = st.expanded === runName ? null : runName;
+      renderLeaderboard(trackKey);
     }
 
     function sparkSvg(pts, n, color, isDrift, lo, hi) {
@@ -3163,12 +3399,16 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
     }
 
     function buildMiniSparkSvg(run, key, label, color, isDrift = false) {
-      const vals = run.per_anchor.map(a => isDrift
-        ? (a.base_retention_bpb != null ? a.base_retention_bpb - run.summary.base_eval_bpb : null)
-        : a[key]);
-      const pts = vals
-        .map((v, i) => ({ i, v: v == null ? NaN : Number(v) }))
-        .filter(p => Number.isFinite(p.v));
+      const anchors = run.per_anchor || [];
+      const n = anchors.length;
+      const pts = [];
+      for (let i = 0; i < n; i++) {
+        const a = anchors[i];
+        const v = isDrift
+          ? (a.base_retention_bpb != null ? (a.base_retention_bpb - run.summary.base_eval_bpb) : null)
+          : a[key];
+        if (v != null && Number.isFinite(Number(v))) pts.push({ i, id: a.anchor_id, v: Number(v) });
+      }
       if (!pts.length) {
         return `<div class="mini-card"><div class="mini-head"><span class="k">${esc(label)}</span><span class="v">n/a</span></div><div class="mini-empty">Not evaluated</div></div>`;
       }
@@ -3177,136 +3417,149 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const span = Math.max(0.01, hi - lo);
       lo -= span * 0.12;
       hi += span * 0.12;
-      const last = pts[pts.length - 1].v;
-      const lastYr = run.per_anchor[pts[pts.length - 1].i].anchor_year || 2026;
+      const last = pts[pts.length - 1];
       return `<div class="mini-card">
-        <div class="mini-head"><span class="k">${esc(label)}</span><span class="v">${lastYr} <span class="${isDrift ? signCls(last) : ''}">${isDrift ? fmtSign(last, 4) : last.toFixed(4)}</span></span></div>
-        ${sparkSvg(pts, vals.length, color, isDrift, lo, hi)}
+        <div class="mini-head"><span class="k">${esc(label)}</span><span class="v">${esc(last.id)} <span class="${isDrift ? signCls(last.v) : ''}">${isDrift ? fmtSign(last.v, 4) : last.v.toFixed(4)}</span></span></div>
+        ${sparkSvg(pts, n, color, isDrift, lo, hi)}
       </div>`;
     }
 
-    function rankCell(rank) {
-      return `<td class="mono rank${rank === 1 ? ' rank-1' : ''}">${String(rank).padStart(2, '0')}</td>`;
+    /* Average cost of scoring a period from k steps back instead of one step back, on the same text.
+       Anchor i stores the t+k score of anchor i + k - 1. Subtracting plain means would also compare different
+       periods, because the last few have no t+k score. */
+    function horizonCost(r, k) {
+      const diffs = [];
+      r.per_anchor.forEach((a, i) => {
+        const far = a.future_horizon_bpb ? a.future_horizon_bpb[k] : null;
+        const target = r.per_anchor[i + k - 1];
+        if (far != null && target && target.forward_bpb != null) diffs.push(far - target.forward_bpb);
+      });
+      return diffs.length ? diffs.reduce((x, y) => x + y, 0) / diffs.length : null;
     }
 
-    // Strategy, size and settings cells shared by all three leaderboards.
-    function runCells(r) {
-      const settings = runSettings(r);
-      return `<td class="cell-strategy">${esc(humanStrategy(r.strategy))}${isDoubleHorizon(r) ? '<span class="tag dim">2× horizon</span>' : ''}</td>
-          <td class="cell-size"><span class="mono">${humanSize(r)}</span>${r.hyperparams.arch_v2 ? '' : '<span class="tag dim">Arch v1</span>'}</td>
-          <td class="cell-set" title="${esc(settings)}">${esc(settings)}</td>`;
+    function horizonStrip(r) {
+      const fh = futureHorizons(r);
+      if (!fh.length) return '';
+      const cell = (k, v, note) => `<div class="fh-cell"><span class="fh-k">t+${k}</span><span class="fh-v">${v.toFixed(4)}</span><span class="fh-d">${note}</span></div>`;
+      const cells = [cell(1, r.summary.mean_forward_bpb, 'sets the rank')];
+      for (const [k, v] of fh) {
+        const d = horizonCost(r, k);
+        cells.push(cell(k, v, d == null ? 'no training' : `${fmtSign(d)} on the same text`));
+      }
+      return `<div class="fh-strip">
+        <div class="fh-head">Multi-horizon decay<span class="muted">Mean BPB at each distance. Changes compare the same text scored at t+1.</span></div>
+        <div class="fh-row">${cells.join('<span class="fh-arrow" aria-hidden="true">→</span>')}</div>
+      </div>`;
     }
 
-    function drawerHead(r, btnCls, btnText) {
+    // Expanded row: receipt identity, multi-horizon decay when recorded, full settings and per-period curves.
+    function runDrawer(trackKey, r) {
+      const s = r.summary, hp = r.hyperparams;
+      const annual = trackKey === 'annual';
+      const gain = s.plasticity_gain != null ? fmtSign(s.plasticity_gain) : (annual ? '—' : 'n/a (1-pass)');
+      const settings = annual ? [
+        ['Seed', r.seed], ['Commit', r.git_commit], ['Base BPB', s.base_eval_bpb.toFixed(4)],
+        ['Base BPB, 2026', s.final_base_retention_bpb.toFixed(4)], ['Plasticity gain', gain],
+        ['Base LR', hp.base_lr], ['Anchor LR', hp.anchor_lr], ['Schedule', hp.anchor_schedule],
+        ['Mixed batch', hp.mixed_batch], ['EMA decay', hp.ema_decay], ['Replay ratio', hp.replay_ratio],
+        ['Muon WD', hp.muon_wd], ['BF16-NS', hp.muon_bf16_ns], ['Arch v2', hp.arch_v2],
+        ['EWC λ', hp.ewc_lambda], ['Train tokens', fmtCompactTokens(s.total_train_tokens)]
+      ] : [
+        ['Schema', r.schema_version], ['Anchors', s.anchors_completed], ['Seed', r.seed],
+        ['Base BPB', s.base_eval_bpb.toFixed(4)], ['Final base BPB', s.final_base_retention_bpb.toFixed(4)],
+        ['Plasticity gain', gain],
+        ['Eval mode', hp.eval_mode || 'sequential'], ['Retention every', hp.ret_eval_every],
+        ['Max replay buckets', hp.max_replay_buckets || 'all'], ['Anchor LR', hp.anchor_lr],
+        ['EMA decay', hp.ema_decay], ['Muon WD', hp.muon_wd],
+        ['Base checkpoint', r.init_base_ckpt || (r.from_base_ckpt ? 'yes' : 'from scratch')],
+        ['Base ckpt steps', hp.base_ckpt_steps != null ? hp.base_ckpt_steps : hp.base_steps],
+        ['Train tokens', fmtCompactTokens(s.total_train_tokens)], ['Commit', r.git_commit || '—']
+      ];
+      const sparks = [
+        buildMiniSparkSvg(r, 'forward_bpb', 'Next-Future BPB (t+1)', 'var(--c1)'),
+        annual ? '' : buildMiniSparkSvg(r, 'forecast_bpb', 'Forecast BPB', 'var(--c5)'),
+        r.prequential_only ? '' : buildMiniSparkSvg(r, 'adaptation_bpb', 'Adaptation BPB (diag)', 'var(--c2)'),
+        buildMiniSparkSvg(r, 'retention_bpb', 'Retention BPB (diag)', 'var(--c3)'),
+        buildMiniSparkSvg(r, 'base_drift', 'Base drift (diag)', 'var(--c8)', true)
+      ];
       return `<div class="drawer-head">
-              <div>
-                <div class="drawer-title">${esc(humanRunLabel(r))}</div>
-                <div class="drawer-run">Receipt ${esc(r.run_name)}</div>
-                <div class="drawer-meta">${esc(r.hardware)}, dataset sha <code>${esc(r.dataset_sha256)}</code></div>
-              </div>
-              <button type="button" class="btn ${btnCls}" data-run="${esc(r.run_name)}">${btnText}</button>
-            </div>`;
+          <div>
+            <div class="drawer-title">${esc(humanRunLabel(r))}</div>
+            <div class="drawer-run">Receipt ${esc(r.run_name)}</div>
+            <div class="drawer-meta">${esc(r.hardware)}, dataset sha <code>${esc(r.dataset_sha256)}</code></div>
+          </div>
+          <button type="button" class="btn pin-run-btn" data-run="${esc(r.run_name)}">${annual ? 'Plot in trajectories' : 'Plot on timeline'}</button>
+        </div>
+        ${horizonStrip(r)}
+        <div class="drawer-grid">
+          <div class="hp-grid">
+            ${settings.map(([k, v]) => `<div class="hp-cell"><span class="hp-k">${esc(k)}</span><span class="hp-v">${esc(v)}</span></div>`).join('')}
+          </div>
+          <div class="mini-sparks">${sparks.join('')}</div>
+        </div>`;
     }
 
-    function forgetCls(fd) {
-      return fd <= 0 ? 'pos' : (fd > 0.04 ? 'neg' : '');
-    }
+    function renderLeaderboard(trackKey) {
+      const st = state.lb[trackKey];
+      const runs = getTrackRuns(trackKey);
+      const el = part => document.getElementById(`${trackKey}-lb-${part}`);
+      const cols = lbColumns(trackKey, st.view, runs);
+      const tbody = el('tbody');
+      const emptyRow = html => `<tr><td colspan="${cols.length}" class="empty-cell">${html}</td></tr>`;
 
-    function renderLeaderboard() {
-      const q = (document.getElementById('lb-search').value || '').trim().toLowerCase();
-      const strat = document.getElementById('lb-strategy').value;
-      const tbody = document.getElementById('lb-tbody');
+      el('total').textContent = String(runs.length);
+      el('head').innerHTML = lbHead(trackKey, cols);
+      el('note').classList.toggle('hidden', st.view !== 'horizons' || recordedHorizons(trackKey).length > 0);
+      el('note').textContent = `No run on this track has been scored beyond t+1 yet, so those columns show —. New runs record ${joinAnd(DEFAULT_HORIZONS[trackKey].map(k => `t+${k}`))} by default.`;
 
-      let filtered = RUNS.filter(r => {
-        if (state.lbFilter === 'small' || state.lbFilter === 'medium' || state.lbFilter === 'large') {
-          if (r.model_preset !== state.lbFilter) return false;
-        } else if (state.lbFilter === 'arch_v2' && !r.hyperparams.arch_v2) {
-          return false;
-        } else if (state.lbFilter === 'bf16_ns' && !r.hyperparams.muon_bf16_ns) {
-          return false;
-        } else if (state.lbFilter === 'pos_transfer' && r.summary.forgetting_delta > 0) {
-          return false;
-        }
-        if (strat && r.strategy !== strat) return false;
-        if (q && !runSearchText(r).includes(q)) return false;
-        return true;
-      });
-
-      const getVal = (r, col) => {
-        if (col === 'strategy') return humanStrategy(r.strategy);
-        if (col === 'run_name') return runSettings(r);
-        if (col === 'rank' || col === 'num_parameters' || col === 'model_preset') return r[col];
-        return r.summary[col];
-      };
-      filtered.sort((a, b) => {
-        const va = getVal(a, state.lbSortCol), vb = getVal(b, state.lbSortCol);
-        const cmp = typeof va === 'string' ? va.localeCompare(vb) : (va - vb);
-        return state.lbSortAsc ? cmp : -cmp;
-      });
-
-      document.getElementById('lb-showing').textContent = `${filtered.length} of ${RUNS.length}`;
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="10" class="empty-cell">No runs match these filters.</td></tr>`;
+      if (!runs.length) {
+        const trackId = { annual: '10b-cl', weekly: 'shock-cl-weekly', daily: 'stream-cl-daily' }[trackKey];
+        el('showing').textContent = '0 receipts';
+        tbody.innerHTML = emptyRow(`<span class="strong">No verified receipts for <code>${trackId}</code> yet.</span><br>
+          Add receipts to <code>speedrun/records/</code> and rerun <code>build_dashboard.py</code>.`);
         return;
       }
 
-      const minBpb = Math.min(...RUNS.map(r => r.summary.cl_bpb));
-      const maxBpb = Math.max(...RUNS.map(r => r.summary.cl_bpb));
-      const bpbSpan = Math.max(0.01, maxBpb - minBpb);
-      const maxAbsFg = Math.max(0.02, ...RUNS.map(r => Math.abs(r.summary.forgetting_delta)));
+      const q = (el('search').value || '').trim().toLowerCase();
+      const strat = el('strategy').value;
+      const filtered = runs.filter(r => {
+        if (['small', 'medium', 'large'].includes(st.filter) && r.model_preset !== st.filter) return false;
+        if (st.filter === 'arch_v2' && !r.hyperparams.arch_v2) return false;
+        if (st.filter === 'bf16_ns' && !r.hyperparams.muon_bf16_ns) return false;
+        if (st.filter === 'pos_transfer' && r.summary.forgetting_delta > 0) return false;
+        if (strat && r.strategy !== strat) return false;
+        return !q || runSearchText(r).includes(q);
+      });
+
+      // Missing values sort last in either direction; ties fall back to rank.
+      const dir = st.sortAsc ? 1 : -1;
+      filtered.sort((a, b) => {
+        const va = lbSortValue(a, st.sortCol), vb = lbSortValue(b, st.sortCol);
+        if (va == null || vb == null) return (va == null ? 1 : 0) - (vb == null ? 1 : 0) || a.rank - b.rank;
+        const cmp = typeof va === 'string' ? va.localeCompare(vb) : va - vb;
+        return dir * cmp || a.rank - b.rank;
+      });
+
+      el('showing').textContent = `${filtered.length} of ${runs.length}`;
+      if (!filtered.length) {
+        tbody.innerHTML = emptyRow('No runs match these filters.');
+        return;
+      }
 
       tbody.innerHTML = filtered.map(r => {
-        const s = r.summary;
-        const hp = r.hyperparams;
-        const bpbPct = Math.max(8, Math.min(100, (1 - (s.cl_bpb - minBpb) / bpbSpan) * 85 + 15));
-        const fgPct = Math.min(100, (Math.abs(s.forgetting_delta) / maxAbsFg) * 100);
-        const fgCls = forgetCls(s.forgetting_delta);
-        const isExp = state.lbExpanded === r.run_name;
-
-        let html = `<tr class="run-row ${isExp ? 'expanded' : ''}" data-run="${esc(r.run_name)}" title="${esc(r.run_name)}">
-          ${rankCell(r.rank)}
-          ${runCells(r)}
-          <td class="r"><div class="bar-cell"><span class="mini-bar"><i style="width:${bpbPct.toFixed(0)}%;"></i></span><span class="mono v strong">${s.cl_bpb.toFixed(4)}</span></div></td>
-          <td class="mono r">${s.mean_forward_bpb.toFixed(4)}</td>
-          <td class="mono r">${s.mean_adaptation_bpb != null ? s.mean_adaptation_bpb.toFixed(4) : '—'}</td>
-          <td class="mono r">${s.mean_retention_bpb.toFixed(4)}</td>
-          <td class="r"><div class="bar-cell"><span class="mini-bar"><i class="${fgCls}" style="width:${fgPct.toFixed(0)}%;"></i></span><span class="mono v ${fgCls}">${fmtSign(s.forgetting_delta)}</span></div></td>
-          <td class="mono r" title="${s.train_wall_sec.toFixed(1)} s">${(s.train_wall_sec / 60).toFixed(1)}m</td>
-        </tr>`;
-
-        if (isExp) {
-          const hpEntries = [
-            ['Seed', r.seed], ['Commit', r.git_commit], ['Base BPB', s.base_eval_bpb.toFixed(4)],
-            ['Base BPB, 2026', s.final_base_retention_bpb.toFixed(4)], ['Plasticity gain', s.plasticity_gain != null ? fmtSign(s.plasticity_gain) : '—'],
-            ['Base LR', hp.base_lr], ['Anchor LR', hp.anchor_lr], ['Schedule', hp.anchor_schedule],
-            ['Mixed batch', hp.mixed_batch], ['EMA decay', hp.ema_decay], ['Replay ratio', hp.replay_ratio],
-            ['Muon WD', hp.muon_wd], ['BF16-NS', hp.muon_bf16_ns], ['Arch v2', hp.arch_v2],
-            ['EWC λ', hp.ewc_lambda], ['Train tokens', fmtCompactTokens(s.total_train_tokens)]
-          ];
-          html += `<tr class="detail-row"><td colspan="10">
-            ${drawerHead(r, 'pin-run-btn', 'Plot in trajectories')}
-            <div class="drawer-grid">
-              <div class="hp-grid">
-                ${hpEntries.map(([k, v]) => `<div class="hp-cell"><span class="hp-k">${esc(k)}</span><span class="hp-v">${esc(v)}</span></div>`).join('')}
-              </div>
-              <div class="mini-sparks">
-                ${buildMiniSparkSvg(r, 'forward_bpb', 'Forward BPB', 'var(--c1)', false)}
-                ${buildMiniSparkSvg(r, 'adaptation_bpb', 'Adaptation BPB', 'var(--c2)', false)}
-                ${buildMiniSparkSvg(r, 'retention_bpb', 'Retention BPB', 'var(--c3)', false)}
-                ${buildMiniSparkSvg(r, 'base_drift', 'Base drift since 2000', 'var(--c8)', true)}
-              </div>
-            </div>
-          </td></tr>`;
-        }
-        return html;
+        const open = st.expanded === r.run_name;
+        const cells = cols.map(c => `<td class="${c.num ? 'mono ' : ''}${lbColClass(c)}">${c.cell(r)}</td>`).join('');
+        return `<tr class="run-row${open ? ' expanded' : ''}" data-run="${esc(r.run_name)}">${cells}</tr>` +
+          (open ? `<tr class="detail-row"><td colspan="${cols.length}">${runDrawer(trackKey, r)}</td></tr>` : '');
       }).join('');
-      tbody.querySelectorAll('tr.run-row').forEach(el => {
-        el.onclick = () => toggleExpandRow(el.dataset.run);
+      tbody.querySelectorAll('tr.run-row').forEach(row => {
+        row.onclick = () => toggleExpandRow(trackKey, row.dataset.run);
       });
-      tbody.querySelectorAll('.pin-run-btn').forEach(el => {
-        el.onclick = evt => {
+      tbody.querySelectorAll('.pin-run-btn').forEach(btn => {
+        btn.onclick = evt => {
           evt.stopPropagation();
-          pinRunToExplorer(el.dataset.run);
+          if (trackKey === 'annual') pinRunToExplorer(btn.dataset.run);
+          else pinHfRunToTimeline(trackKey, btn.dataset.run);
         };
       });
     }
@@ -3492,23 +3745,23 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
     }
 
     /* ---------------- 3-Track Suite Switcher & Track 2/3 Observatory ---------------- */
-    function getHfRuns(trackKey) {
-      return trackKey === 'weekly' ? WEEKLY_RUNS : DAILY_RUNS;
+    function getTrackRuns(trackKey) {
+      return { annual: RUNS, weekly: WEEKLY_RUNS, daily: DAILY_RUNS }[trackKey];
     }
     function getHfMap(trackKey) {
       return trackKey === 'weekly' ? WEEKLY_MAP : DAILY_MAP;
     }
-    function getHfAnalytics(trackKey) {
-      return (TRACK_ANALYTICS && TRACK_ANALYTICS[trackKey]) || {};
+    function getTrackKpis(trackKey) {
+      return (TRACK_ANALYTICS && TRACK_ANALYTICS[trackKey]) || (trackKey === 'annual' && ANALYTICS.kpis) || {};
     }
     function getHfArchive(trackKey) {
       return (TRACK_ARCHIVES && TRACK_ARCHIVES[trackKey]) || {};
     }
 
     function renderSuiteSwitcher() {
-      const k1 = (TRACK_ANALYTICS && TRACK_ANALYTICS.annual) || (ANALYTICS && ANALYTICS.kpis) || {};
-      const k2 = getHfAnalytics('weekly');
-      const k3 = getHfAnalytics('daily');
+      const k1 = getTrackKpis('annual');
+      const k2 = getTrackKpis('weekly');
+      const k3 = getTrackKpis('daily');
       const a2 = getHfArchive('weekly');
       const a3 = getHfArchive('daily');
 
@@ -3516,40 +3769,24 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const viol = (ARCHIVE.violations_count || 0) + (a2.violations_count || 0) + (a3.violations_count || 0);
       const sumEl = document.getElementById('suite-global-summary');
       if (sumEl) {
-        sumEl.innerHTML = `<strong>${ALL_RUNS.length} verified runs</strong> on three tracks so far, ${viol ? `with ${viol} leakage violations open` : 'with no future text found in the data'}.`;
+        sumEl.innerHTML = `<strong>${ALL_RUNS.length} verified CL-Speedrun runs</strong> on three tracks so far, ${viol ? `with ${viol} leakage violations open` : 'with no future text found in the data'}.`;
         sumEl.title = `${totalHrs} GPU-node hours`;
       }
 
-      const best = o => o ? o.cl_bpb.toFixed(4) : '—';
+      const score = (o, key) => o ? fmtOptBpb(o[key]) : '—';
       const tabs = [
-        {
-          key: 'annual',
-          id: '10b-cl',
-          name: 'Annual',
-          horizon: '26 yearly updates, 2001–2026',
-          best: best(k1.best_overall)
-        },
-        {
-          key: 'weekly',
-          id: 'shock-cl-weekly',
-          name: 'Weekly',
-          horizon: `${a2.num_anchors || 261} weekly updates through four shocks, 2020–2024`,
-          best: best(k2.best_overall)
-        },
-        {
-          key: 'daily',
-          id: 'stream-cl-daily',
-          name: 'Daily',
-          horizon: `${a3.num_anchors || 726} days in a single pass, 2024–2025`,
-          best: best(k3.best_overall)
-        }
+        { key: 'annual', id: '10b-cl', name: 'Annual', horizon: '26 years, 2001–2026', k: k1 },
+        { key: 'weekly', id: 'shock-cl-weekly', name: 'Weekly', horizon: `${a2.num_anchors || 261} weeks, 2020–2024`, k: k2 },
+        { key: 'daily', id: 'stream-cl-daily', name: 'Daily', horizon: `${a3.num_anchors || 726} days, 2024–2025`, k: k3 }
       ];
 
       document.getElementById('suite-switcher').innerHTML = tabs.map(t => {
         const on = state.activeTrack === t.key;
+        // The annual track has no forecast probe, so only weekly and daily show a second score.
+        const forecast = t.key === 'annual' ? '' : `<span class="trk-fc">forecast<span class="v">${score(t.k.best_forecast, 'forecast_bpb')}</span></span>`;
         return `<button type="button" role="tab" aria-selected="${on}" class="track-tab${on ? ' active' : ''}" title="Track ${t.id}" onclick="setActiveTrack('${t.key}')">
-          <span class="trk-top"><span class="trk-id">${t.name}</span><span class="trk-best">Best<span class="v">${t.best}</span></span></span>
-          <span class="trk-horizon">${t.horizon}</span>
+          <span class="trk-top"><span class="trk-id">${t.name}</span><span class="trk-best">Best t+1<span class="v">${score(t.k.best_overall, 'mean_forward_bpb')}</span></span></span>
+          <span class="trk-top"><span class="trk-horizon">${t.horizon}</span>${forecast}</span>
         </button>`;
       }).join('');
     }
@@ -3573,7 +3810,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
     }
 
     function renderHfOverview(trackKey) {
-      const k = getHfAnalytics(trackKey);
+      const k = getTrackKpis(trackKey);
       const a = getHfArchive(trackKey);
       const isDaily = trackKey === 'daily';
       const unit = isDaily ? 'days' : 'weeks';
@@ -3587,20 +3824,12 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         metaItem('data sha', esc(shas)),
       ].join('');
 
-      const bo = k.best_overall;
-      const bsh = k.best_shock;
-      const bcr = k.best_crisis;
-      const bfc = k.best_forecast;
-
       document.getElementById(trackKey + '-kpi-grid').innerHTML = [
-        kpiCell('Best CL-BPB', bo ? bo.cl_bpb.toFixed(4) : '—', bo ? `${humanSize(bo)} · ${humanStrategy(bo.strategy)}` : 'No verified runs yet', bo),
-        kpiCell('Best in shock windows', bsh ? fmtOptBpb(bsh.shock_window_bpb) : '—',
-          `${a.shock_anchor_count || 0} shock ${unit} (${isDaily ? '2024–2025' : '2020–2024'})`, bsh),
-        kpiCell('Best crisis retention', bcr ? fmtOptBpb(bcr.crisis_retention_bpb) : '—',
-          `${a.crisis_probe_count || 4} crisis ${unit}, re-scored at the end`, bcr),
-        kpiCell('Best forecast score', bfc ? fmtOptBpb(bfc.forecast_bpb) : '—',
-          `${a.forecast_anchor_count || 0} ${isDaily ? 'daily' : 'weekly'} forecast probes`, bfc),
-        kpiCell('Training stream', fmtCompactTokens(a.total_stream_train_bpe || 0), `tokens over ${a.num_anchors || (isDaily ? 726 : 261)} ${unit}`),
+        leaderKpi('Best Next-Future (t+1)', k.best_overall, 'mean_forward_bpb'),
+        leaderKpi('Best Forecast Probe', k.best_forecast, 'forecast_bpb', `${a.forecast_anchor_count || 0} ${unit} with a probe`),
+        leaderKpi('Best Shock Window', k.best_shock, 'shock_window_bpb', `${a.shock_anchor_count || 0} shock ${unit}`),
+        leaderKpi('Best Crisis Ret (diag)', k.best_crisis, 'crisis_retention_bpb', `${a.crisis_probe_count || 4} ${unit}, re-scored at the end`),
+        kpiCell(isDaily ? 'Daily stream' : 'Weekly stream', fmtCompactTokens(a.total_stream_train_bpe || 0), `training tokens over ${a.num_anchors || (isDaily ? 726 : 261)} ${unit}`),
       ].join('');
     }
 
@@ -3653,7 +3882,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
     }
 
     function renderHfPicker(trackKey) {
-      const runs = getHfRuns(trackKey);
+      const runs = getTrackRuns(trackKey);
       const st = state.hf[trackKey];
       document.getElementById(trackKey + '-traj-count').textContent = String(st.runs.length);
       const box = document.getElementById(trackKey + '-picker-list');
@@ -3700,7 +3929,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const container = document.getElementById(trackKey + '-timeline-body');
       const legend = document.getElementById(trackKey + '-legend');
       const st = state.hf[trackKey];
-      const runs = getHfRuns(trackKey);
+      const runs = getTrackRuns(trackKey);
       const runMap = getHfMap(trackKey);
       const arch = getHfArchive(trackKey);
       const isDaily = trackKey === 'daily';
@@ -3898,7 +4127,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const dots = document.getElementById(dotsId);
       const labels = humanRunLabels(active.map(x => x.run));
       const metricNames = {
-        forward_bpb: 'forward BPB',
+        forward_bpb: 'Next-Future BPB',
         adaptation_bpb: 'adaptation BPB',
         retention_bpb: 'retention BPB',
         base_drift: 'base drift',
@@ -3957,192 +4186,9 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       });
     }
 
-    function initHfControls(trackKey) {
-      const sel = document.getElementById(trackKey + '-lb-strategy');
-      const k = getHfAnalytics(trackKey);
-      const strategies = (k && k.strategies) || [];
-      strategies.forEach(st => {
-        const opt = document.createElement('option');
-        opt.value = st;
-        opt.textContent = humanStrategy(st);
-        sel.appendChild(opt);
-      });
-      const runs = getHfRuns(trackKey);
-      const defaults = (k && k.default_runs) || [];
-      state.hf[trackKey].runs = defaults.length ? defaults.slice(0, 8) : runs.slice(0, 5).map(r => r.run_name);
-    }
-
-    function setHfLbFilter(trackKey, f, btn) {
-      state.hf[trackKey].lbFilter = f;
-      document.querySelectorAll('#' + trackKey + '-lb-filters .pill-btn').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      renderHfLeaderboard(trackKey);
-    }
-
-    function sortHfLb(trackKey, col) {
-      const st = state.hf[trackKey];
-      if (st.lbSortCol === col) st.lbSortAsc = !st.lbSortAsc;
-      else {
-        st.lbSortCol = col;
-        st.lbSortAsc = true;
-      }
-      document.querySelectorAll(`#sec-${trackKey}-leaderboard table.lb th span[id^="${trackKey}-sort-"]`).forEach(sp => { sp.textContent = ''; });
-      const ind = document.getElementById(trackKey + '-sort-' + col);
-      if (ind) ind.textContent = st.lbSortAsc ? '▲' : '▼';
-      renderHfLeaderboard(trackKey);
-    }
-
-    function toggleHfExpandRow(trackKey, runName) {
-      const st = state.hf[trackKey];
-      st.lbExpanded = st.lbExpanded === runName ? null : runName;
-      renderHfLeaderboard(trackKey);
-    }
-
-    function buildHfMiniSparkSvg(run, key, label, color, isDrift = false) {
-      const anchors = run.per_anchor || [];
-      const n = anchors.length;
-      const pts = [];
-      for (let i = 0; i < n; i++) {
-        const a = anchors[i];
-        const v = isDrift
-          ? (a.base_retention_bpb != null ? (a.base_retention_bpb - run.summary.base_eval_bpb) : null)
-          : a[key];
-        if (v != null && Number.isFinite(Number(v))) pts.push({ i, id: a.anchor_id, v: Number(v) });
-      }
-      if (!pts.length) {
-        return `<div class="mini-card"><div class="mini-head"><span class="k">${esc(label)}</span><span class="v">n/a</span></div><div class="mini-empty">Not evaluated</div></div>`;
-      }
-      let lo = Math.min(...pts.map(p => p.v)), hi = Math.max(...pts.map(p => p.v));
-      if (isDrift) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
-      const span = Math.max(0.01, hi - lo);
-      lo -= span * 0.12;
-      hi += span * 0.12;
-      const last = pts[pts.length - 1];
-      return `<div class="mini-card">
-        <div class="mini-head"><span class="k">${esc(label)}</span><span class="v">${esc(last.id)} <span class="${isDrift ? signCls(last.v) : ''}">${isDrift ? fmtSign(last.v, 4) : last.v.toFixed(4)}</span></span></div>
-        ${sparkSvg(pts, n, color, isDrift, lo, hi)}
-      </div>`;
-    }
-
-    function renderHfLeaderboard(trackKey) {
-      const runs = getHfRuns(trackKey);
-      const st = state.hf[trackKey];
-      const tbody = document.getElementById(trackKey + '-lb-tbody');
-      const totalEl = document.getElementById(trackKey + '-lb-total');
-      const showEl = document.getElementById(trackKey + '-lb-showing');
-      if (totalEl) totalEl.textContent = String(runs.length);
-
-      if (!runs.length) {
-        if (showEl) showEl.textContent = '0 receipts';
-        const trackId = trackKey === 'weekly' ? 'shock-cl-weekly' : 'stream-cl-daily';
-        tbody.innerHTML = `<tr><td colspan="13" class="empty-cell">
-          <span class="strong">No verified receipts for <code>${trackId}</code> yet.</span><br>
-          Add <code>cl-speedrun-v2</code> receipts to <code>speedrun/records/</code> and rerun <code>build_dashboard.py</code>.
-        </td></tr>`;
-        return;
-      }
-
-      const q = (document.getElementById(trackKey + '-lb-search').value || '').trim().toLowerCase();
-      const strat = document.getElementById(trackKey + '-lb-strategy').value;
-
-      let filtered = runs.filter(r => {
-        if (['small', 'medium', 'large'].includes(st.lbFilter) && r.model_preset !== st.lbFilter) return false;
-        if (st.lbFilter === 'arch_v2' && !r.hyperparams.arch_v2) return false;
-        if (st.lbFilter === 'pos_transfer' && r.summary.forgetting_delta > 0) return false;
-        if (strat && r.strategy !== strat) return false;
-        if (q && !runSearchText(r).includes(q)) return false;
-        return true;
-      });
-
-      const getVal = (r, col) => {
-        if (col === 'strategy') return humanStrategy(r.strategy);
-        if (col === 'run_name') return runSettings(r);
-        if (col === 'model_preset') return r.num_parameters;
-        if (col === 'rank') return r.rank;
-        return r.summary[col];
-      };
-      filtered.sort((a, b) => {
-        const va = getVal(a, st.lbSortCol), vb = getVal(b, st.lbSortCol);
-        if (va == null && vb == null) return 0;
-        if (va == null) return 1;
-        if (vb == null) return -1;
-        const cmp = typeof va === 'string' ? va.localeCompare(vb) : (va - vb);
-        return st.lbSortAsc ? cmp : -cmp;
-      });
-
-      if (showEl) showEl.textContent = `${filtered.length} of ${runs.length}`;
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="13" class="empty-cell">No runs match these filters.</td></tr>`;
-        return;
-      }
-
-      const minBpb = Math.min(...runs.map(r => r.summary.cl_bpb));
-      const maxBpb = Math.max(...runs.map(r => r.summary.cl_bpb));
-      const bpbSpan = Math.max(0.01, maxBpb - minBpb);
-
-      tbody.innerHTML = filtered.map(r => {
-        const s = r.summary;
-        const hp = r.hyperparams;
-        const bpbPct = Math.max(10, Math.min(100, (1 - (s.cl_bpb - minBpb) / bpbSpan) * 85 + 15));
-        const fgCls = forgetCls(s.forgetting_delta);
-        const isExp = st.lbExpanded === r.run_name;
-
-        let html = `<tr class="run-row ${isExp ? 'expanded' : ''}" data-run="${esc(r.run_name)}" title="${esc(r.run_name)}">
-          ${rankCell(r.rank)}
-          ${runCells(r)}
-          <td class="r"><div class="bar-cell"><span class="mini-bar"><i style="width:${bpbPct.toFixed(0)}%;"></i></span><span class="mono v strong">${s.cl_bpb.toFixed(4)}</span></div></td>
-          <td class="mono r">${s.mean_forward_bpb.toFixed(4)}</td>
-          <td class="mono r">${s.mean_adaptation_bpb != null ? s.mean_adaptation_bpb.toFixed(4) : '<span class="muted" title="Not evaluated in a one-pass run">—</span>'}</td>
-          <td class="mono r">${s.mean_retention_bpb.toFixed(4)}</td>
-          <td class="mono r">${fmtOptBpb(s.shock_window_bpb)}</td>
-          <td class="mono r">${fmtOptBpb(s.crisis_retention_bpb)}</td>
-          <td class="mono r">${fmtOptBpb(s.forecast_bpb)}</td>
-          <td class="mono r ${fgCls}">${fmtSign(s.forgetting_delta)}</td>
-          <td class="mono r" title="${s.train_wall_sec.toFixed(1)} s">${(s.train_wall_sec / 60).toFixed(1)}m</td>
-        </tr>`;
-
-        if (isExp) {
-          const hpEntries = [
-            ['Schema', r.schema_version], ['Anchors', s.anchors_completed], ['Seed', r.seed],
-            ['Base BPB', s.base_eval_bpb.toFixed(4)], ['Final base BPB', s.final_base_retention_bpb.toFixed(4)],
-            ['Plasticity gain', s.plasticity_gain != null ? fmtSign(s.plasticity_gain) : 'n/a (1-pass)'],
-            ['Eval mode', hp.eval_mode || 'sequential'], ['Retention every', hp.ret_eval_every],
-            ['Max replay buckets', hp.max_replay_buckets || 'all'], ['Anchor LR', hp.anchor_lr],
-            ['EMA decay', hp.ema_decay], ['Muon WD', hp.muon_wd],
-            ['Base checkpoint', r.init_base_ckpt || (r.from_base_ckpt ? 'yes' : 'from scratch')],
-            ['Base ckpt steps', hp.base_ckpt_steps != null ? hp.base_ckpt_steps : hp.base_steps],
-            ['Train tokens', fmtCompactTokens(s.total_train_tokens)], ['Commit', r.git_commit || '—']
-          ];
-          const secondSpark = r.prequential_only
-            ? buildHfMiniSparkSvg(r, 'forecast_bpb', 'Forecast BPB', 'var(--c5)', false)
-            : buildHfMiniSparkSvg(r, 'adaptation_bpb', 'Adaptation BPB', 'var(--c2)', false);
-          html += `<tr class="detail-row"><td colspan="13">
-            ${drawerHead(r, 'hf-pin-btn', 'Plot on timeline')}
-            <div class="drawer-grid">
-              <div class="hp-grid">
-                ${hpEntries.map(([k, v]) => `<div class="hp-cell"><span class="hp-k">${esc(k)}</span><span class="hp-v">${esc(v)}</span></div>`).join('')}
-              </div>
-              <div class="mini-sparks">
-                ${buildHfMiniSparkSvg(r, 'forward_bpb', 'Forward BPB', 'var(--c1)', false)}
-                ${secondSpark}
-                ${buildHfMiniSparkSvg(r, 'retention_bpb', 'Retention BPB', 'var(--c3)', false)}
-                ${buildHfMiniSparkSvg(r, 'base_drift', 'Base drift', 'var(--c8)', true)}
-              </div>
-            </div>
-          </td></tr>`;
-        }
-        return html;
-      }).join('');
-
-      tbody.querySelectorAll('tr.run-row').forEach(el => {
-        el.onclick = () => toggleHfExpandRow(trackKey, el.dataset.run);
-      });
-      tbody.querySelectorAll('.hf-pin-btn').forEach(el => {
-        el.onclick = evt => {
-          evt.stopPropagation();
-          pinHfRunToTimeline(trackKey, el.dataset.run);
-        };
-      });
+    function initHfRuns(trackKey) {
+      const defaults = getTrackKpis(trackKey).default_runs || [];
+      state.hf[trackKey].runs = defaults.length ? defaults.slice(0, 8) : getTrackRuns(trackKey).slice(0, 5).map(r => r.run_name);
     }
 
     function renderHfAudit(trackKey) {
@@ -4183,9 +4229,10 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
 
     function renderHfTrack(trackKey) {
       renderHfOverview(trackKey);
-      initHfControls(trackKey);
+      initHfRuns(trackKey);
       renderHfTimeline(trackKey);
-      renderHfLeaderboard(trackKey);
+      initLeaderboardControls(trackKey);
+      renderLeaderboard(trackKey);
       renderHfAudit(trackKey);
     }
 
@@ -4195,14 +4242,14 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       renderSuiteSwitcher();
       renderOverview();
       renderStrategyKeys();
-      renderRegimeIllustration();
+      renderSpeedIllustration();
       renderLaws();
       applyTrajPreset('scales', document.querySelector('#traj-presets .pill-btn[data-preset="scales"]'));
       renderScalingChart();
       renderParetoChart();
       renderSweepLab();
-      initLeaderboardControls();
-      renderLeaderboard();
+      initLeaderboardControls('annual');
+      renderLeaderboard('annual');
       renderArchiveSection();
       renderHfTrack('weekly');
       renderHfTrack('daily');
