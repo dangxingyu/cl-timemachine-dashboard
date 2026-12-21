@@ -2359,7 +2359,9 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       });
       svg.innerHTML = out.join('');
       document.getElementById('mix-sub').textContent = `${total.toLocaleString()} documents from ${a.source_count || src.length} sources, 1980–2026. Share of documents.`;
-      document.getElementById('mix-foot').textContent = 'The weekly and daily tracks stream Hacker News comments only.';
+      const tw = ((DATA.track_archives || {}).weekly || {}).top_sources || [];
+      const pretty = { 'cc-news': 'CC-NEWS', 'gh-archive': 'GH Archive', 'uk-hansard': 'UK Hansard', 'sec-edgar': 'SEC EDGAR', 'ecb-speeches': 'ECB speeches', medrxiv: 'medRxiv', biorxiv: 'bioRxiv', hackernews: 'Hacker News', polymarket: 'Polymarket' };
+      document.getElementById('mix-foot').textContent = tw.length ? `The weekly and daily tracks draw on ${tw.map(x => pretty[x.source] || x.source).join(', ')}.` : '';
     }
 
     function renderRatchets() {
