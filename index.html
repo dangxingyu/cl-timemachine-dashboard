@@ -1023,6 +1023,12 @@
     .illus .rt-trace { fill: none; stroke: var(--text-strong); stroke-width: 1.8; stroke-linejoin: round; }
     .illus .rt-candle { fill: var(--c1); fill-opacity: 0.9; }
     .illus .rt-candle.up { fill: var(--illus-bg); stroke: var(--c1); stroke-width: 1.4; }
+    .mix { margin-top: 28px; }
+    .mix-head { margin-bottom: 10px; }
+    #mix-svg { width: 100%; height: auto; display: block; overflow: visible; }
+    #mix-svg .mx1 { fill: var(--c1); } #mix-svg .mx2 { fill: var(--c3); } #mix-svg .mx3 { fill: var(--c2); } #mix-svg .mx4 { fill: var(--c5); } #mix-svg .mx0 { fill: var(--bar); }
+    #mix-svg .mix-pct { font-size: 15px; font-weight: 600; fill: var(--text-strong); font-variant-numeric: tabular-nums; }
+    #mix-svg .mix-name { font-size: 13px; fill: var(--muted); }
     .illus .eng-card { fill: var(--panel, transparent); stroke: var(--border-strong); stroke-width: 1.2; }
     .illus .eng-mono { font-family: var(--font-mono); font-size: 13.5px; fill: var(--text); }
     .illus .eng-mono.strong { font-weight: 600; fill: var(--c2); }
@@ -1128,6 +1134,11 @@
           <svg id="illus-engine" class="rt" viewBox="0 0 1120 290" role="img" aria-label="How the Time Machine works. Stamp: each document is stamped with the moment it became public, for example an arXiv paper submitted Friday morning becomes public Sunday at 20:00 Eastern. Gate: a query at a given as-of time sees only documents stamped before it. Audit: every leak we found is fixed, tested and listed."><defs><pattern id="eng-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" class="rt-lockbg"/><line x1="0" y1="0" x2="0" y2="5" class="rt-hatch"/></pattern></defs><text class="rt-row" x="24" y="34">1  Stamp</text><text class="rt-sub" x="24" y="54">the second it became public</text><text class="rt-row" x="404" y="34">2  Gate</text><text class="rt-sub" x="404" y="54">a query sees only the past</text><text class="rt-row" x="784" y="34">3  Audit</text><text class="rt-sub" x="784" y="54">every leak found is fixed and tested</text><line class="rt-grid" x1="380" y1="20" x2="380" y2="270"/><line class="rt-grid" x1="760" y1="20" x2="760" y2="270"/><rect class="eng-card" x="24" y="84" width="320" height="150" rx="10"/><text class="rt-key" x="44" y="114">arXiv paper</text><text class="rt-sub" x="44" y="146">submitted</text><text class="eng-mono" x="140" y="146">Fri 11:20 ET</text><line class="eng-strike" x1="138" y1="141" x2="232" y2="141"/><text class="rt-sub" x="44" y="186">public</text><text class="eng-mono strong" x="140" y="186">Sun 20:00 ET</text><rect class="rt-now" x="44" y="206" width="8" height="8" rx="2"/><text class="rt-sub" x="60" y="214">stamp = next announcement</text><line class="eng-axis" x1="410" y1="170" x2="740" y2="170"/><rect x="600" y="104" width="140" height="78" fill="url(#eng-hatch)" opacity="0.7"/><circle class="eng-dot" cx="416.9" cy="142.0" r="5"/><circle class="eng-dot" cx="429.9" cy="156.0" r="5"/><circle class="eng-dot" cx="440.6" cy="156.0" r="5"/><circle class="eng-dot" cx="454.9" cy="156.0" r="5"/><circle class="eng-dot" cx="470.7" cy="142.0" r="5"/><circle class="eng-dot" cx="478.0" cy="114.0" r="5"/><circle class="eng-dot" cx="492.9" cy="142.0" r="5"/><circle class="eng-dot" cx="503.5" cy="114.0" r="5"/><circle class="eng-dot" cx="515.8" cy="156.0" r="5"/><circle class="eng-dot" cx="533.7" cy="156.0" r="5"/><circle class="eng-dot" cx="544.1" cy="114.0" r="5"/><circle class="eng-dot" cx="553.5" cy="142.0" r="5"/><circle class="eng-dot" cx="566.0" cy="142.0" r="5"/><circle class="eng-dot" cx="580.0" cy="142.0" r="5"/><circle class="eng-dot" cx="594.1" cy="128.0" r="5"/><circle class="eng-dot off" cx="606.8" cy="142.0" r="5"/><circle class="eng-dot off" cx="616.6" cy="142.0" r="5"/><circle class="eng-dot off" cx="630.8" cy="156.0" r="5"/><circle class="eng-dot off" cx="644.5" cy="142.0" r="5"/><circle class="eng-dot off" cx="656.6" cy="114.0" r="5"/><circle class="eng-dot off" cx="670.9" cy="114.0" r="5"/><circle class="eng-dot off" cx="682.3" cy="114.0" r="5"/><circle class="eng-dot off" cx="693.5" cy="142.0" r="5"/><circle class="eng-dot off" cx="708.6" cy="142.0" r="5"/><circle class="eng-dot off" cx="716.9" cy="128.0" r="5"/><circle class="eng-dot off" cx="732.2" cy="128.0" r="5"/><line class="rt-cursor" x1="600" y1="90" x2="600" y2="180"/><text class="rt-when" x="600" y="84" text-anchor="middle">as_of</text><text class="rt-sub" x="410" y="194">visible</text><text class="rt-sub" x="740" y="194" text-anchor="end">not yet public</text><text class="eng-mono" x="410" y="236">search("COVID-19", as_of=2019-12-31)</text><text class="eng-mono strong" x="410" y="260">→ only what was public by then</text><path class="eng-check" d="M786 93l5 5l9 -10"/><text class="rt-key" x="810" y="98">FOMC minutes</text><text class="rt-sub" x="810" y="116">meeting date → release date</text><path class="eng-check" d="M786 133l5 5l9 -10"/><text class="rt-key" x="810" y="138">arXiv</text><text class="rt-sub" x="810" y="156">submission → announcement</text><path class="eng-check" d="M786 173l5 5l9 -10"/><text class="rt-key" x="810" y="178">Search ranking</text><text class="rt-sub" x="810" y="196">future documents changed past ranks</text><path class="eng-check" d="M786 213l5 5l9 -10"/><text class="rt-key" x="810" y="218">Run clock</text><text class="rt-sub" x="810" y="236">could be reset backwards</text><text class="rt-key" x="786" y="262"><tspan class="eng-num">9</tspan> fixed   <tspan class="eng-num">2</tspan> checked   <tspan class="eng-num">4</tspan> open, listed</text></svg>
         </div>
       </figure>
+        <div class="mix" id="mix-block">
+          <div class="mix-head"><h3 class="h3">What the annual archive is made of</h3><p class="h3-sub" id="mix-sub"></p></div>
+          <svg id="mix-svg" viewBox="0 0 1120 96" role="img" aria-label="Share of documents by source in the annual archive"></svg>
+          <p class="h3-sub" id="mix-foot"></p>
+        </div>
     </section>
 
     <!-- ==================== TRACK 1: 10b-cl ANNUAL ==================== -->
@@ -2318,6 +2329,37 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
           if (anim.visible && !anim.raf) { anim.t0 = null; anim.raf = requestAnimationFrame(tick); }
         }).observe(svg);
       } else { anim.visible = true; anim.raf = requestAnimationFrame(tick); }
+    }
+
+
+    function renderSourceMix() {
+      const svg = document.getElementById('mix-svg');
+      const a = (DATA && DATA.archive) || {};
+      const src = (a.top_sources || []).slice().sort((x, y) => y.docs - x.docs);
+      const total = a.kept_docs || src.reduce((t, x) => t + x.docs, 0);
+      if (!svg || !src.length || !total) return;
+      const nice = n => n.replace(/^common-corpus:/, '').replace('hf-fineweb-edu', 'FineWeb-Edu').replace('openwebmath', 'OpenWebMath')
+        .replace('USPTO', 'US patents').replace('StackExchange', 'StackExchange');
+      const top = src.slice(0, 3).map((x, i) => ({ name: nice(x.source), docs: x.docs, cls: 'mx' + (i + 1) }));
+      const restDocs = total - top.reduce((t, x) => t + x.docs, 0);
+      const nRest = Math.max(0, (a.source_count || src.length) - top.length);
+      top.push({ name: `${nRest} other sources`, docs: restDocs, cls: 'mx0' });
+      const L = 0, R = 1120, y = 8, h = 34, gap = 2;
+      let x = L; const out = [];
+      top.forEach((seg, i) => {
+        const w = (seg.docs / total) * (R - L) - (i < top.length - 1 ? gap : 0);
+        const pct = (100 * seg.docs / total);
+        out.push(`<rect class="${seg.cls}" x="${x.toFixed(1)}" y="${y}" width="${Math.max(1, w).toFixed(1)}" height="${h}" rx="4"><title>${esc(seg.name)}: ${seg.docs.toLocaleString()} documents (${pct.toFixed(1)}%)</title></rect>`);
+        const lx = x + 2;
+        if (w > 70) {
+          out.push(`<text class="mix-pct" x="${(lx + 8).toFixed(1)}" y="${y + h + 22}">${pct.toFixed(pct < 10 ? 1 : 0)}%</text>`);
+          out.push(`<text class="mix-name" x="${(lx + 8).toFixed(1)}" y="${y + h + 42}">${esc(seg.name)}</text>`);
+        }
+        x += w + gap;
+      });
+      svg.innerHTML = out.join('');
+      document.getElementById('mix-sub').textContent = `${total.toLocaleString()} documents from ${a.source_count || src.length} sources, 1980–2026. Share of documents.`;
+      document.getElementById('mix-foot').textContent = 'The weekly and daily tracks stream Hacker News comments only.';
     }
 
     function renderRatchets() {
@@ -4436,6 +4478,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       renderStrategyKeys();
       renderSpeedIllustration();
       renderRatchets();
+      renderSourceMix();
       renderLaws();
       applyTrajPreset('scales', document.querySelector('#traj-presets .pill-btn[data-preset="scales"]'));
       renderScalingChart();
