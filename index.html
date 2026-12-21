@@ -1012,6 +1012,32 @@
     .empty-state-box { border-radius: 12px; }
 
     footer { padding-top: 28px; padding-bottom: 56px; font-size: 14px; }
+    /* Ratchet figures */
+    .illus .rt-base { fill: var(--bar); }
+    .illus .rt-read { fill: var(--c1); }
+    .illus .rt-now { fill: var(--c2); }
+    .illus .rt-lockbg { fill: var(--illus-bg); }
+    .illus .rt-hatch { stroke: var(--border-strong); stroke-width: 1.4; }
+    .illus .rt-sep { stroke: var(--illus-bg); stroke-width: 1.5; }
+    .illus .rt-grid { stroke: var(--border); stroke-dasharray: 2 4; }
+    .illus .rt-trace { fill: none; stroke: var(--text-strong); stroke-width: 1.8; stroke-linejoin: round; }
+    .illus .rt-fc { fill: none; stroke: var(--c5); stroke-width: 1.4; stroke-linejoin: round; opacity: 0.85; }
+    .illus .rt-cursor { stroke: var(--c2); stroke-width: 1.5; stroke-dasharray: 3 3; }
+    .illus .rt-dot { fill: var(--c2); stroke: var(--illus-bg); stroke-width: 2; }
+    .illus .rt-val { font-size: 15px; font-weight: 600; fill: var(--text-strong); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--illus-bg); stroke-width: 4px; }
+    .illus .rt-when { font-size: 13px; font-weight: 600; fill: var(--c2); font-variant-numeric: tabular-nums; }
+    .illus .rt-shock { fill: var(--c4); fill-opacity: 0.08; }
+    .illus .rt-shock-l { font-size: 13px; font-weight: 500; fill: var(--c4); }
+    .illus .rt-axis { font-size: 14px; font-weight: 500; fill: var(--text-strong); }
+    .illus .rt-row { font-size: 14px; font-weight: 600; fill: var(--text-strong); }
+    .illus .rt-sub, .illus .rt-tick { font-size: 12.5px; fill: var(--muted); font-variant-numeric: tabular-nums; }
+    .illus .rt-key { font-size: 13px; fill: var(--text); }
+    .illus .rt-arc { fill: none; stroke: var(--c3); stroke-width: 1.4; stroke-dasharray: 4 3; }
+    .illus .rt-arc-l { font-size: 13px; fill: var(--c3); }
+    .illus .rt-back { transition: opacity 0.4s ease; }
+    .illus .rt-x { fill: none; stroke: var(--neg); stroke-width: 2; stroke-linecap: round; }
+    .illus .rt-neg { font-size: 13.5px; font-weight: 500; fill: var(--neg); }
+    .illus-frame svg.rt { min-width: 760px; }
   </style>
 </head>
 <body>
@@ -1085,108 +1111,7 @@
           <p class="sec-subtitle">Every year is scored while the model has never seen it. Only then can the model read it, and it never goes back.</p>
         </figcaption>
         <div class="illus-frame">
-          <svg id="illus-ratchet" viewBox="0 0 1120 470" role="img" aria-label="Top: a standard evaluation tests a 2024 model and tokenizer on 2020 to 2023 text, so the future leaks into the past. Bottom: CL-Speedrun fits a causal tokenizer and initial weights on 1980 to 2000 and passes a one-way wall. Then, at every step t, it scores the unseen next year t plus 1, and optionally t plus 2 to t plus k, trains on t plus 1, and advances. Adaptation and retention are logged as diagnostics and do not affect the rank.">
-            <defs>
-              <marker id="ia-head" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ihead" d="M0 0.5L8 4L0 7.5Z"/></marker>
-              <marker id="ia-leak" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ileakhead" d="M0 0.5L8 4L0 7.5Z"/></marker>
-            </defs>
-
-            <!-- Contrast bar: hindsight leakage -->
-            <rect class="ighost" x="16" y="16" width="1088" height="96" rx="8"/>
-            <text class="ih" x="36" y="44">Standard LLM eval</text>
-            <text x="36" y="66">A 2024 model is tested on 2020–2023 text</text>
-            <text x="36" y="83">that it has already read.</text>
-            <text class="ineg" x="1088" y="36" text-anchor="end">Future leaks into the past</text>
-            <g>
-              <path class="ileak" d="M960 62C920 12 422 12 382 60" marker-end="url(#ia-leak)"/>
-              <path class="ileak" d="M935 62C895 22 550 22 510 60" marker-end="url(#ia-leak)"/>
-              <path class="ileak" d="M910 62C870 32 678 32 638 60" marker-end="url(#ia-leak)"/>
-              <path class="ileak" d="M885 62C845 42 806 42 766 60" marker-end="url(#ia-leak)"/>
-              <path class="icross" d="M666.5 19.8l9 9m0 -9l-9 9M718 27.3l9 9m0 -9l-9 9M769.5 34.8l9 9m0 -9l-9 9M821 42.3l9 9m0 -9l-9 9"/>
-            </g>
-            <rect class="ibox" x="330" y="62" width="104" height="32" rx="6"/>
-            <rect class="ibox" x="458" y="62" width="104" height="32" rx="6"/>
-            <rect class="ibox" x="586" y="62" width="104" height="32" rx="6"/>
-            <rect class="ibox" x="714" y="62" width="104" height="32" rx="6"/>
-            <rect class="ibox" x="842" y="62" width="246" height="32" rx="6"/>
-            <g text-anchor="middle">
-              <text x="382" y="82">2020 text</text>
-              <text x="510" y="82">2021 text</text>
-              <text x="638" y="82">2022 text</text>
-              <text x="766" y="82">2023 text</text>
-              <text class="ih" x="965" y="83">2024 tokenizer + weights</text>
-            </g>
-
-            <!-- Causal ratchet -->
-            <text class="ih" x="16" y="142">CL-Speedrun<tspan class="isub" dx="10">one causal run</tspan></text>
-
-            <rect class="ibox" x="16" y="160" width="232" height="212" rx="8"/>
-            <text x="36" y="186">Base era</text>
-            <text class="ibig" x="36" y="211">1980–2000</text>
-            <text class="ih" x="36" y="246">Causal tokenizer</text>
-            <text x="36" y="264">Fit on this era, then frozen</text>
-            <text class="ih" x="36" y="295">Initial weights</text>
-            <text x="36" y="313">Trained from random</text>
-            <text class="il" x="36" y="350">Nothing after 2000 is used</text>
-
-            <path class="iarrow" d="M250 266H294" marker-end="url(#ia-head)"/>
-            <text class="imono" x="304" y="150" text-anchor="middle">t₀</text>
-            <path class="iwall" d="M300 160L309 177.7H300L309 195.3H300L309 213H300L309 230.7H300L309 248.3H300L309 266H300L309 283.7H300L309 301.3H300L309 319H300L309 336.7H300L309 354.3H300L309 372H300V160"/>
-            <text x="304" y="392" text-anchor="middle">No way back</text>
-            <path class="iarrow" d="M314 266H349" marker-end="url(#ia-head)"/>
-
-            <rect class="iloop" x="352" y="160" width="752" height="212" rx="10"/>
-            <text class="ih" x="372" y="186">Repeat for t = 2000 to 2025<tspan class="isub" dx="10">The model has read every year up to t, and nothing later</tspan></text>
-
-            <!-- Step 1 leads: the solid tile sets the rank, the dashed tiles are optional longer horizons -->
-            <rect class="ibox" x="372" y="200" width="276" height="120" rx="8"/>
-            <circle class="ibadge" cx="392" cy="222" r="9"/><text class="inum" x="392" y="226" text-anchor="middle">1</text>
-            <text class="ih" x="408" y="226.5">Score the unseen future</text>
-            <rect class="k-fwd" x="388" y="242" width="84" height="26" rx="4"/><text class="inum" x="430" y="259" text-anchor="middle">t + 1</text>
-            <rect class="ifut" x="496" y="242" width="46" height="26" rx="4"/><text class="ifutnum" x="519" y="259" text-anchor="middle">t + 2</text>
-            <text class="ifutnum" x="556" y="259" text-anchor="middle">…</text>
-            <rect class="ifut" x="570" y="242" width="46" height="26" rx="4"/><text class="ifutnum" x="593" y="259" text-anchor="middle">t + k</text>
-            <text class="il" x="388" y="288">Next-Future BPB</text>
-            <text x="388" y="305">Sets the rank</text>
-            <text class="il" x="496" y="288">Multi-horizon</text>
-            <text x="496" y="305">Optional, no training</text>
-
-            <path class="iarrow" d="M650 260H673" marker-end="url(#ia-head)"/>
-            <rect class="ibox" x="676" y="200" width="200" height="120" rx="8"/>
-            <circle class="ibadge" cx="696" cy="222" r="9"/><text class="inum" x="696" y="226" text-anchor="middle">2</text>
-            <text class="ih" x="712" y="226.5">Train on t + 1</text>
-            <text x="692" y="254">Only after it is scored.</text>
-            <text x="692" y="276">May replay history up to t,</text>
-            <text x="692" y="293">never anything newer</text>
-
-            <path class="iarrow" d="M878 260H901" marker-end="url(#ia-head)"/>
-            <rect class="ibox" x="904" y="200" width="180" height="120" rx="8"/>
-            <circle class="ibadge" cx="924" cy="222" r="9"/><text class="inum" x="924" y="226" text-anchor="middle">3</text>
-            <text class="ih" x="940" y="226.5">Advance to t + 1</text>
-            <text x="920" y="254">That year is now history.</text>
-            <text x="920" y="276">The one after it is the</text>
-            <text x="920" y="293">new unseen future</text>
-
-            <path class="iarrow" d="M994 322V344Q994 352 986 352H518Q510 352 510 344V323" marker-end="url(#ia-head)"/>
-            <text class="il ihalo" x="752" y="356" text-anchor="middle">26 steps, always forward</text>
-
-            <text x="364" y="396">Diagnostics</text>
-            <circle class="k-adapt" cx="450" cy="392" r="3.5"/><text x="459" y="396">Adaptation on t + 1</text>
-            <circle class="k-ret" cx="594" cy="392" r="3.5"/><text x="603" y="396">Retention on years up to t</text>
-            <text x="776" y="396">Logged alongside, never part of the rank</text>
-
-            <text class="il" x="364" y="424">Each year below is scored before the model trains on it</text>
-            <path class="iarrow" d="M364 438H1103" marker-end="url(#ia-head)"/>
-            <path class="idots" d="M364 438H1084.5"/>
-            <g class="imono" text-anchor="middle">
-              <text x="364" y="459">2001</text>
-              <text x="508" y="459">2006</text>
-              <text x="652" y="459">2011</text>
-              <text x="796" y="459">2016</text>
-              <text x="940" y="459">2021</text>
-              <text x="1084" y="459">2026</text>
-            </g>
-          </svg>
+          <svg id="illus-ratchet" class="rt" viewBox="0 0 1120 330" role="img" aria-label="Animated: a cursor walks from 2001 to 2026. Each year is scored before the model reads it; later years stay locked. The line is the real next-year loss of the best run. Below, the usual evaluation tests a model on years it already read."></svg>
         </div>
       </figure>
 
@@ -1493,99 +1418,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
             </p>
           </figcaption>
           <div class="illus-frame">
-            <svg id="illus-weekly" viewBox="0 0 1120 398" role="img" aria-label="Top: each week, a model that has read everything up to week t is scored on the unseen week t plus 1 and on a forecast probe, and optionally on weeks t plus 4 and t plus 13, then trains on week t plus 1 and advances. Bottom: a model frozen at the end of 2019 moves through 261 weeks, passing the COVID-19, Ukraine and CPI, SVB and GPT-4, and yen carry shock windows. As a diagnostic, the final model is re-scored on the COVID-19 and SVB weeks.">
-              <defs>
-                <marker id="iw-head" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ihead" d="M0 0.5L8 4L0 7.5Z"/></marker>
-                <marker id="iw-probe" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="k-ret" d="M0 0.5L8 4L0 7.5Z"/></marker>
-                <!-- 768 units / 261 weeks = 2.943 per tick, so the band holds exactly one tick per week -->
-                <pattern id="iw-weeks" x="232" y="94" width="2.943" height="32" patternUnits="userSpaceOnUse"><rect class="k-fwd" x="0" y="0" width="1.3" height="32"/></pattern>
-              </defs>
-
-              <!-- One weekly step -->
-              <rect class="ibox" x="16" y="16" width="180" height="90" rx="8"/>
-              <text class="ih" x="32" y="42.5">Model at week t</text>
-              <text x="32" y="66">Has read everything up</text>
-              <text x="32" y="83">to t, nothing after it</text>
-              <path class="iarrow" d="M198 61H229" marker-end="url(#iw-head)"/>
-
-              <rect class="ibox" x="232" y="16" width="476" height="90" rx="8"/>
-              <circle class="ibadge" cx="252" cy="38" r="9"/><text class="inum" x="252" y="42" text-anchor="middle">1</text>
-              <text class="ih" x="268" y="42.5">Score the unseen next week<tspan class="isub" dx="10">Next-Future sets the rank</tspan></text>
-              <rect class="k-fwd" x="248" y="53" width="52" height="22" rx="4"/><text class="inum" x="274" y="68" text-anchor="middle">t + 1</text>
-              <text class="il" x="308" y="68">Next-Future BPB</text>
-              <text x="248" y="94">All text from that week</text>
-              <rect class="k-fc" x="424" y="53" width="52" height="22" rx="4"/><text class="inum" x="450" y="68" text-anchor="middle">t + 1</text>
-              <text class="il" x="484" y="68">Forecast probe</text>
-              <text x="424" y="94">Finance and policy text</text>
-              <rect class="ifut" x="592" y="53" width="44" height="22" rx="4"/><text class="ifutnum" x="614" y="68" text-anchor="middle">t + 4</text>
-              <rect class="ifut" x="642" y="53" width="50" height="22" rx="4"/><text class="ifutnum" x="667" y="68" text-anchor="middle">t + 13</text>
-              <text x="592" y="94">Optional horizons</text>
-              <path class="iarrow" d="M710 61H741" marker-end="url(#iw-head)"/>
-
-              <rect class="ibox" x="744" y="16" width="172" height="90" rx="8"/>
-              <circle class="ibadge" cx="764" cy="38" r="9"/><text class="inum" x="764" y="42" text-anchor="middle">2</text>
-              <text class="ih" x="780" y="42.5">Train on t + 1</text>
-              <text x="760" y="66">Only after it is scored.</text>
-              <text x="760" y="83">Replay goes up to t</text>
-              <path class="iarrow" d="M918 61H945" marker-end="url(#iw-head)"/>
-
-              <rect class="ibox" x="948" y="16" width="156" height="90" rx="8"/>
-              <circle class="ibadge" cx="968" cy="38" r="9"/><text class="inum" x="968" y="42" text-anchor="middle">3</text>
-              <text class="ih" x="984" y="42.5">Advance</text>
-              <text x="964" y="66">t + 1 becomes history.</text>
-              <text x="964" y="83">Repeat 261 times</text>
-
-              <!-- The five-year stream -->
-              <g transform="translate(0 116)">
-              <rect class="ibox" x="16" y="64" width="180" height="92" rx="8"/>
-              <text x="32" y="88">Frozen base model</text>
-              <text class="ibig" x="32" y="112">1980–2019</text>
-              <text class="il" x="32" y="138">Same start for every run</text>
-              <path class="iarrow" d="M198 110H229" marker-end="url(#iw-head)"/>
-
-              <rect x="232" y="94" width="768" height="32" fill="url(#iw-weeks)" opacity="0.55"/>
-              <rect class="ighost" x="232" y="94" width="768" height="32"/>
-              <path class="ighost" d="M388 94V132M541 94V132M694.1 94V132M847.1 94V132"/>
-
-              <rect class="igate" x="258.5" y="80" width="20.6" height="56" rx="2"/>
-              <rect class="igate" x="561.6" y="80" width="20.6" height="56" rx="2"/>
-              <rect class="igate" x="720.5" y="80" width="8.8" height="56" rx="2"/>
-              <rect class="igate" x="935.4" y="80" width="8.8" height="56" rx="2"/>
-              <g text-anchor="middle">
-                <text class="ih" x="269" y="50">COVID-19</text><text x="269" y="68">Mar–Apr 2020</text>
-                <text class="ih" x="572" y="50">Ukraine and CPI</text><text x="572" y="68">Feb–Apr 2022</text>
-                <text class="ih" x="725" y="50">SVB and GPT-4</text><text x="725" y="68">Mar 2023</text>
-                <text class="ih" x="940" y="50">Yen carry unwind</text><text x="940" y="68">Aug 2024</text>
-              </g>
-              <g class="imono" text-anchor="middle">
-                <text x="325" y="152">2020</text>
-                <text x="464" y="152">2021</text>
-                <text x="622" y="152">2022</text>
-                <text x="778" y="152">2023</text>
-                <text x="900" y="152">2024</text>
-              </g>
-
-              <path class="iarrow" d="M1002 110H1021" marker-end="url(#iw-head)"/>
-              <rect class="ibox" x="1024" y="64" width="80" height="92" rx="8"/>
-              <g text-anchor="middle">
-                <text class="ih" x="1064" y="100">Final</text>
-                <text class="ih" x="1064" y="118">model</text>
-                <text x="1064" y="140">end 2024</text>
-              </g>
-
-              <path class="iprobe" d="M1050 158C1050 220 725 220 725 139" marker-end="url(#iw-probe)"/>
-              <path class="iprobe" d="M1078 158C1078 294 269 294 269 139" marker-end="url(#iw-probe)"/>
-              <g text-anchor="middle">
-                <text class="ih" x="545" y="184">Diagnostic: crisis amnesia probes</text>
-                <text x="545" y="203">Does the 2024 model still remember 2020 and 2023?</text>
-              </g>
-
-              <rect class="igate" x="16" y="186" width="9" height="18" rx="2"/>
-              <text x="36" y="199">Shock window (diagnostic)</text>
-              <path class="iprobe" d="M12 228H28"/>
-              <text x="36" y="232">Re-scored at the end (diagnostic)</text>
-              </g>
-            </svg>
+            <svg id="illus-weekly" class="rt" viewBox="0 0 1120 330" role="img" aria-label="Animated: a cursor walks through 261 weeks of 2020 to 2024 across four shock windows. Each week is scored before the model reads it. The black line is next-week loss and the purple line the forecast probe of the best run; at the end the final model is re-scored on crisis weeks."></svg>
           </div>
         </figure>
 
@@ -1728,63 +1561,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
             </p>
           </figcaption>
           <div class="illus-frame">
-            <svg id="illus-daily" viewBox="0 0 1120 316" role="img" aria-label="Daily loop: a model that has read every day up to t is scored on the unseen day t plus 1, and on a forecast probe for that day, and optionally on days t plus 7 and t plus 30. It then trains once on day t plus 1, mixed with a memory of earlier text, and becomes the model at day t plus 1. The loop repeats 726 times. Retention is checked every two weeks as a diagnostic.">
-              <defs>
-                <marker id="id-head" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="ihead" d="M0 0.5L8 4L0 7.5Z"/></marker>
-              </defs>
-
-              <rect class="ibox" x="16" y="94" width="176" height="116" rx="8"/>
-              <text class="ih" x="32" y="124">Model at day t</text>
-              <text x="32" y="148">Has read every day</text>
-              <text x="32" y="165">up to t, and</text>
-              <text x="32" y="182">nothing after it</text>
-
-              <path class="iarrow" d="M194 152H222V97H249" marker-end="url(#id-head)"/>
-              <path class="iarrow" d="M194 152H222V216H249" marker-end="url(#id-head)"/>
-
-              <circle class="ibadge" cx="261" cy="22" r="9"/><text class="inum" x="261" y="26" text-anchor="middle">1</text>
-              <text class="ih" x="277" y="26.5">Score the unseen next day</text>
-              <rect class="ibox" x="252" y="42" width="280" height="110" rx="8"/>
-              <rect class="k-fwd" x="268" y="56" width="52" height="22" rx="4"/><text class="inum" x="294" y="71" text-anchor="middle">t + 1</text>
-              <text class="ih" x="330" y="71.5">Next-Future BPB</text>
-              <text x="268" y="98">Tomorrow's news and code. Sets the rank</text>
-              <rect class="ifut" x="268" y="114" width="44" height="22" rx="4"/><text class="ifutnum" x="290" y="129" text-anchor="middle">t + 7</text>
-              <rect class="ifut" x="318" y="114" width="50" height="22" rx="4"/><text class="ifutnum" x="343" y="129" text-anchor="middle">t + 30</text>
-              <text x="378" y="129">Optional, no training</text>
-              <rect class="ibox" x="252" y="170" width="280" height="92" rx="8"/>
-              <rect class="k-fc" x="268" y="184" width="52" height="22" rx="4"/><text class="inum" x="294" y="199" text-anchor="middle">t + 1</text>
-              <text class="ih" x="330" y="199.5">Forecast probe</text>
-              <text x="268" y="226">Tomorrow's prediction-market,</text>
-              <text x="268" y="243">SEC filing and FOMC text only</text>
-
-              <path class="iarrow" d="M534 97H589" marker-end="url(#id-head)"/>
-
-              <circle class="ibadge" cx="601" cy="22" r="9"/><text class="inum" x="601" y="26" text-anchor="middle">2</text>
-              <text class="ih" x="617" y="26.5">Train once on t + 1</text>
-              <rect class="ibox" x="592" y="42" width="280" height="110" rx="8"/>
-              <text class="ih" x="608" y="71.5">One short pass</text>
-              <text x="608" y="98">Only after day t + 1 is scored.</text>
-              <text x="608" y="129">No extra epochs, no peeking ahead</text>
-              <rect class="ibox" x="592" y="170" width="280" height="92" rx="8"/>
-              <text class="ih" x="608" y="199.5">Causal memory for replay</text>
-              <text x="608" y="226">1980–2023 base text</text>
-              <text x="608" y="243">and days up to t</text>
-              <path class="iarrow" d="M732 168V155" marker-end="url(#id-head)"/>
-
-              <path class="iarrow" d="M874 97H902V152H929" marker-end="url(#id-head)"/>
-
-              <circle class="ibadge" cx="941" cy="74" r="9"/><text class="inum" x="941" y="78" text-anchor="middle">3</text>
-              <text class="ih" x="957" y="78.5">Advance</text>
-              <rect class="ibox" x="932" y="94" width="172" height="116" rx="8"/>
-              <text class="ih" x="948" y="124">Model at day t + 1</text>
-              <text x="948" y="148">Diagnostic, not ranked:</text>
-              <text x="948" y="165">older text re-scored</text>
-              <text x="948" y="182">every two weeks</text>
-              <circle class="k-ret" cx="952" cy="196" r="3.5"/><text x="961" y="200">Retention BPB</text>
-
-              <path class="iarrow" d="M1018 212V290Q1018 298 1010 298H112Q104 298 104 290V213" marker-end="url(#id-head)"/>
-              <text class="il" x="561" y="288" text-anchor="middle">Next day: repeat 726 times, always forward</text>
-            </svg>
+            <svg id="illus-daily" class="rt" viewBox="0 0 1120 330" role="img" aria-label="Animated: a cursor walks through 726 days of 2024 and 2025. Each day is scored before the model reads it. Lines show the 7-day mean next-day loss and forecast probe of the best run."></svg>
           </div>
         </figure>
 
@@ -2349,6 +2126,174 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       return xs.length > 1 ? `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}` : (xs[0] || '');
     }
 
+
+    // ===== Ratchet figures: a cursor walks forward through time. Each period is scored (orange) before it is read (blue);
+    // everything to the right stays locked. The line is the real next-period loss of the best verified run.
+    const RATCHET_ANIMS = [];
+    function renderRatchet(cfg) {
+      const svg = document.getElementById(cfg.svgId);
+      if (!svg) return;
+      const kp = getTrackKpis(cfg.track);
+      const best = kp.best_overall && cfg.runMap[kp.best_overall.run_name];
+      const pa = (best && best.per_anchor) || [];
+      const n = pa.length;
+      if (!n) { svg.innerHTML = ''; return; }
+      const smooth = (vals, w) => vals.map((_, i) => {
+        const win = vals.slice(Math.max(0, i - w + 1), i + 1).filter(v => v != null);
+        return win.length ? win.reduce((a, b) => a + b, 0) / win.length : null;
+      });
+      const fwd = smooth(pa.map(a => a.forward_bpb), cfg.smooth || 1);
+      const fc = cfg.forecast ? smooth(pa.map(a => a.forecast_bpb), cfg.smooth || 1) : null;
+      const W = 1120, L = 150, R = 1090, baseW = 64, X0 = L + baseW + 6;
+      const topY = 58, botY = 180, stripY = 198, stripH = 26;
+      const cpIdx = pa.map((a, i) => (a.crisis_probe ? i : -1)).filter(i => i >= 0);
+      const H = cfg.usual ? 360 : cpIdx.length ? 352 : 300;
+      svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      const cw = (R - X0) / n;
+      const xc = i => X0 + (i + 0.5) * cw;
+      const vals = [...fwd, ...(fc || [])].filter(v => v != null);
+      let lo = Math.min(...vals), hi = Math.max(...vals);
+      const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
+      const ys = v => botY - ((v - lo) / (hi - lo)) * (botY - topY);
+      const f = v => v.toFixed(1);
+      const hid = cfg.svgId + '-hatch';
+      const out = [];
+      out.push(`<defs><pattern id="${hid}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" class="rt-lockbg"/><line x1="0" y1="0" x2="0" y2="6" class="rt-hatch"/></pattern></defs>`);
+      // Shock windows behind everything
+      for (const b of cfg.shocks || []) {
+        const i0 = cfg.idIndex[b.start_id], i1 = cfg.idIndex[b.end_id];
+        if (i0 == null || i1 == null) continue;
+        const xa = X0 + i0 * cw, xb = X0 + (i1 + 1) * cw;
+        out.push(`<rect class="rt-shock" x="${f(xa)}" y="32" width="${f(Math.max(3, xb - xa))}" height="${stripY + stripH - 32}"/>`);
+        out.push(`<text class="rt-shock-l" x="${f((xa + xb) / 2)}" y="24" text-anchor="middle">${esc(b.label || SHOCK_TAG_LABELS[b.tag] || b.tag)}</text>`);
+      }
+      // Loss axis: two ticks only
+      [lo + pad, hi - pad].forEach(v => {
+        out.push(`<line class="rt-grid" x1="${X0}" y1="${f(ys(v))}" x2="${R}" y2="${f(ys(v))}"/>`);
+        out.push(`<text class="rt-tick" x="${X0 - 8}" y="${f(ys(v) + 4)}" text-anchor="end">${v.toFixed(2)}</text>`);
+      });
+      out.push(`<text class="rt-axis" x="16" y="${topY + 4}">Loss on the</text><text class="rt-axis" x="16" y="${topY + 22}">unseen next ${cfg.period}</text><text class="rt-sub" x="16" y="${topY + 40}">BPB${cfg.smooth > 1 ? `, ${cfg.smooth}-${cfg.period} mean` : ''}</text>`);
+      out.push(`<path id="${cfg.svgId}-fc" class="rt-fc" d=""/><path id="${cfg.svgId}-tr" class="rt-trace" d=""/>`);
+      // Strip
+      out.push(`<text class="rt-row" x="16" y="${stripY + 18}">CL-Speedrun</text>`);
+      out.push(`<rect class="rt-base" x="${L}" y="${stripY}" width="${baseW}" height="${stripH}" rx="3"/>`);
+      out.push(`<text class="rt-sub" x="${L + baseW / 2}" y="${stripY - 8}" text-anchor="middle">${cfg.baseLabel}</text>`);
+      out.push(`<rect id="${cfg.svgId}-read" class="rt-read" x="${X0}" y="${stripY}" width="0" height="${stripH}"/>`);
+      out.push(`<rect id="${cfg.svgId}-lock" x="${X0}" y="${stripY}" width="${R - X0}" height="${stripH}" fill="url(#${hid})"/>`);
+      out.push(`<rect id="${cfg.svgId}-now" class="rt-now" x="${X0}" y="${stripY - 3}" width="${f(Math.max(3, cw))}" height="${stripH + 6}" rx="1.5"/>`);
+      if (cfg.cells) for (let i = 1; i < n; i++) out.push(`<line class="rt-sep" x1="${f(X0 + i * cw)}" y1="${stripY}" x2="${f(X0 + i * cw)}" y2="${stripY + stripH}"/>`);
+      for (const [i, label] of cfg.ticks(pa)) out.push(`<text class="rt-tick" x="${f(xc(i))}" y="${stripY + stripH + 18}" text-anchor="middle">${label}</text>`);
+      out.push(`<line id="${cfg.svgId}-cur" class="rt-cursor" x1="0" y1="${topY - 4}" x2="0" y2="${stripY - 3}"/>`);
+      out.push(`<circle id="${cfg.svgId}-dot" class="rt-dot" r="4.5" cx="0" cy="0"/>`);
+      out.push(`<text id="${cfg.svgId}-val" class="rt-val" x="0" y="0"></text>`);
+      out.push(`<text id="${cfg.svgId}-when" class="rt-when" x="0" y="${topY - 10}"></text>`);
+      // Crisis probes: the final model looks back once
+      const cp = cpIdx;
+      if (cp.length) {
+        const g = [`<g id="${cfg.svgId}-back" class="rt-back" opacity="0">`];
+        for (const i of cp) {
+          const xa = xc(i), xb = xc(n - 1), yb = stripY + stripH + 4;
+          g.push(`<path class="rt-arc" d="M${f(xb)} ${yb}C${f(xb - 30)} ${yb + 76} ${f(xa + 30)} ${yb + 76} ${f(xa)} ${yb}"/>`);
+        }
+        g.push(`<text class="rt-arc-l" x="${f((xc(cp[0]) + xc(n - 1)) / 2)}" y="${stripY + stripH + 76}" text-anchor="middle">final model re-scored on crisis ${cfg.period}s</text></g>`);
+        out.push(g.join(''));
+      }
+      // The usual way: one model, trained on everything, tested on years it already read
+      if (cfg.usual) {
+        const uy = stripY + 84, uh = 16;
+        const uEnd = cfg.usual.trainedTo, tests = cfg.usual.tests;
+        out.push(`<text class="rt-row" x="16" y="${uy + 13}">Usual eval</text>`);
+        out.push(`<rect class="rt-base" x="${L}" y="${uy}" width="${baseW}" height="${uh}" rx="3"/>`);
+        out.push(`<rect class="rt-read" x="${X0}" y="${uy}" width="${f((uEnd + 1) * cw)}" height="${uh}"/>`);
+        out.push(`<rect x="${f(X0 + (uEnd + 1) * cw)}" y="${uy}" width="${f(R - X0 - (uEnd + 1) * cw)}" height="${uh}" fill="url(#${hid})"/>`);
+        for (const i of tests) {
+          out.push(`<rect class="rt-now" x="${f(X0 + i * cw + 1)}" y="${uy - 3}" width="${f(cw - 2)}" height="${uh + 6}" rx="1.5"/>`);
+          out.push(`<path class="rt-x" d="M${f(xc(i) - 5)} ${uy - 14}l10 -10m0 10l-10 -10"/>`);
+        }
+        out.push(`<text class="rt-neg" x="${f(X0 + tests[0] * cw - 12)}" y="${uy - 8}" text-anchor="end">tested on years it already read</text>`);
+      }
+      // Key
+      const ky = H - 18;
+      out.push(`<rect class="rt-read" x="${L}" y="${ky - 10}" width="14" height="12" rx="2"/><text class="rt-key" x="${L + 20}" y="${ky}">read</text>`);
+      out.push(`<rect class="rt-now" x="${L + 80}" y="${ky - 10}" width="14" height="12" rx="2"/><text class="rt-key" x="${L + 100}" y="${ky}">scored first, unread</text>`);
+      out.push(`<rect x="${L + 260}" y="${ky - 10}" width="14" height="12" rx="2" fill="url(#${hid})"/><text class="rt-key" x="${L + 280}" y="${ky}">not visible yet</text>`);
+      if (fc) out.push(`<line class="rt-fc" x1="${L + 420}" y1="${ky - 4}" x2="${L + 440}" y2="${ky - 4}"/><text class="rt-key" x="${L + 446}" y="${ky}">forecast probe</text>`);
+      svg.innerHTML = out.join('');
+
+      const $ = id => document.getElementById(cfg.svgId + id);
+      const pathTo = (series, k) => {
+        let d = '', pen = false;
+        for (let i = 0; i <= k && i < n; i++) {
+          const v = series[i];
+          if (v == null) { pen = false; continue; }
+          d += `${pen ? 'L' : 'M'}${f(xc(i))} ${f(ys(v))}`;
+          pen = true;
+        }
+        return d;
+      };
+      const draw = k => {  // k = index being scored; k == n means finished
+        const kk = Math.min(k, n - 1), done = k >= n;
+        $('-tr').setAttribute('d', pathTo(fwd, kk));
+        if (fc) $('-fc').setAttribute('d', pathTo(fc, kk));
+        $('-read').setAttribute('width', f((done ? n : kk) * cw));
+        $('-lock').setAttribute('x', f(X0 + (kk + 1) * cw));
+        $('-lock').setAttribute('width', f(Math.max(0, R - X0 - (kk + 1) * cw)));
+        $('-now').setAttribute('x', f(X0 + kk * cw - (cw < 3 ? 1 : 0)));
+        $('-now').setAttribute('opacity', done ? 0 : 1);
+        const x = xc(kk), v = fwd[kk];
+        $('-cur').setAttribute('x1', f(x)); $('-cur').setAttribute('x2', f(x));
+        if (v != null) {
+          $('-dot').setAttribute('cx', f(x)); $('-dot').setAttribute('cy', f(ys(v)));
+          const val = $('-val'), high = ys(v) < topY + 24;
+          val.setAttribute('x', f(x + (x > R - 60 ? -12 : 10))); val.setAttribute('y', f(ys(v) + (high ? 22 : -10)));
+          val.setAttribute('text-anchor', x > R - 60 ? 'end' : 'start');
+          val.textContent = v.toFixed(3);
+        }
+        const when = $('-when');
+        when.setAttribute('x', f(x)); when.setAttribute('text-anchor', x > R - 60 ? 'end' : x < X0 + 60 ? 'start' : 'middle');
+        when.textContent = cfg.when(pa[kk], kk);
+        const back = $('-back');
+        if (back) back.setAttribute('opacity', done ? 1 : 0);
+      };
+      const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const anim = { draw, n, dur: cfg.dur, hold: 3200, t0: null, visible: false, raf: 0 };
+      RATCHET_ANIMS.push(anim);
+      if (reduce) { draw(n); return; }
+      draw(0);
+      const tick = ts => {
+        if (anim.t0 == null) anim.t0 = ts;
+        const t = (ts - anim.t0) % (anim.dur + anim.hold);
+        draw(t >= anim.dur ? n : Math.floor((t / anim.dur) * n));
+        anim.raf = anim.visible ? requestAnimationFrame(tick) : 0;
+      };
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(es => {
+          anim.visible = es.some(e => e.isIntersecting);
+          if (anim.visible && !anim.raf) { anim.t0 = null; anim.raf = requestAnimationFrame(tick); }
+        }).observe(svg);
+      } else { anim.visible = true; anim.raf = requestAnimationFrame(tick); }
+    }
+
+    function renderRatchets() {
+      const yearTicks = pa => pa.map((a, i) => [i, a.anchor_year]).filter(([, y]) => (y - 2001) % 5 === 0);
+      const idx = key => Object.fromEntries(((DATA.anchor_id_tables || {})[key] || []).map((id, i) => [id, i]));
+      renderRatchet({
+        svgId: 'illus-ratchet', track: 'annual', runMap: RUN_MAP, period: 'year', dur: 26 * 420,
+        baseLabel: '1980–2000', cells: true, ticks: yearTicks, when: a => String(a.anchor_year),
+        usual: { trainedTo: 23, tests: [19, 20, 21, 22] }
+      });
+      const weekTicks = pa => pa.map((a, i) => [i, a.anchor_id]).filter(([, id]) => /-W01$/.test(id || '')).map(([i, id]) => [i, id.slice(0, 4)]);
+      renderRatchet({
+        svgId: 'illus-weekly', track: 'weekly', runMap: WEEKLY_MAP, period: 'week', dur: 9000,
+        baseLabel: '1980–2019', ticks: weekTicks, when: a => a.anchor_id, shocks: getHfArchive('weekly').shock_bands, idIndex: idx('weekly')
+      });
+      const dayTicks = pa => pa.map((a, i) => [i, a.anchor_id]).filter(([, id]) => /-(01|07)-01$/.test(id || '')).map(([i, id]) => [i, id.slice(0, 7)]);
+      renderRatchet({
+        svgId: 'illus-daily', track: 'daily', runMap: DAILY_MAP, period: 'day', dur: 10000, smooth: 7,
+        baseLabel: '1980–2023', ticks: dayTicks, when: a => a.anchor_id, shocks: getHfArchive('daily').shock_bands, idIndex: idx('daily')
+      });
+    }
+
     function renderSpeedIllustration() {
       const svg = document.getElementById('illus-speeds');
       const a2 = getHfArchive('weekly'), a3 = getHfArchive('daily');
@@ -2456,7 +2401,6 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       out.push(`<rect class="k-base" x="200" y="${ky}" width="14" height="10" rx="2"/><text x="221" y="${ky + 9}">Base training</text>`);
       out.push(`<rect class="k-fwd" x="324" y="${ky}" width="14" height="10" rx="2"/><text x="345" y="${ky + 9}">Scored, then trained on</text>`);
       out.push(`<circle class="k-shock" cx="506" cy="${ky + 5}" r="3.5"/><text x="516" y="${ky + 9}">Shock window</text>`);
-      out.push(`<text x="762" y="${ky + 9}" text-anchor="end">Recent years are stretched</text>`);
       svg.innerHTML = out.join('');
 
       // Caption sentences come from the data, so they stay true as new receipts land.
@@ -4444,6 +4388,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       renderOverview();
       renderStrategyKeys();
       renderSpeedIllustration();
+      renderRatchets();
       renderLaws();
       applyTrajPreset('scales', document.querySelector('#traj-presets .pill-btn[data-preset="scales"]'));
       renderScalingChart();
