@@ -136,7 +136,7 @@
       gap: 16px;
     }
     .brand { display: flex; align-items: center; gap: 10px; color: var(--text-strong); flex-shrink: 0; }
-    .brand-mark { width: 26px; height: 18px; display: block; }
+    .brand-mark { width: 18px; height: 18px; display: block; }
     .brand-name { font-size: 14px; font-weight: 600; letter-spacing: -0.02em; }
     .brand-meta { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); white-space: nowrap; }
     .nav {
@@ -872,7 +872,7 @@
     .topbar { height: 68px; background: var(--header-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
     .topbar-inner, main, footer { max-width: var(--wrap); padding-left: var(--gutter); padding-right: var(--gutter); }
     .brand { gap: 12px; }
-    .brand-mark { width: 34px; height: 24px; }
+    .brand-mark { width: 24px; height: 24px; color: var(--text-strong); }
     .brand-name { font-size: 22px; font-weight: 500; letter-spacing: -0.015em; }
     .brand-meta { font-size: 13px; }
     .nav-group { gap: 6px; }
@@ -1065,13 +1065,9 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <svg class="brand-mark" viewBox="0 0 34 24" aria-hidden="true">
-          <rect x="0" y="4" width="4" height="16" rx="1.2" style="fill:var(--c1)"/>
-          <rect x="6" y="4" width="4" height="16" rx="1.2" style="fill:var(--c1)"/>
-          <rect x="12" y="4" width="4" height="16" rx="1.2" style="fill:var(--c1)"/>
-          <rect x="18" y="1" width="4" height="22" rx="1.2" style="fill:var(--c2)"/>
-          <rect x="24" y="4" width="4" height="16" rx="1.2" style="fill:var(--bar)"/>
-          <rect x="30" y="4" width="4" height="16" rx="1.2" style="fill:var(--bar)"/>
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2a10 10 0 0 0 0 20z" fill="currentColor"/>
+          <path d="M15 2.46a10 10 0 0 1 0 19.08z" fill="currentColor"/>
         </svg>
         <span class="brand-name">CL-TimeMachine</span>
       </div>
