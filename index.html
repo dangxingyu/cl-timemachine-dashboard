@@ -2236,7 +2236,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       out.push(`<rect id="${cfg.svgId}-lock" x="${X0}" y="${stripY}" width="${R - X0}" height="${stripH}" fill="url(#${hid})"/>`);
       out.push(`<rect id="${cfg.svgId}-now" class="rt-now" x="${X0}" y="${stripY - 3}" width="${f(Math.max(3, cw))}" height="${stripH + 6}" rx="1.5"/>`);
       if (cfg.cells) for (let i = 1; i < n; i++) out.push(`<line class="rt-sep" x1="${f(X0 + i * cw)}" y1="${stripY}" x2="${f(X0 + i * cw)}" y2="${stripY + stripH}"/>`);
-      for (const [i, label] of cfg.ticks(pa)) out.push(`<text class="rt-tick" x="${f(xc(i))}" y="${stripY + stripH + 18}" text-anchor="middle">${label}</text>`);
+      for (const [i, label] of cfg.ticks(pa)) if (xc(i) >= X0 + 12) out.push(`<text class="rt-tick" x="${f(xc(i))}" y="${stripY + stripH + 18}" text-anchor="middle">${label}</text>`);
       out.push(`<line id="${cfg.svgId}-cur" class="rt-cursor" x1="0" y1="${topY - 4}" x2="0" y2="${stripY - 3}"/>`);
       out.push(`<circle id="${cfg.svgId}-dot" class="rt-dot" r="4.5" cx="0" cy="0"/>`);
       out.push(`<text id="${cfg.svgId}-val" class="rt-val" x="0" y="0"></text>`);
