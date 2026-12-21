@@ -1023,6 +1023,8 @@
     .illus .rt-trace { fill: none; stroke: var(--text-strong); stroke-width: 1.8; stroke-linejoin: round; }
     .illus .rt-candle { fill: var(--c1); fill-opacity: 0.9; }
     .illus .rt-candle.up { fill: var(--illus-bg); stroke: var(--c1); stroke-width: 1.4; }
+    .lang-btn { font: inherit; font-size: 13px; font-weight: 500; color: var(--text); background: none; border: 1px solid var(--border); border-radius: 999px; padding: 3px 12px; cursor: pointer; margin-right: 8px; }
+    .lang-btn:hover { border-color: var(--border-strong); color: var(--text-strong); }
     .mix { margin-top: 28px; }
     .mix-head { margin-bottom: 10px; }
     #mix-svg { width: 100%; height: auto; display: block; overflow: visible; }
@@ -1073,28 +1075,29 @@
       <span class="brand-meta" id="nav-meta"></span>
       <nav class="nav" aria-label="Sections">
         <div id="nav-links-annual" class="nav-group">
-          <a class="nav-link" href="#sec-engine">Time Machine</a>
-          <a class="nav-link" href="#sec-overview">How it works</a>
-          <a class="nav-link" href="#sec-speeds">Three speeds</a>
-          <a class="nav-link" href="#sec-trajectory">Trajectories</a>
-          <a class="nav-link" href="#sec-scaling">Scaling</a>
-          <a class="nav-link" href="#sec-laws">Findings</a>
-          <a class="nav-link" href="#sec-leaderboard">Leaderboard</a>
-          <a class="nav-link" href="#sec-archive">Archive</a>
+          <a class="nav-link" href="#sec-engine" data-zh="Time Machine">Time Machine</a>
+          <a class="nav-link" href="#sec-overview" data-zh="怎么运作">How it works</a>
+          <a class="nav-link" href="#sec-speeds" data-zh="三种速度">Three speeds</a>
+          <a class="nav-link" href="#sec-trajectory" data-zh="轨迹">Trajectories</a>
+          <a class="nav-link" href="#sec-scaling" data-zh="Scaling">Scaling</a>
+          <a class="nav-link" href="#sec-laws" data-zh="结论">Findings</a>
+          <a class="nav-link" href="#sec-leaderboard" data-zh="Leaderboard">Leaderboard</a>
+          <a class="nav-link" href="#sec-archive" data-zh="Archive">Archive</a>
         </div>
         <div id="nav-links-weekly" class="nav-group hidden">
-          <a class="nav-link" href="#sec-weekly-overview">How it works</a>
-          <a class="nav-link" href="#sec-weekly-timeline">Timeline</a>
-          <a class="nav-link" href="#sec-weekly-leaderboard">Leaderboard</a>
-          <a class="nav-link" href="#sec-weekly-audit">Corpus</a>
+          <a class="nav-link" href="#sec-weekly-overview" data-zh="怎么运作">How it works</a>
+          <a class="nav-link" href="#sec-weekly-timeline" data-zh="时间线">Timeline</a>
+          <a class="nav-link" href="#sec-weekly-leaderboard" data-zh="Leaderboard">Leaderboard</a>
+          <a class="nav-link" href="#sec-weekly-audit" data-zh="语料">Corpus</a>
         </div>
         <div id="nav-links-daily" class="nav-group hidden">
-          <a class="nav-link" href="#sec-daily-overview">How it works</a>
-          <a class="nav-link" href="#sec-daily-timeline">Timeline</a>
-          <a class="nav-link" href="#sec-daily-leaderboard">Leaderboard</a>
-          <a class="nav-link" href="#sec-daily-audit">Corpus</a>
+          <a class="nav-link" href="#sec-daily-overview" data-zh="怎么运作">How it works</a>
+          <a class="nav-link" href="#sec-daily-timeline" data-zh="时间线">Timeline</a>
+          <a class="nav-link" href="#sec-daily-leaderboard" data-zh="Leaderboard">Leaderboard</a>
+          <a class="nav-link" href="#sec-daily-audit" data-zh="语料">Corpus</a>
         </div>
       </nav>
+      <button id="lang-toggle" class="lang-btn" type="button" onclick="toggleLang()" aria-label="切换到中文" title="切换到中文">中文</button>
       <button id="theme-toggle" class="theme-btn" type="button" onclick="toggleTheme()" aria-label="Switch to dark theme" title="Switch to dark theme">
         <svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
           <circle cx="8" cy="8" r="3"/>
@@ -1109,12 +1112,12 @@
 
   <main>
     <section id="sec-suite" class="suite" aria-label="What CL-TimeMachine is">
-      <h1 class="hero-title">CL-TimeMachine replays the internet from 1980 to 2026, with no future leaking in</h1>
-      <p class="hero-desc">
+      <h1 class="hero-title" data-zh="CL-TimeMachine 按时间顺序重放 1980–2026 年的互联网，不让未来泄漏进来">CL-TimeMachine replays the internet from 1980 to 2026, with no future leaking in</h1>
+      <p class="hero-desc" data-zh="CL-TimeMachine 是一个开源的、带日期的文本 archive，只能往前读：tokenizer 只用过去的数据拟合，任何文档都不会早于自己的日期出现，每一条 yearly、weekly、daily stream 都能复现。">
         CL-TimeMachine is an open-source archive of dated text that can only be read forward: its tokenizer is fit on the
         past alone, no document appears before its own date, and every yearly, weekly and daily stream can be reproduced.
       </p>
-      <p class="hero-desc">
+      <p class="hero-desc" data-zh="CL-Speedrun 是配套的 benchmark：用截至时间 &lt;code&gt;t&lt;/code&gt; 的全部数据训练模型，然后在读到下一个时段 &lt;code&gt;t+1&lt;/code&gt; 之前，先测它能不能预测这一段。同一个模型还可以往更远处评估，从 &lt;code&gt;t+2&lt;/code&gt; 到 &lt;code&gt;t+k&lt;/code&gt;，这些时段都不参与训练。">
         CL-Speedrun is the benchmark that shows how to use it: train a model on everything up to time <code>t</code>, then
         test whether it can predict the unseen next period, <code>t+1</code>, before reading it. The same model can also be
         scored further ahead, at <code>t+2</code> to <code>t+k</code>, without training on any of it.
@@ -1127,15 +1130,15 @@
     <section id="sec-engine" class="hero">
       <figure class="illus">
         <figcaption class="illus-cap">
-          <h2 class="sec-title">How the Time Machine works</h2>
-          <p class="sec-subtitle">Every document carries the moment it became public. Queries and training streams only see what was public at their clock, and the clock only moves forward.</p>
+          <h2 class="sec-title" data-zh="Time Machine 是怎么工作的">How the Time Machine works</h2>
+          <p class="sec-subtitle" data-zh="每篇文档都带着它公开的那一刻。查询和训练 stream 只能看到在自己时钟之前已经公开的内容，而时钟只会往前走。">Every document carries the moment it became public. Queries and training streams only see what was public at their clock, and the clock only moves forward.</p>
         </figcaption>
         <div class="illus-frame">
-          <svg id="illus-engine" class="rt" viewBox="0 0 1120 290" role="img" aria-label="How the Time Machine works. Stamp: each document is stamped with the moment it became public, for example an arXiv paper submitted Friday morning becomes public Sunday at 20:00 Eastern. Gate: a query at a given as-of time sees only documents stamped before it. Audit: every leak we found is fixed, tested and listed."><defs><pattern id="eng-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" class="rt-lockbg"/><line x1="0" y1="0" x2="0" y2="5" class="rt-hatch"/></pattern></defs><text class="rt-row" x="24" y="34">1  Stamp</text><text class="rt-sub" x="24" y="54">the second it became public</text><text class="rt-row" x="404" y="34">2  Gate</text><text class="rt-sub" x="404" y="54">a query sees only the past</text><text class="rt-row" x="784" y="34">3  Audit</text><text class="rt-sub" x="784" y="54">every leak found is fixed and tested</text><line class="rt-grid" x1="380" y1="20" x2="380" y2="270"/><line class="rt-grid" x1="760" y1="20" x2="760" y2="270"/><rect class="eng-card" x="24" y="84" width="320" height="150" rx="10"/><text class="rt-key" x="44" y="114">arXiv paper</text><text class="rt-sub" x="44" y="146">submitted</text><text class="eng-mono" x="140" y="146">Fri 11:20 ET</text><line class="eng-strike" x1="138" y1="141" x2="232" y2="141"/><text class="rt-sub" x="44" y="186">public</text><text class="eng-mono strong" x="140" y="186">Sun 20:00 ET</text><rect class="rt-now" x="44" y="206" width="8" height="8" rx="2"/><text class="rt-sub" x="60" y="214">stamp = next announcement</text><line class="eng-axis" x1="410" y1="170" x2="740" y2="170"/><rect x="600" y="104" width="140" height="78" fill="url(#eng-hatch)" opacity="0.7"/><circle class="eng-dot" cx="416.9" cy="142.0" r="5"/><circle class="eng-dot" cx="429.9" cy="156.0" r="5"/><circle class="eng-dot" cx="440.6" cy="156.0" r="5"/><circle class="eng-dot" cx="454.9" cy="156.0" r="5"/><circle class="eng-dot" cx="470.7" cy="142.0" r="5"/><circle class="eng-dot" cx="478.0" cy="114.0" r="5"/><circle class="eng-dot" cx="492.9" cy="142.0" r="5"/><circle class="eng-dot" cx="503.5" cy="114.0" r="5"/><circle class="eng-dot" cx="515.8" cy="156.0" r="5"/><circle class="eng-dot" cx="533.7" cy="156.0" r="5"/><circle class="eng-dot" cx="544.1" cy="114.0" r="5"/><circle class="eng-dot" cx="553.5" cy="142.0" r="5"/><circle class="eng-dot" cx="566.0" cy="142.0" r="5"/><circle class="eng-dot" cx="580.0" cy="142.0" r="5"/><circle class="eng-dot" cx="594.1" cy="128.0" r="5"/><circle class="eng-dot off" cx="606.8" cy="142.0" r="5"/><circle class="eng-dot off" cx="616.6" cy="142.0" r="5"/><circle class="eng-dot off" cx="630.8" cy="156.0" r="5"/><circle class="eng-dot off" cx="644.5" cy="142.0" r="5"/><circle class="eng-dot off" cx="656.6" cy="114.0" r="5"/><circle class="eng-dot off" cx="670.9" cy="114.0" r="5"/><circle class="eng-dot off" cx="682.3" cy="114.0" r="5"/><circle class="eng-dot off" cx="693.5" cy="142.0" r="5"/><circle class="eng-dot off" cx="708.6" cy="142.0" r="5"/><circle class="eng-dot off" cx="716.9" cy="128.0" r="5"/><circle class="eng-dot off" cx="732.2" cy="128.0" r="5"/><line class="rt-cursor" x1="600" y1="90" x2="600" y2="180"/><text class="rt-when" x="600" y="84" text-anchor="middle">as_of</text><text class="rt-sub" x="410" y="194">visible</text><text class="rt-sub" x="740" y="194" text-anchor="end">not yet public</text><text class="eng-mono" x="410" y="236">search("COVID-19", as_of=2019-12-31)</text><text class="eng-mono strong" x="410" y="260">→ only what was public by then</text><path class="eng-check" d="M786 93l5 5l9 -10"/><text class="rt-key" x="810" y="98">FOMC minutes</text><text class="rt-sub" x="810" y="116">meeting date → release date</text><path class="eng-check" d="M786 133l5 5l9 -10"/><text class="rt-key" x="810" y="138">arXiv</text><text class="rt-sub" x="810" y="156">submission → announcement</text><path class="eng-check" d="M786 173l5 5l9 -10"/><text class="rt-key" x="810" y="178">Search ranking</text><text class="rt-sub" x="810" y="196">future documents changed past ranks</text><path class="eng-check" d="M786 213l5 5l9 -10"/><text class="rt-key" x="810" y="218">Run clock</text><text class="rt-sub" x="810" y="236">could be reset backwards</text><text class="rt-key" x="786" y="262"><tspan class="eng-num">9</tspan> fixed   <tspan class="eng-num">2</tspan> checked   <tspan class="eng-num">4</tspan> open, listed</text></svg>
+          <svg id="illus-engine" class="rt" viewBox="0 0 1120 290" role="img" aria-label="How the Time Machine works. Stamp: each document is stamped with the moment it became public, for example an arXiv paper submitted Friday morning becomes public Sunday at 20:00 Eastern. Gate: a query at a given as-of time sees only documents stamped before it. Audit: every leak we found is fixed, tested and listed."><defs><pattern id="eng-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" class="rt-lockbg"/><line x1="0" y1="0" x2="0" y2="5" class="rt-hatch"/></pattern></defs><text class="rt-row" x="24" y="34" data-zh="1  盖时间戳">1  Stamp</text><text class="rt-sub" x="24" y="54" data-zh="精确到它公开的那一秒">the second it became public</text><text class="rt-row" x="404" y="34" data-zh="2  时间门">2  Gate</text><text class="rt-sub" x="404" y="54" data-zh="查询只能看到过去">a query sees only the past</text><text class="rt-row" x="784" y="34" data-zh="3  审计">3  Audit</text><text class="rt-sub" x="784" y="54" data-zh="发现的每个泄漏都修好并有测试">every leak found is fixed and tested</text><line class="rt-grid" x1="380" y1="20" x2="380" y2="270"/><line class="rt-grid" x1="760" y1="20" x2="760" y2="270"/><rect class="eng-card" x="24" y="84" width="320" height="150" rx="10"/><text class="rt-key" x="44" y="114" data-zh="一篇 arXiv 论文">arXiv paper</text><text class="rt-sub" x="44" y="146" data-zh="提交">submitted</text><text class="eng-mono" x="140" y="146">Fri 11:20 ET</text><line class="eng-strike" x1="138" y1="141" x2="232" y2="141"/><text class="rt-sub" x="44" y="186" data-zh="公开">public</text><text class="eng-mono strong" x="140" y="186">Sun 20:00 ET</text><rect class="rt-now" x="44" y="206" width="8" height="8" rx="2"/><text class="rt-sub" x="60" y="214" data-zh="时间戳 = 下一次公告">stamp = next announcement</text><line class="eng-axis" x1="410" y1="170" x2="740" y2="170"/><rect x="600" y="104" width="140" height="78" fill="url(#eng-hatch)" opacity="0.7"/><circle class="eng-dot" cx="416.9" cy="142.0" r="5"/><circle class="eng-dot" cx="429.9" cy="156.0" r="5"/><circle class="eng-dot" cx="440.6" cy="156.0" r="5"/><circle class="eng-dot" cx="454.9" cy="156.0" r="5"/><circle class="eng-dot" cx="470.7" cy="142.0" r="5"/><circle class="eng-dot" cx="478.0" cy="114.0" r="5"/><circle class="eng-dot" cx="492.9" cy="142.0" r="5"/><circle class="eng-dot" cx="503.5" cy="114.0" r="5"/><circle class="eng-dot" cx="515.8" cy="156.0" r="5"/><circle class="eng-dot" cx="533.7" cy="156.0" r="5"/><circle class="eng-dot" cx="544.1" cy="114.0" r="5"/><circle class="eng-dot" cx="553.5" cy="142.0" r="5"/><circle class="eng-dot" cx="566.0" cy="142.0" r="5"/><circle class="eng-dot" cx="580.0" cy="142.0" r="5"/><circle class="eng-dot" cx="594.1" cy="128.0" r="5"/><circle class="eng-dot off" cx="606.8" cy="142.0" r="5"/><circle class="eng-dot off" cx="616.6" cy="142.0" r="5"/><circle class="eng-dot off" cx="630.8" cy="156.0" r="5"/><circle class="eng-dot off" cx="644.5" cy="142.0" r="5"/><circle class="eng-dot off" cx="656.6" cy="114.0" r="5"/><circle class="eng-dot off" cx="670.9" cy="114.0" r="5"/><circle class="eng-dot off" cx="682.3" cy="114.0" r="5"/><circle class="eng-dot off" cx="693.5" cy="142.0" r="5"/><circle class="eng-dot off" cx="708.6" cy="142.0" r="5"/><circle class="eng-dot off" cx="716.9" cy="128.0" r="5"/><circle class="eng-dot off" cx="732.2" cy="128.0" r="5"/><line class="rt-cursor" x1="600" y1="90" x2="600" y2="180"/><text class="rt-when" x="600" y="84" text-anchor="middle">as_of</text><text class="rt-sub" x="410" y="194" data-zh="可见">visible</text><text class="rt-sub" x="740" y="194" text-anchor="end" data-zh="尚未公开">not yet public</text><text class="eng-mono" x="410" y="236">search("COVID-19", as_of=2019-12-31)</text><text class="eng-mono strong" x="410" y="260" data-zh="→ 只返回当时已公开的内容">→ only what was public by then</text><path class="eng-check" d="M786 93l5 5l9 -10"/><text class="rt-key" x="810" y="98" data-zh="FOMC 会议纪要">FOMC minutes</text><text class="rt-sub" x="810" y="116" data-zh="会议日期 → 发布日期">meeting date → release date</text><path class="eng-check" d="M786 133l5 5l9 -10"/><text class="rt-key" x="810" y="138">arXiv</text><text class="rt-sub" x="810" y="156" data-zh="提交 → 公告">submission → announcement</text><path class="eng-check" d="M786 173l5 5l9 -10"/><text class="rt-key" x="810" y="178" data-zh="搜索排序">Search ranking</text><text class="rt-sub" x="810" y="196" data-zh="未来文档改变了过去的排序">future documents changed past ranks</text><path class="eng-check" d="M786 213l5 5l9 -10"/><text class="rt-key" x="810" y="218" data-zh="Run 时钟">Run clock</text><text class="rt-sub" x="810" y="236" data-zh="可以被往回拨">could be reset backwards</text><text class="rt-key" x="786" y="262"><tspan class="eng-num">9</tspan> fixed   <tspan class="eng-num">2</tspan> checked   <tspan class="eng-num">4</tspan> open, listed</text></svg>
         </div>
       </figure>
         <div class="mix" id="mix-block">
-          <div class="mix-head"><h3 class="h3">What the annual archive is made of</h3><p class="h3-sub" id="mix-sub"></p></div>
+          <div class="mix-head"><h3 class="h3" data-zh="Annual archive 由什么组成">What the annual archive is made of</h3><p class="h3-sub" id="mix-sub"></p></div>
           <svg id="mix-svg" viewBox="0 0 1120 96" role="img" aria-label="Share of documents by source in the annual archive"></svg>
           <p class="h3-sub" id="mix-foot"></p>
         </div>
@@ -1146,8 +1149,8 @@
     <section id="sec-overview" class="hero">
       <figure class="illus">
         <figcaption class="illus-cap">
-          <h2 class="sec-title">The causal ratchet: score the unseen future, then train on it</h2>
-          <p class="sec-subtitle">Every year is scored while the model has never seen it. Only then can the model read it, and it never goes back.</p>
+          <h2 class="sec-title" data-zh="Causal ratchet：先给没见过的未来打分，再拿它训练">The causal ratchet: score the unseen future, then train on it</h2>
+          <p class="sec-subtitle" data-zh="每一年都在模型从没见过它的时候打分。打完分模型才能读这一年，而且永远不会回头。">Every year is scored while the model has never seen it. Only then can the model read it, and it never goes back.</p>
         </figcaption>
         <div class="illus-frame">
           <svg id="illus-ratchet" class="rt" viewBox="0 0 1120 330" role="img" aria-label="Animated: a cursor walks from 2001 to 2026. Each year is scored before the model reads it; later years stay locked. The line is the real next-year loss of the best run. Below, the usual evaluation tests a model on years it already read."></svg>
@@ -1155,9 +1158,9 @@
       </figure>
 
       <dl class="defs">
-        <div class="def"><dt><span class="def-dot" style="background:var(--c1);"></span>Next-Future BPB (t+1)<span class="def-tag primary">Primary</span></dt><dd>How well the model compresses the next unseen year, scored before it trains on it. This sets the rank.</dd></div>
-        <div class="def"><dt><span class="def-dot open"></span>Multi-Horizon (t+2 … t+k)<span class="def-tag">Pure forward eval</span></dt><dd>The same model scored several years further ahead, with no training on any of them. Optional.</dd></div>
-        <div class="def"><dt><span class="def-dot" style="background:var(--c3);"></span>Retention &amp; Adaptation<span class="def-tag">Diagnostics</span></dt><dd>Retention and ΔForget show whether older years survive. Adaptation shows how well the new year was absorbed.</dd></div>
+        <div class="def"><dt><span class="def-dot" style="background:var(--c1);"></span>Next-Future BPB (t+1)<span class="def-tag primary">Primary</span></dt><dd data-zh="模型对下一个没见过的年份的压缩能力，在训练这一年之前打分。排名按这个来。">How well the model compresses the next unseen year, scored before it trains on it. This sets the rank.</dd></div>
+        <div class="def"><dt><span class="def-dot open"></span>Multi-Horizon (t+2 … t+k)<span class="def-tag">Pure forward eval</span></dt><dd data-zh="同一个模型往后再评几年，这些年都不参与训练。可选。">The same model scored several years further ahead, with no training on any of them. Optional.</dd></div>
+        <div class="def"><dt><span class="def-dot" style="background:var(--c3);"></span>Retention &amp; Adaptation<span class="def-tag">Diagnostics</span></dt><dd data-zh="Retention 和 ΔForget 看旧年份还记得多少，Adaptation 看新的一年吸收得怎么样。">Retention and ΔForget show whether older years survive. Adaptation shows how well the new year was absorbed.</dd></div>
       </dl>
       <p class="def-foot">
         <strong>BPB is bits per byte</strong>: how many bits the model needs to encode one byte of text, so lower is always better.
@@ -1170,7 +1173,7 @@
     <section id="sec-speeds">
       <figure class="illus" style="margin-bottom:0;">
         <figcaption class="illus-cap">
-          <h2 class="sec-title" id="speeds-title">One archive, three update speeds</h2>
+          <h2 class="sec-title" id="speeds-title" data-zh="同一个 archive，三种更新速度">One archive, three update speeds</h2>
           <p class="sec-subtitle" id="speeds-caption"></p>
         </figcaption>
         <div class="illus-frame">
@@ -1182,8 +1185,8 @@
     <section id="sec-trajectory">
       <div class="sec-head">
         <div>
-          <h2 class="sec-title">Scores across 26 years</h2>
-          <p class="sec-subtitle">One line per run, lower is better. Hover for yearly values.</p>
+          <h2 class="sec-title" data-zh="26 年的分数">Scores across 26 years</h2>
+          <p class="sec-subtitle" data-zh="每条线是一个 run，越低越好。鼠标悬停看每年的数值。">One line per run, lower is better. Hover for yearly values.</p>
         </div>
       </div>
       <div class="card">
@@ -1230,8 +1233,8 @@
     <section id="sec-scaling">
       <div class="sec-head">
         <div>
-          <h2 class="sec-title">Scaling and ablations</h2>
-          <p class="sec-subtitle">What bigger models, more training time and each single setting buy.</p>
+          <h2 class="sec-title" data-zh="Scaling 和 ablation">Scaling and ablations</h2>
+          <p class="sec-subtitle" data-zh="更大的模型、更长的训练时间和每个单独的设置分别带来多少收益。">What bigger models, more training time and each single setting buy.</p>
         </div>
       </div>
 
@@ -1239,8 +1242,8 @@
         <div class="card">
           <div class="toolbar">
             <div>
-              <h3 class="h3">Score by model size</h3>
-              <p class="h3-sub">Best Next-Future run per strategy at each size.</p>
+              <h3 class="h3" data-zh="按模型大小看分数">Score by model size</h3>
+              <p class="h3-sub" data-zh="每个大小下，每种 strategy 里 Next-Future 最好的 run。">Best Next-Future run per strategy at each size.</p>
             </div>
             <div class="seg" id="scale-metric-tabs">
               <button class="pill-btn active" onclick="setScaleMetric('mean_forward_bpb', this)">Next-Future (t+1)</button>
@@ -1258,8 +1261,8 @@
         <div class="card">
           <div class="toolbar">
             <div>
-              <h3 class="h3">Score by training time</h3>
-              <p class="h3-sub">Next-Future BPB (t+1) against wall-clock. Click a run to open its row.</p>
+              <h3 class="h3" data-zh="按训练时间看分数">Score by training time</h3>
+              <p class="h3-sub" data-zh="Next-Future BPB (t+1) 对 wall-clock。点一个 run 打开它那一行。">Next-Future BPB (t+1) against wall-clock. Click a run to open its row.</p>
             </div>
             <div class="seg" id="pareto-scale-tabs">
               <button class="pill-btn active" onclick="setParetoFilter('all', this)">All</button>
@@ -1278,7 +1281,7 @@
       <div class="card">
         <div class="toolbar">
           <div>
-            <h3 class="h3">Controlled ablations</h3>
+            <h3 class="h3" data-zh="控制变量的 ablation">Controlled ablations</h3>
             <p class="h3-sub" id="sweep-caption">Pick a setting</p>
           </div>
           <div class="seg" id="sweep-tabs">
@@ -1304,8 +1307,8 @@
     <section id="sec-laws">
       <div class="sec-head">
         <div>
-          <h2 class="sec-title">Key takeaways from the annual track</h2>
-          <p class="sec-subtitle">Scores are Next-Future BPB (t+1) unless a card says otherwise.</p>
+          <h2 class="sec-title" data-zh="Annual track 的主要结论">Key takeaways from the annual track</h2>
+          <p class="sec-subtitle" data-zh="除非卡片另有说明，分数都是 Next-Future BPB (t+1)。">Scores are Next-Future BPB (t+1) unless a card says otherwise.</p>
         </div>
       </div>
       <div class="laws-grid" id="laws-grid"></div>
@@ -1366,8 +1369,8 @@
     <section id="sec-archive">
       <div class="sec-head">
         <div>
-          <h2 class="sec-title">The archive: 47 years of dated text</h2>
-          <p class="sec-subtitle">Every document keeps its original date. Duplicates keep the earliest copy, and text that leaked in from a later year is dropped.</p>
+          <h2 class="sec-title" data-zh="Archive：47 年带日期的文本">The archive: 47 years of dated text</h2>
+          <p class="sec-subtitle" data-zh="每篇文档保留原始日期。重复文档只留最早的一份，从后面年份混进来的文本会被删掉。">Every document keeps its original date. Duplicates keep the earliest copy, and text that leaked in from a later year is dropped.</p>
         </div>
         <span id="archive-source-badge" class="status ok">live audit</span>
       </div>
@@ -1375,8 +1378,8 @@
       <div class="card stack">
         <div class="toolbar">
           <div>
-            <h3 class="h3">Archive by year, 1980–2026</h3>
-            <p class="h3-sub">Hover a bar for that year's documents, tokens and topics.</p>
+            <h3 class="h3" data-zh="按年份看 archive，1980–2026">Archive by year, 1980–2026</h3>
+            <p class="h3-sub" data-zh="鼠标悬停在柱子上，看这一年的文档数、token 数和主题。">Hover a bar for that year's documents, tokens and topics.</p>
           </div>
           <div class="ctl-row">
             <span id="arch-era-totals" class="showing"></span>
@@ -1396,25 +1399,25 @@
 
       <div class="grid-2 stack">
         <div class="card">
-          <h3 class="h3">Why documents were dropped</h3>
+          <h3 class="h3" data-zh="文档为什么被删">Why documents were dropped</h3>
           <p class="h3-sub" id="archive-drops-summary"></p>
           <div id="archive-drops-bars" class="hbar-list"></div>
         </div>
         <div class="card">
           <h3 class="h3">Top sources<span class="count">of <span id="archive-src-count">0</span></span></h3>
-          <p class="h3-sub">Documents kept from each source.</p>
+          <p class="h3-sub" data-zh="每个来源保留下来的文档数。">Documents kept from each source.</p>
           <div id="archive-sources-bars" class="hbar-list"></div>
         </div>
       </div>
 
-      <h3 class="h3" style="margin-bottom:12px;">Text quality of the kept documents</h3>
+      <h3 class="h3" style="margin-bottom:12px;" data-zh="保留文档的文本质量">Text quality of the kept documents</h3>
       <div class="gauge-grid stack" id="archive-gauges"></div>
 
       <div class="grid-2">
         <div class="card">
-          <h3 class="h3">Reproduce</h3>
+          <h3 class="h3" data-zh="复现">Reproduce</h3>
           <div class="meta-bar" id="hero-badges" style="margin:8px 0 0;"></div>
-          <p class="code-label">Rebuild this page and re-verify every receipt:</p>
+          <p class="code-label" data-zh="重建这个页面，并重新验证每一份 receipt：">Rebuild this page and re-verify every receipt:</p>
           <div class="code-box" id="cmd-box"><button class="copy-btn" type="button" onclick="copyText('cmd-box', this)">Copy</button>OMP_NUM_THREADS=4 uv run --offline python speedrun/build_dashboard.py
 uv run python speedrun/verify.py
 OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
@@ -1428,7 +1431,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
   --bf16 --compile --seed 42</div>
         </div>
         <div class="card">
-          <h3 class="h3">Protocol and citation</h3>
+          <h3 class="h3" data-zh="Protocol 和引用">Protocol and citation</h3>
           <p class="note" style="margin:3px 0 14px;">
             BPB is byte-normalized, <code>BPB = L_nats / (N_bytes · ln 2)</code>, so runs with different tokenizers compare directly.
             The rank is the mean of that score on each unseen next period. As a diagnostic, a run shows positive backward transfer when <code>ΔForget = BPB_base(2026) − BPB_base(2000) ≤ 0</code>:
@@ -1451,7 +1454,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         <figure class="illus">
           <figcaption class="illus-cap">
             <h2 class="sec-title">Weekly track: predict the next week, 261 times, through four shocks</h2>
-            <p class="sec-subtitle">
+            <p class="sec-subtitle" data-zh="每个 run 都从同一个只用 2019 年以前文本训练的模型出发，然后经历 2020–2024 年。每周都先在下一周上打分再读它，包括新闻突然和过去断开的那些周。">
               Every run starts from the same model, trained only on text up to 2019, then lives through 2020–2024.
               Each week it is scored on the next one before reading it, including the weeks when the news broke sharply from the past.
             </p>
@@ -1480,8 +1483,8 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       <section id="sec-weekly-timeline">
         <div class="sec-head">
           <div>
-            <h2 class="sec-title">Weekly timeline</h2>
-            <p class="sec-subtitle">Shaded bands are shock windows; diamonds on the axis are the crisis weeks re-scored at the end. Lower is better.</p>
+            <h2 class="sec-title" data-zh="Weekly 时间线">Weekly timeline</h2>
+            <p class="sec-subtitle" data-zh="阴影带是 shock window；坐标轴上的菱形是最后被重新打分的危机周。越低越好。">Shaded bands are shock windows; diamonds on the axis are the crisis weeks re-scored at the end. Lower is better.</p>
           </div>
         </div>
         <div class="card">
@@ -1568,20 +1571,20 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       <section id="sec-weekly-audit">
         <div class="sec-head">
           <div>
-            <h2 class="sec-title">Weekly corpus</h2>
-            <p class="sec-subtitle">Every week has the same token budget, so a busy news week cannot dominate training.</p>
+            <h2 class="sec-title" data-zh="Weekly 语料">Weekly corpus</h2>
+            <p class="sec-subtitle" data-zh="每周的 token 预算相同，所以新闻多的一周不会主导训练。">Every week has the same token budget, so a busy news week cannot dominate training.</p>
           </div>
           <span id="weekly-archive-badge" class="status ok">live audit</span>
         </div>
         <div class="meta-bar" id="weekly-hero-badges"></div>
         <div class="grid-2">
           <div class="card">
-            <h3 class="h3">Shock windows and crisis probes</h3>
+            <h3 class="h3" data-zh="Shock window 和 crisis probe">Shock windows and crisis probes</h3>
             <div id="weekly-shock-cards" class="shock-band-grid cols-2"></div>
             <p id="weekly-crisis-note" class="note"></p>
           </div>
           <div class="card">
-            <h3 class="h3">Top sources by BPE tokens</h3>
+            <h3 class="h3" data-zh="按 BPE token 数排的主要来源">Top sources by BPE tokens</h3>
             <div id="weekly-sources-bars" class="hbar-list"></div>
           </div>
         </div>
@@ -1594,7 +1597,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         <figure class="illus">
           <figcaption class="illus-cap">
             <h2 class="sec-title">Daily track: predict tomorrow, 726 days in a row</h2>
-            <p class="sec-subtitle">
+            <p class="sec-subtitle" data-zh="每个 run 都从同一个只用 2023 年以前文本训练的模型出发，然后按真实顺序读 2024–2025 年。每天先在下一天上打分再读它，然后对这一天只训练一个短 pass。">
               Every run starts from the same model, trained only on text up to 2023, then reads 2024–2025 as it happened.
               Each day it is scored on the next one before reading it, then trains on that day in one short pass.
             </p>
@@ -1623,8 +1626,8 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       <section id="sec-daily-timeline">
         <div class="sec-head">
           <div>
-            <h2 class="sec-title">Daily timeline</h2>
-            <p class="sec-subtitle">Shown as a 7-day mean because single days are noisy. Shaded bands are shock windows. Lower is better.</p>
+            <h2 class="sec-title" data-zh="Daily 时间线">Daily timeline</h2>
+            <p class="sec-subtitle" data-zh="单日噪声大，所以显示 7 天均值。阴影带是 shock window。越低越好。">Shown as a 7-day mean because single days are noisy. Shaded bands are shock windows. Lower is better.</p>
           </div>
         </div>
         <div class="card">
@@ -1710,20 +1713,20 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       <section id="sec-daily-audit">
         <div class="sec-head">
           <div>
-            <h2 class="sec-title">Daily corpus</h2>
-            <p class="sec-subtitle">Every day has the same token budget, so a busy news day cannot dominate training.</p>
+            <h2 class="sec-title" data-zh="Daily 语料">Daily corpus</h2>
+            <p class="sec-subtitle" data-zh="每天的 token 预算相同，所以新闻多的一天不会主导训练。">Every day has the same token budget, so a busy news day cannot dominate training.</p>
           </div>
           <span id="daily-archive-badge" class="status ok">live audit</span>
         </div>
         <div class="meta-bar" id="daily-hero-badges"></div>
         <div class="grid-2">
           <div class="card">
-            <h3 class="h3">Shock windows and crisis probes</h3>
+            <h3 class="h3" data-zh="Shock window 和 crisis probe">Shock windows and crisis probes</h3>
             <div id="daily-shock-cards" class="shock-band-grid cols-2"></div>
             <p id="daily-crisis-note" class="note"></p>
           </div>
           <div class="card">
-            <h3 class="h3">Top sources by BPE tokens</h3>
+            <h3 class="h3" data-zh="按 BPE token 数排的主要来源">Top sources by BPE tokens</h3>
             <div id="daily-sources-bars" class="hbar-list"></div>
           </div>
         </div>
@@ -2332,6 +2335,30 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
     }
 
 
+
+    function applyLang(lang) {
+      document.querySelectorAll('[data-zh]').forEach(el => {
+        if (el.dataset.en == null) el.dataset.en = el.innerHTML;
+        el.innerHTML = lang === 'zh' ? el.dataset.zh : el.dataset.en;
+      });
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      if (typeof DATA !== 'undefined' && DATA) try { renderSourceMix(); } catch (e) {}
+      const b = document.getElementById('lang-toggle');
+      if (b) { b.textContent = lang === 'zh' ? 'EN' : '中文'; b.title = b.ariaLabel = lang === 'zh' ? 'Switch to English' : '切换到中文'; }
+    }
+    function toggleLang() {
+      const next = document.documentElement.lang === 'zh-CN' ? 'en' : 'zh';
+      try { localStorage.setItem('tm-lang', next); } catch (e) {}
+      applyLang(next);
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      let lang = null;
+      try { lang = localStorage.getItem('tm-lang'); } catch (e) {}
+      if (!lang && /^zh/i.test(navigator.language || '')) lang = 'zh';
+      if (new URLSearchParams(location.search).get('lang') === 'zh') lang = 'zh';
+      if (lang === 'zh') applyLang('zh');
+    });
+
     function renderSourceMix() {
       const svg = document.getElementById('mix-svg');
       const a = (DATA && DATA.archive) || {};
@@ -2343,7 +2370,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const top = src.slice(0, 3).map((x, i) => ({ name: nice(x.source), docs: x.docs, cls: 'mx' + (i + 1) }));
       const restDocs = total - top.reduce((t, x) => t + x.docs, 0);
       const nRest = Math.max(0, (a.source_count || src.length) - top.length);
-      top.push({ name: `${nRest} other sources`, docs: restDocs, cls: 'mx0' });
+      top.push({ name: document.documentElement.lang === 'zh-CN' ? `其余 ${nRest} 个来源` : `${nRest} other sources`, docs: restDocs, cls: 'mx0' });
       const L = 0, R = 1120, y = 8, h = 34, gap = 2;
       let x = L; const out = [];
       top.forEach((seg, i) => {
@@ -2358,10 +2385,11 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         x += w + gap;
       });
       svg.innerHTML = out.join('');
-      document.getElementById('mix-sub').textContent = `${total.toLocaleString()} documents from ${a.source_count || src.length} sources, 1980–2026. Share of documents.`;
+      const zh = document.documentElement.lang === 'zh-CN';
+      document.getElementById('mix-sub').textContent = zh ? `来自 ${a.source_count || src.length} 个来源的 ${total.toLocaleString()} 篇文档，1980–2026。按文档数占比。` : `${total.toLocaleString()} documents from ${a.source_count || src.length} sources, 1980–2026. Share of documents.`;
       const tw = ((DATA.track_archives || {}).weekly || {}).top_sources || [];
       const pretty = { 'cc-news': 'CC-NEWS', 'gh-archive': 'GH Archive', 'uk-hansard': 'UK Hansard', 'sec-edgar': 'SEC EDGAR', 'ecb-speeches': 'ECB speeches', medrxiv: 'medRxiv', biorxiv: 'bioRxiv', hackernews: 'Hacker News', polymarket: 'Polymarket' };
-      document.getElementById('mix-foot').textContent = tw.length ? `The weekly and daily tracks draw on ${tw.map(x => pretty[x.source] || x.source).join(', ')}.` : '';
+      document.getElementById('mix-foot').textContent = !tw.length ? '' : zh ? `Weekly 和 daily track 的来源：${tw.map(x => pretty[x.source] || x.source).join('、')}。` : `The weekly and daily tracks draw on ${tw.map(x => pretty[x.source] || x.source).join(', ')}.`;
     }
 
     function renderRatchets() {
