@@ -1,9 +1,12 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content="dark light" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Google+Sans+Code:wght@400;500&display=swap" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Crect x='0.5' y='0.5' width='17' height='17' rx='4' fill='%2309090b' stroke='%23ffffff' stroke-opacity='0.25'/%3E%3Cpath d='M4 13.5h3v-3h3v-3h3V4.5' fill='none' stroke='%23f4f4f5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <title>CL-TimeMachine: the internet from 1980 to 2026, in causal order</title>
   <style>
@@ -811,6 +814,204 @@
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition: none !important; }
     }
+
+    /* ===== Frontier-style light theme (2026-12-20): Hanken Grotesk, white page, hairline rules, one blue accent ===== */
+    html[data-theme="light"] {
+      --bg: #ffffff;
+      --panel: #ffffff;
+      --surface: #f1f3f4;
+      --surface-hover: #eceff1;
+      --border: #dadce0;
+      --border-strong: #bdc1c6;
+      --text-strong: #1f1f1f;
+      --text: #3c4043;
+      --muted: #5f6368;
+      --faint: #9aa0a6;
+      --accent: #0b57d0;
+      --accent-hover: #0842a0;
+      --accent-soft: rgba(11, 87, 208, 0.08);
+      --mint: #d3e3fd;
+      --pos: #188038;
+      --neg: #d93025;
+      --bar: #dadce0;
+      --seg-active: #d3e3fd;
+      --chart-grid: #eceff1;
+      --chart-axis: #bdc1c6;
+      --header-bg: #ffffff;
+      --tooltip-bg: #ffffff;
+      --tooltip-shadow: 0 1px 3px rgba(60, 64, 67, 0.16), 0 4px 12px rgba(60, 64, 67, 0.12);
+      --c1: #0b57d0;
+      --c2: #e8710a;
+      --c3: #188038;
+      --c4: #d93025;
+      --c5: #9334e6;
+      --c6: #12a4af;
+      --c7: #b06000;
+      --c8: #5f6368;
+      --c9: #e2167e;
+      --c10: #1f1f1f;
+      --illus-bg: #f8f9fa;
+    }
+    :root {
+      --font-sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+      --font-code: "Google Sans Code", ui-monospace, Menlo, monospace;
+      --illus-bg: var(--panel);
+      --accent-hover: #a8c7fa;
+      --wrap: 1320px;
+      --gutter: clamp(20px, 4.2vw, 56px);
+    }
+    body { font-size: 15.5px; line-height: 1.55; font-feature-settings: normal; }
+    .mono, .num { font-variant-numeric: tabular-nums; }
+    code, .code-box, .drawer-run { font-family: var(--font-code); }
+    code { font-size: 0.88em; padding: 1px 5px; border-radius: 4px; background: var(--surface); }
+    a { color: var(--accent); text-decoration-color: rgba(11, 87, 208, 0.35); }
+    a:hover { color: var(--accent-hover); text-decoration-color: currentColor; }
+
+    /* Header: white bar, wordmark left, text tabs with a blue underline */
+    .topbar { height: 68px; background: var(--header-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .topbar-inner, main, footer { max-width: var(--wrap); padding-left: var(--gutter); padding-right: var(--gutter); }
+    .brand { gap: 12px; }
+    .brand-mark { width: 24px; height: 24px; color: var(--accent); }
+    .brand-name { font-size: 22px; font-weight: 500; letter-spacing: -0.015em; }
+    .brand-meta { font-size: 13px; }
+    .nav-group { gap: 6px; }
+    .nav-link { position: relative; padding: 22px 10px; border-radius: 0; font-size: 15px; color: var(--text); }
+    .nav-link:hover { background: transparent; color: var(--text-strong); box-shadow: inset 0 -2px 0 var(--accent); }
+    .theme-btn { border-radius: 999px; border-color: transparent; }
+    .theme-btn:hover { background: var(--surface); border-color: transparent; }
+
+    main { padding-top: 56px; }
+    section { margin-bottom: 56px; scroll-margin-top: 84px; }
+    section + section { padding-top: 44px; border-top-color: var(--border); }
+    .gauge-card { padding: 18px 22px; }
+    .gauge-card:nth-child(3n+1) { padding-left: 0; }
+    .shock-band-card { padding: 12px 18px; }
+
+    /* Hero */
+    h1.hero-title { max-width: 1040px; margin-bottom: 24px; font-size: clamp(36px, 3.7vw, 54px); font-weight: 500; line-height: 1.07; letter-spacing: -0.025em; }
+    .hero-desc { max-width: 62ch; font-size: 18.5px; line-height: 1.55; color: var(--text); }
+    .hero-desc code { color: var(--text-strong); }
+    .suite-summary { margin: 28px 0 20px; font-size: 14.5px; }
+    .suite-summary strong { color: var(--text-strong); }
+
+    /* Track switcher: open tabs on a rule, active one underlined in blue */
+    .suite-grid { border: 0; border-bottom: 1px solid var(--border); border-radius: 0; overflow: visible; }
+    .track-tab { padding: 18px 20px 20px 0; }
+    .track-tab + .track-tab { border-left: 0; padding-left: 20px; }
+    .track-tab::before { top: auto; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; }
+    .track-tab:hover, .track-tab.active { background: transparent; }
+    .trk-id { font-size: 20px; font-weight: 500; color: var(--muted); }
+    .track-tab.active .trk-id { color: var(--text-strong); }
+    .trk-horizon, .trk-best, .trk-fc { font-size: 14px; }
+    .trk-best .v { font-size: 20px; font-weight: 500; }
+    .trk-fc .v { font-size: 14px; }
+
+    /* Section headings */
+    .sec-head { margin-bottom: 28px; }
+    .sec-title { font-size: clamp(26px, 2.5vw, 32px); font-weight: 500; letter-spacing: -0.018em; line-height: 1.2; }
+    .count { font-size: 0.6em; margin-left: 10px; }
+    .sec-subtitle { margin-top: 10px; max-width: 70ch; font-size: 16.5px; line-height: 1.55; color: var(--text); }
+    .h3 { font-size: 19px; font-weight: 500; letter-spacing: -0.01em; }
+    .h3-sub { margin-top: 6px; font-size: 14.5px; color: var(--muted); }
+    .note, .def-foot { font-size: 14px; }
+    .stack { margin-bottom: 44px; }
+
+    /* Illustrations: soft grey plate, no frame */
+    .illus-frame { border: 0; border-radius: 16px; background: var(--illus-bg); }
+    .illus .ibig { font-weight: 500; }
+    .illus .ihalo { stroke: var(--illus-bg); }
+    .illus .ibox { fill: var(--bg); stroke: var(--border); }
+
+    /* Ruled grids: a dark top rule, hairline dividers, no boxes */
+    .defs, .kpi-grid, .laws-grid, .gauge-grid, .shock-band-grid, .hp-grid, .mini-sparks {
+      border: 0;
+      border-top: 1px solid var(--text-strong);
+      border-radius: 0;
+    }
+    .def, .kpi-card, .law-card, .gauge-card, .shock-band-card, .hp-cell, .mini-card {
+      box-shadow: inset -1px 0 0 var(--border), inset 0 -1px 0 var(--border);
+    }
+    .def { padding: 18px 22px 20px; }
+    .def:nth-child(3n+1) { padding-left: 0; }
+    .def:nth-child(3n), .law-card:nth-child(3n), .gauge-card:nth-child(3n),
+    .kpi-grid:not(.cols-4) .kpi-card:nth-child(5n), .kpi-grid.cols-4 .kpi-card:nth-child(4n),
+    .shock-band-grid:not(.cols-2) .shock-band-card:nth-child(4n), .shock-band-grid.cols-2 .shock-band-card:nth-child(2n) {
+      box-shadow: inset 0 -1px 0 var(--border);
+    }
+    .def dt { font-size: 16px; font-weight: 600; }
+    .def dd { font-size: 14.5px; line-height: 1.55; }
+    .def-tag { font-size: 13px; }
+    .kpi-card { padding: 20px 22px; }
+    .kpi-grid:not(.cols-4) .kpi-card:nth-child(5n+1), .kpi-grid.cols-4 .kpi-card:nth-child(4n+1) { padding-left: 0; }
+    .kpi-label { font-size: 14px; color: var(--muted); }
+    .kpi-value { font-size: 40px; font-weight: 500; letter-spacing: -0.025em; }
+    .kpi-sub { font-size: 14px; }
+    .law-card { padding: 24px 24px 26px; gap: 10px; }
+    .law-card:nth-child(3n+1) { padding-left: 0; }
+    .law-title { font-size: 17px; font-weight: 500; line-height: 1.35; }
+    .law-big { font-size: 36px; font-weight: 500; letter-spacing: -0.025em; color: var(--accent); }
+    .law-body { font-size: 14.5px; line-height: 1.55; color: var(--text); }
+    .gauge-title { font-size: 15px; }
+    .gauge-mean, .gauge-q { font-size: 13px; }
+    .shock-band-label { font-size: 15px; }
+    .shock-band-range, .shock-band-meta { font-size: 13px; }
+
+    /* Controls: rounded pills, selected pill filled light blue */
+    .seg { gap: 6px; border: 0; border-radius: 0; overflow: visible; }
+    .seg .pill-btn + .pill-btn { border-left: 1px solid var(--border); }
+    .pill-btn { padding: 7px 16px; border: 1px solid var(--border); border-radius: 999px; font-size: 14px; color: var(--text); }
+    .pill-btn:hover { background: var(--surface); color: var(--text-strong); }
+    .pill-btn.active { background: var(--seg-active); border-color: var(--seg-active); color: var(--accent-hover); font-weight: 500; }
+    .btn { padding: 7px 16px; border-radius: 999px; font-size: 14px; }
+    .btn:hover { background: var(--surface); border-color: var(--border); }
+    input.ctrl, select.ctrl { height: 36px; border-radius: 999px; padding: 0 14px; font-size: 14px; }
+    .ctl-label, .showing { font-size: 13.5px; }
+
+    /* Charts sit directly on the page */
+    .chart-shell { padding: 8px 0 0; border: 0; border-radius: 0; background: transparent; }
+    .chart-shell svg text { font-size: 12.5px; }
+    .legend-bar { gap: 8px; margin-top: 14px; }
+    .legend-chip { padding: 5px 12px; border: 0; border-radius: 999px; background: var(--surface); font-size: 13.5px; color: var(--text-strong); }
+    .legend-chip:hover { border-color: transparent; background: var(--surface-hover); }
+    .legend-chip.static:hover { background: var(--surface); }
+    .tooltip-box { border-color: var(--border); border-radius: 10px; padding: 11px 14px; font-size: 13.5px; }
+    .tt-title { font-size: 14px; }
+    .tt-hint { font-size: 12.5px; }
+    .picker-panel { border-radius: 12px; background: var(--surface); border: 0; }
+    .picker-item { font-size: 13.5px; border-radius: 8px; }
+
+    /* Tables: dark header rule, hairline rows, tabular numbers */
+    .table-wrap { border: 0; border-radius: 0; border-top: 1px solid var(--text-strong); }
+    table.lb { font-size: 14.5px; }
+    table.lb th, table.lb td { padding: 11px 16px 11px 0; border-bottom-color: var(--surface-hover); }
+    table.lb th { background: var(--bg); color: var(--muted); font-size: 13.5px; border-bottom: 1px solid var(--border); }
+    table.lb tr.run-row:hover td { background: #f8f9fa; }
+    table.lb tr.run-row.expanded td, table.lb tr.detail-row td { background: #f8f9fa; }
+    .rank-1 { color: var(--accent); }
+    .cell-strategy { font-size: 15px; }
+    .cell-set, .opt { font-size: 13.5px; }
+    .tag { padding: 0 9px; border: 0; border-radius: 999px; background: var(--surface); font-family: var(--font-sans); font-size: 12.5px; line-height: 22px; }
+    .mini-bar { width: 80px; height: 6px; border-radius: 3px; }
+    .strategy-key { border: 0; border-top: 1px solid var(--border); border-radius: 0; padding: 16px 0; font-size: 14.5px; }
+    .disclose { font-size: 14.5px; }
+    .disclose > summary { color: var(--accent); }
+    .hbar-row { font-size: 14px; padding: 8px 0; }
+    .hbar-track { height: 6px; border-radius: 3px; }
+    .status { font-size: 13px; }
+
+    /* Drawer and code */
+    .drawer-title { font-size: 17px; font-weight: 500; }
+    .drawer-run, .drawer-meta { font-size: 13px; }
+    .fh-strip { border-radius: 12px; border: 0; background: var(--surface); }
+    .fh-k, .hp-k { font-size: 13px; }
+    .fh-v { font-size: 18px; }
+    .mini-head { font-size: 13px; }
+    .code-box { border: 0; border-radius: 12px; background: var(--surface); font-size: 13px; }
+    .copy-btn { border-radius: 999px; font-size: 12.5px; }
+    .empty-state-box { border-radius: 12px; }
+
+    footer { padding-top: 28px; padding-bottom: 56px; font-size: 14px; }
   </style>
 </head>
 <body>
@@ -847,7 +1048,7 @@
           <a class="nav-link" href="#sec-daily-audit">Corpus</a>
         </div>
       </nav>
-      <button id="theme-toggle" class="theme-btn" type="button" onclick="toggleTheme()" aria-label="Switch to light theme" title="Switch to light theme">
+      <button id="theme-toggle" class="theme-btn" type="button" onclick="toggleTheme()" aria-label="Switch to dark theme" title="Switch to dark theme">
         <svg class="icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
           <circle cx="8" cy="8" r="3"/>
           <path d="M8 1.5V3M8 13v1.5M1.5 8H3M13 8h1.5M3.4 3.4l1.06 1.06M11.54 11.54l1.06 1.06M3.4 12.6l1.06-1.06M11.54 4.46l1.06-1.06"/>
@@ -2027,7 +2228,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
     }
 
     function getTheme() {
-      return document.documentElement.getAttribute('data-theme') || 'dark';
+      return document.documentElement.getAttribute('data-theme') || 'light';
     }
 
     function applyTheme(theme) {
@@ -2039,7 +2240,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         btn.setAttribute('aria-label', `Switch to ${next} theme`);
         btn.setAttribute('title', `Switch to ${next} theme`);
       }
-      try { localStorage.setItem('cl-tm-theme', theme); } catch (_) {}
+      try { localStorage.setItem('cl-tm-theme-v2', theme); } catch (_) {}
     }
 
     function toggleTheme() {
@@ -4261,7 +4462,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
 
     (function init() {
       try {
-        const saved = localStorage.getItem('cl-tm-theme');
+        const saved = localStorage.getItem('cl-tm-theme-v2');
         if (saved === 'light' || saved === 'dark') applyTheme(saved);
       } catch (_) {}
       const dataEl = document.getElementById('cl-dashboard-data');
