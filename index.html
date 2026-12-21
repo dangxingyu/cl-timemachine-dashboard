@@ -1085,12 +1085,14 @@
           <a class="nav-link" href="#sec-archive" data-zh="Archive">Archive</a>
         </div>
         <div id="nav-links-weekly" class="nav-group hidden">
+          <a class="nav-link" href="#sec-engine" data-zh="Time Machine">Time Machine</a>
           <a class="nav-link" href="#sec-weekly-overview" data-zh="怎么运作">How it works</a>
           <a class="nav-link" href="#sec-weekly-timeline" data-zh="时间线">Timeline</a>
           <a class="nav-link" href="#sec-weekly-leaderboard" data-zh="Leaderboard">Leaderboard</a>
           <a class="nav-link" href="#sec-weekly-audit" data-zh="语料">Corpus</a>
         </div>
         <div id="nav-links-daily" class="nav-group hidden">
+          <a class="nav-link" href="#sec-engine" data-zh="Time Machine">Time Machine</a>
           <a class="nav-link" href="#sec-daily-overview" data-zh="怎么运作">How it works</a>
           <a class="nav-link" href="#sec-daily-timeline" data-zh="时间线">Timeline</a>
           <a class="nav-link" href="#sec-daily-leaderboard" data-zh="Leaderboard">Leaderboard</a>
@@ -1122,11 +1124,7 @@
         test whether it can predict the unseen next period, <code>t+1</code>, before reading it. The same model can also be
         scored further ahead, at <code>t+2</code> to <code>t+k</code>, without training on any of it.
       </p>
-      <p class="suite-summary" id="suite-global-summary"></p>
-      <div class="suite-grid" id="suite-switcher" role="tablist" aria-label="Benchmark track"></div>
     </section>
-
-
     <section id="sec-engine" class="hero">
       <figure class="illus">
         <figcaption class="illus-cap">
@@ -1143,6 +1141,13 @@
           <p class="h3-sub" id="mix-foot"></p>
         </div>
     </section>
+
+    <section id="sec-tracks" class="suite" aria-label="Benchmark tracks">
+      <p class="suite-summary" id="suite-global-summary"></p>
+      <div class="suite-grid" id="suite-switcher" role="tablist" aria-label="Benchmark track"></div>
+    </section>
+
+
 
     <!-- ==================== TRACK 1: 10b-cl ANNUAL ==================== -->
     <div id="view-track-annual">
