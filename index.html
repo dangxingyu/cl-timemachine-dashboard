@@ -872,7 +872,7 @@
     .topbar { height: 68px; background: var(--header-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
     .topbar-inner, main, footer { max-width: var(--wrap); padding-left: var(--gutter); padding-right: var(--gutter); }
     .brand { gap: 12px; }
-    .brand-mark { width: 24px; height: 24px; color: var(--accent); }
+    .brand-mark { width: 26px; height: 26px; color: var(--text-strong); }
     .brand-name { font-size: 22px; font-weight: 500; letter-spacing: -0.015em; }
     .brand-meta { font-size: 13px; }
     .nav-group { gap: 6px; }
@@ -1021,6 +1021,10 @@
     .illus .rt-sep { stroke: var(--illus-bg); stroke-width: 1.5; }
     .illus .rt-grid { stroke: var(--border); stroke-dasharray: 2 4; }
     .illus .rt-trace { fill: none; stroke: var(--text-strong); stroke-width: 1.8; stroke-linejoin: round; }
+    .illus .rt-candle { fill: var(--c1); fill-opacity: 0.9; }
+    .illus .rt-candle.up { fill: var(--illus-bg); stroke: var(--c1); stroke-width: 1.4; }
+    .illus .rt-note { font-size: 12.5px; fill: var(--muted); }
+    .illus .rt-wick { stroke: var(--c1); stroke-width: 1.2; }
     .illus .rt-fc { fill: none; stroke: var(--c5); stroke-width: 1.4; stroke-linejoin: round; opacity: 0.85; }
     .illus .rt-cursor { stroke: var(--c2); stroke-width: 1.5; stroke-dasharray: 3 3; }
     .illus .rt-dot { fill: var(--c2); stroke: var(--illus-bg); stroke-width: 2; }
@@ -1044,9 +1048,10 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <svg class="brand-mark" viewBox="0 0 18 18" aria-hidden="true">
-          <rect x="0.5" y="0.5" width="17" height="17" rx="4" fill="none" stroke="currentColor" stroke-opacity="0.3"/>
-          <path d="M4 13.5h3v-3h3v-3h3V4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3a9 9 0 0 1 0 18z" style="fill:currentColor;fill-opacity:.1;stroke:currentColor;stroke-opacity:.35;stroke-width:1.2"/>
+          <path d="M12 3a9 9 0 0 0 0 18z" style="fill:var(--c1)"/>
+          <line x1="12" y1="0.8" x2="12" y2="23.2" style="stroke:var(--c2);stroke-width:2.2;stroke-linecap:round"/>
         </svg>
         <span class="brand-name">CL-TimeMachine</span>
       </div>
@@ -2144,14 +2149,15 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       });
       const fwd = smooth(pa.map(a => a.forward_bpb), cfg.smooth || 1);
       const fc = cfg.forecast ? smooth(pa.map(a => a.forecast_bpb), cfg.smooth || 1) : null;
+      const aft = cfg.candles ? pa.map(a => a.adaptation_bpb) : null;
       const W = 1120, L = 150, R = 1090, baseW = 64, X0 = L + baseW + 6;
-      const topY = 58, botY = 180, stripY = 198, stripH = 26;
+      const topY = cfg.candles ? 44 : 58, botY = cfg.candles ? 214 : 180, stripY = botY + 18, stripH = 26;
       const cpIdx = pa.map((a, i) => (a.crisis_probe ? i : -1)).filter(i => i >= 0);
-      const H = cfg.usual ? 360 : cpIdx.length ? 352 : 300;
+      const H = (cfg.usual ? 360 : cpIdx.length ? 352 : 300) + (stripY - 198);
       svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
       const cw = (R - X0) / n;
       const xc = i => X0 + (i + 0.5) * cw;
-      const vals = [...fwd, ...(fc || [])].filter(v => v != null);
+      const vals = [...fwd, ...(fc || []), ...(aft || [])].filter(v => v != null);
       let lo = Math.min(...vals), hi = Math.max(...vals);
       const pad = (hi - lo) * 0.08; lo -= pad; hi += pad;
       const ys = v => botY - ((v - lo) / (hi - lo)) * (botY - topY);
@@ -2173,11 +2179,25 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
         out.push(`<text class="rt-tick" x="${X0 - 8}" y="${f(ys(v) + 4)}" text-anchor="end">${v.toFixed(2)}</text>`);
       });
       out.push(`<text class="rt-axis" x="16" y="${topY + 4}">Loss on the</text><text class="rt-axis" x="16" y="${topY + 22}">unseen next ${cfg.period}</text><text class="rt-sub" x="16" y="${topY + 40}">BPB${cfg.smooth > 1 ? `, ${cfg.smooth}-${cfg.period} mean` : ''}</text>`);
+      if (aft) {  // one candle per period: top = loss before reading it, bottom = loss after training on it
+        const bw = Math.max(4, Math.min(16, cw * 0.46));
+        for (let i = 0; i < n; i++) {
+          const a = fwd[i], b = aft[i];
+          if (a == null || b == null) continue;
+          const y0 = ys(Math.max(a, b)), y1 = ys(Math.min(a, b));
+          out.push(`<g id="${cfg.svgId}-c${i}" opacity="0"><line class="rt-wick" x1="${f(xc(i))}" y1="${f(y0)}" x2="${f(xc(i))}" y2="${f(y1)}"/><rect class="${b <= a ? 'rt-candle' : 'rt-candle up'}" x="${f(xc(i) - bw / 2)}" y="${f(y0)}" width="${f(bw)}" height="${f(Math.max(2, y1 - y0))}" rx="2"/></g>`);
+        }
+      }
+      for (const nt of cfg.notes ? cfg.notes(pa) : []) {  // data notes, e.g. where the archive's mix changes
+        const v = fwd[nt.i]; if (v == null) continue;
+        const right = xc(nt.i) > R - 120;
+        out.push(`<text id="${cfg.svgId}-n${nt.i}" class="rt-note" opacity="0" x="${f(xc(nt.i) + (right ? -14 : 12))}" y="${f(ys(v) + (right ? 42 : 4))}" text-anchor="${right ? 'end' : 'start'}">${esc(nt.label)}</text>`);
+      }
       out.push(`<path id="${cfg.svgId}-fc" class="rt-fc" d=""/><path id="${cfg.svgId}-tr" class="rt-trace" d=""/>`);
       // Strip
       out.push(`<text class="rt-row" x="16" y="${stripY + 18}">CL-Speedrun</text>`);
       out.push(`<rect class="rt-base" x="${L}" y="${stripY}" width="${baseW}" height="${stripH}" rx="3"/>`);
-      out.push(`<text class="rt-sub" x="${L + baseW / 2}" y="${stripY - 8}" text-anchor="middle">${cfg.baseLabel}</text>`);
+      out.push(`<text class="rt-sub" x="${L + baseW / 2}" y="${stripY + stripH + 18}" text-anchor="middle">${cfg.baseLabel}</text>`);
       out.push(`<rect id="${cfg.svgId}-read" class="rt-read" x="${X0}" y="${stripY}" width="0" height="${stripH}"/>`);
       out.push(`<rect id="${cfg.svgId}-lock" x="${X0}" y="${stripY}" width="${R - X0}" height="${stripH}" fill="url(#${hid})"/>`);
       out.push(`<rect id="${cfg.svgId}-now" class="rt-now" x="${X0}" y="${stripY - 3}" width="${f(Math.max(3, cw))}" height="${stripH + 6}" rx="1.5"/>`);
@@ -2218,6 +2238,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       out.push(`<rect class="rt-now" x="${L + 80}" y="${ky - 10}" width="14" height="12" rx="2"/><text class="rt-key" x="${L + 100}" y="${ky}">scored first, unread</text>`);
       out.push(`<rect x="${L + 260}" y="${ky - 10}" width="14" height="12" rx="2" fill="url(#${hid})"/><text class="rt-key" x="${L + 280}" y="${ky}">not visible yet</text>`);
       if (fc) out.push(`<line class="rt-fc" x1="${L + 420}" y1="${ky - 4}" x2="${L + 440}" y2="${ky - 4}"/><text class="rt-key" x="${L + 446}" y="${ky}">forecast probe</text>`);
+      if (aft) out.push(`<rect class="rt-candle" x="${L + 420}" y="${ky - 13}" width="9" height="16" rx="2"/><text class="rt-key" x="${L + 436}" y="${ky}">candle: the year's loss before reading it (top) and after training on it (bottom)</text>`);
       svg.innerHTML = out.join('');
 
       const $ = id => document.getElementById(cfg.svgId + id);
@@ -2234,6 +2255,8 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const draw = k => {  // k = index being scored; k == n means finished
         const kk = Math.min(k, n - 1), done = k >= n;
         $('-tr').setAttribute('d', pathTo(fwd, kk));
+        if (aft) for (let i = 0; i < n; i++) { const c = $('-c' + i); if (c) c.setAttribute('opacity', done || i < kk ? 1 : 0); }
+        for (let i = 0; i < n; i++) { const t = $('-n' + i); if (t) t.setAttribute('opacity', done || i < kk ? 1 : 0); }
         if (fc) $('-fc').setAttribute('d', pathTo(fc, kk));
         $('-read').setAttribute('width', f((done ? n : kk) * cw));
         $('-lock').setAttribute('x', f(X0 + (kk + 1) * cw));
@@ -2279,7 +2302,8 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const idx = key => Object.fromEntries(((DATA.anchor_id_tables || {})[key] || []).map((id, i) => [id, i]));
       renderRatchet({
         svgId: 'illus-ratchet', track: 'annual', runMap: RUN_MAP, period: 'year', dur: 26 * 420,
-        baseLabel: '1980–2000', cells: true, ticks: yearTicks, when: a => String(a.anchor_year),
+        baseLabel: '1980–2000', cells: true, candles: true, ticks: yearTicks,
+        notes: pa => pa.map((a, i) => a.anchor_year === 2013 ? { i, label: 'archive grows 4×' } : a.anchor_year === 2026 ? { i, label: 'partial year' } : null).filter(Boolean), when: a => String(a.anchor_year),
         usual: { trainedTo: 23, tests: [19, 20, 21, 22] }
       });
       const weekTicks = pa => pa.map((a, i) => [i, a.anchor_id]).filter(([, id]) => /-W01$/.test(id || '')).map(([i, id]) => [i, id.slice(0, 4)]);
