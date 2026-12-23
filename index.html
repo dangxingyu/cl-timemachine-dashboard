@@ -1118,8 +1118,8 @@
         CL-TimeMachine is an open-source archive of dated text that can only be read forward: its tokenizer is fit on the
         past alone, no document appears before its own date, and every yearly, weekly and daily stream can be reproduced.
       </p>
-      <p class="hero-desc" data-zh="CL-Speedrun 是配套的 benchmark：用截至时间 &lt;code&gt;t&lt;/code&gt; 的全部数据训练模型，然后在读到下一个时段 &lt;code&gt;t+1&lt;/code&gt; 之前，先测它能不能预测这一段。同一个模型还可以往更远处评估，从 &lt;code&gt;t+2&lt;/code&gt; 到 &lt;code&gt;t+k&lt;/code&gt;，这些时段都不参与训练。">
-        CL-Speedrun is the benchmark that shows how to use it: train a model on everything up to time <code>t</code>, then
+      <p class="hero-desc" data-zh="Marathon 是配套的 benchmark：用截至时间 &lt;code&gt;t&lt;/code&gt; 的全部数据训练模型，然后在读到下一个时段 &lt;code&gt;t+1&lt;/code&gt; 之前，先测它能不能预测这一段。同一个模型还可以往更远处评估，从 &lt;code&gt;t+2&lt;/code&gt; 到 &lt;code&gt;t+k&lt;/code&gt;，这些时段都不参与训练。">
+        Marathon is the benchmark that shows how to use it: train a model on everything up to time <code>t</code>, then
         test whether it can predict the unseen next period, <code>t+1</code>, before reading it. The same model can also be
         scored further ahead, at <code>t+2</code> to <code>t+k</code>, without training on any of it.
       </p>
@@ -1442,10 +1442,10 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
             its loss on 1980–2000 text ends lower than it was right after base pretraining.
           </p>
           <div class="code-box" id="bib-box"><button class="copy-btn" type="button" onclick="copyText('bib-box', this)">Copy</button>@software{cl_timemachine_2026,
-  title   = {CL-TimeMachine \&amp; CL-Speedrun: A Strictly Causal 1980--2026 Internet Archive and Continual Pretraining Benchmark},
+  title   = {CL-TimeMachine \&amp; Marathon: A Strictly Causal 1980--2026 Internet Archive and Continual Pretraining Benchmark},
   author  = {Dang, Xingyu},
   year    = {2026},
-  note    = {<span id="bib-stats">47-year causal internet archive and 8xH100 Continual Learning Speedrun</span>}
+  note    = {<span id="bib-stats">47-year causal internet archive and 8xH100 Continual Learning Marathon</span>}
 }</div>
         </div>
       </div>
@@ -1739,7 +1739,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
   </main>
 
   <footer>
-    <span>CL-TimeMachine / CL-Speedrun</span>
+    <span>CL-TimeMachine / Marathon</span>
     <span>Generated <span class="mono" id="gen-ts"></span> from <span class="mono" id="footer-runs"></span> verified receipts. Dataset SHA <span class="mono" id="footer-sha"></span></span>
   </footer>
 
@@ -2236,7 +2236,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       }
       out.push(`<path id="${cfg.svgId}-fc" class="rt-fc" d=""/><path id="${cfg.svgId}-tr" class="rt-trace" d=""/>`);
       // Strip
-      out.push(`<text class="rt-row" x="16" y="${stripY + 18}">CL-Speedrun</text>`);
+      out.push(`<text class="rt-row" x="16" y="${stripY + 18}">Marathon</text>`);
       out.push(`<rect class="rt-base" x="${L}" y="${stripY}" width="${baseW}" height="${stripH}" rx="3"/>`);
       out.push(`<text class="rt-sub" x="${L + baseW / 2}" y="${stripY + stripH + 18}" text-anchor="middle">${cfg.baseLabel}</text>`);
       out.push(`<rect id="${cfg.svgId}-read" class="rt-read" x="${X0}" y="${stripY}" width="0" height="${stripH}"/>`);
@@ -3941,7 +3941,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       }
       const bibStats = document.getElementById('bib-stats');
       if (bibStats) {
-        bibStats.textContent = `${rows.length || 47}-year causal internet archive (${fmtCompactTokens(a.kept_docs)} docs, ${fmtCompactTokens(a.bpe_tokens)} BPE tokens) and ${RUNS.length} verified CL-Speedrun runs`;
+        bibStats.textContent = `${rows.length || 47}-year causal internet archive (${fmtCompactTokens(a.kept_docs)} docs, ${fmtCompactTokens(a.bpe_tokens)} BPE tokens) and ${RUNS.length} verified Marathon runs`;
       }
       renderArchiveBarChart();
     }
@@ -4037,7 +4037,7 @@ OMP_NUM_THREADS=4 uv run --offline pytest -v</div>
       const viol = (ARCHIVE.violations_count || 0) + (a2.violations_count || 0) + (a3.violations_count || 0);
       const sumEl = document.getElementById('suite-global-summary');
       if (sumEl) {
-        sumEl.innerHTML = `<strong>${ALL_RUNS.length} verified CL-Speedrun runs</strong> on three tracks so far, ${viol ? `with ${viol} leakage violations open` : 'with no future text found in the data'}.`;
+        sumEl.innerHTML = `<strong>${ALL_RUNS.length} verified Marathon runs</strong> on three tracks so far, ${viol ? `with ${viol} leakage violations open` : 'with no future text found in the data'}.`;
         sumEl.title = `${totalHrs} GPU-node hours`;
       }
 
