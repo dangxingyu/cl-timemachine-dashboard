@@ -4,169 +4,116 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Marathon: a continual pretraining benchmark</title>
-<meta name="description" content="Marathon is a continual pretraining benchmark. Each period, a model is scored on text it has never seen, then trains on it. Data: Chronicle, dated internet text 1980–2025." />
+<meta name="description" content="Marathon is a benchmark for continual pretraining. A model reads the internet one week at a time: tested on each week before it learns from it." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" />
 <link rel="icon" type="image/svg+xml" href="assets/logo/marathon-icon.svg" />
 <style>
   :root {
-    --bg: #ffffff;
-    --ink: #111111;
-    --ink-2: #2c2d2e;
-    --muted: #6a6c72;
-    --faint: #989b9f;
-    --line: #e5e5e6;
-    --line-2: #cbcccd;
-    --panel: #f4f4f5;
-    --blue: #2563eb;
-    --blue-soft: rgba(37, 99, 235, 0.12);
+    --bg: #ffffff; --ink: #111111; --ink-2: #2c2d2e; --muted: #6a6c72; --faint: #989b9f;
+    --line: #e5e5e6; --line-2: #cbcccd; --panel: #f4f4f5; --blue: #2563eb;
     --sans: "Geist", ui-sans-serif, system-ui, sans-serif;
     --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-    --w: 1200px;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
   a { color: inherit; }
-  .wrap { max-width: var(--w); margin: 0 auto; padding: 0 40px; }
-  .mono { font-family: var(--mono); }
-  .label { font: 400 12px/1.2 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
 
-  /* ---------- nav ---------- */
+  /* nav */
   nav { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
   nav .wrap { display: flex; align-items: center; height: 64px; gap: 28px; }
-  nav .brand { display: flex; align-items: center; text-decoration: none; }
-  nav .brand svg { height: 26px; width: auto; color: var(--ink); }
-  nav .links { display: flex; gap: 22px; margin-left: auto; }
-  nav .links a, nav .lang { font: 400 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; color: var(--ink-2); }
+  nav .brand svg { height: 26px; width: auto; display: block; color: var(--ink); }
+  nav .links { display: flex; gap: 26px; margin-left: auto; }
+  nav .links a { font-size: 15px; text-decoration: none; color: var(--ink-2); }
   nav .links a:hover { color: var(--blue); }
-  nav .lang { background: var(--panel); border: 0; padding: 8px 10px; cursor: pointer; }
-  nav .gh { font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; background: var(--ink); color: #fff; padding: 10px 14px; }
+  nav .lang { font: 400 14px/1 var(--sans); background: none; border: 0; color: var(--muted); cursor: pointer; padding: 6px 4px; }
+  nav .gh { font: 500 14px/1 var(--sans); text-decoration: none; background: var(--ink); color: #fff; padding: 10px 14px; }
 
-  /* ---------- hero ---------- */
+  /* hero */
   .hero { position: relative; border-bottom: 1px solid var(--line); overflow: hidden; }
-  .hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(var(--line-2) 1px, transparent 1px); background-size: 24px 24px; opacity: 0.55; mask-image: linear-gradient(90deg, transparent 0%, #000 55%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 55%); pointer-events: none; }
-  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; padding-top: 96px; padding-bottom: 88px; align-items: center; }
-  .eyebrow { font: 400 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-2); margin-bottom: 26px; }
-  .eyebrow span { color: var(--faint); margin: 0 8px; }
-  h1 { font: 400 60px/1.02 var(--sans); letter-spacing: -0.025em; margin: 0 0 26px; }
-  html[lang=zh] h1 { font-size: 54px; line-height: 1.15; letter-spacing: 0; }
-  .lede { font-size: 21px; line-height: 1.45; color: var(--ink-2); margin: 0 0 34px; max-width: 560px; }
-  .ctas { display: flex; gap: 6px; margin-bottom: 34px; }
-  .btn { font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; text-decoration: none; padding: 15px 18px; display: inline-flex; gap: 8px; align-items: center; }
+  .hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(var(--line-2) 1px, transparent 1px); background-size: 24px 24px; opacity: 0.5; mask-image: linear-gradient(90deg, transparent 0%, #000 60%); -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 60%); pointer-events: none; }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1fr 560px; gap: 56px; padding-top: 104px; padding-bottom: 96px; align-items: center; }
+  h1 { font: 400 60px/1.04 var(--sans); letter-spacing: -0.025em; margin: 0 0 28px; }
+  html[lang=zh] h1 { font-size: 54px; line-height: 1.18; letter-spacing: 0; }
+  .lede { font-size: 20px; line-height: 1.5; color: var(--ink-2); margin: 0 0 36px; max-width: 540px; }
+  .ctas { display: flex; gap: 8px; }
+  .btn { font: 500 15px/1 var(--sans); text-decoration: none; padding: 15px 20px; }
   .btn.primary { background: var(--ink); color: #fff; }
   .btn.secondary { background: var(--panel); color: var(--ink); }
   .btn:hover { opacity: 0.85; }
-  .term { font: 400 14px/1 var(--mono); color: var(--ink-2); }
-  .term b { font-weight: 400; color: var(--faint); margin-right: 10px; }
-  .term i { display: inline-block; width: 8px; height: 15px; background: var(--ink); vertical-align: -2px; margin-left: 2px; animation: blink 1.1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
+  .art { width: 560px; height: 400px; position: relative; }
+  .art svg { width: 100%; height: 100%; display: block; }
 
-  /* ratchet visual */
-  .ratchet { border: 1px solid var(--line); background: #fff; padding: 22px 22px 18px; position: relative; }
-  .corner::before, .corner::after { content: ""; position: absolute; width: 7px; height: 7px; background: var(--ink); }
-  .corner::before { top: -4px; left: -4px; }
-  .corner::after { bottom: -4px; right: -4px; }
-  .ratchet .row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
-  .ratchet svg { width: 100%; height: auto; display: block; }
-  .ratchet .legend { display: flex; gap: 18px; margin-top: 14px; }
-  .ratchet .legend span { display: inline-flex; align-items: center; gap: 7px; }
-  .sw { width: 10px; height: 10px; display: inline-block; }
-
-  /* ---------- sections ---------- */
+  /* sections */
   section.s { border-bottom: 1px solid var(--line); scroll-margin-top: 64px; }
-  section.s > .wrap { display: grid; grid-template-columns: 200px 1fr; gap: 40px; padding-top: 72px; padding-bottom: 80px; }
-  .side { position: sticky; top: 96px; align-self: start; }
-  .side .num { font: 400 12px/1 var(--mono); color: var(--ink); display: inline-block; padding: 4px 6px; background: var(--ink); color: #fff; margin-right: 8px; }
-  h2 { font: 400 38px/1.12 var(--sans); letter-spacing: -0.02em; margin: 0 0 18px; max-width: 820px; }
-  .body p { margin: 0 0 16px; max-width: 760px; color: var(--ink-2); }
-  .body p.big { font-size: 21px; line-height: 1.45; color: var(--ink); }
-  code { font: 400 0.88em var(--mono); background: var(--panel); padding: 1px 5px; }
+  section.s > .wrap { padding-top: 88px; padding-bottom: 96px; }
+  .body { max-width: 900px; }
+  h2 { font: 400 40px/1.12 var(--sans); letter-spacing: -0.02em; margin: 0 0 20px; }
+  .body > p { margin: 0 0 16px; max-width: 720px; color: var(--ink-2); font-size: 18px; }
 
-  /* hairline grid cells */
-  .grid { display: grid; border-top: 1px solid var(--line); border-left: 1px solid var(--line); margin-top: 36px; }
-  .grid > div { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 22px 22px 24px; position: relative; }
+  .grid { display: grid; border-top: 1px solid var(--line); border-left: 1px solid var(--line); margin-top: 44px; }
+  .grid > div { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 26px 24px 28px; }
   .g4 { grid-template-columns: repeat(4, 1fr); }
   .g2 { grid-template-columns: repeat(2, 1fr); }
-  .g3 { grid-template-columns: repeat(3, 1fr); }
-  .cell .v { font: 400 30px/1.1 var(--sans); letter-spacing: -0.01em; margin: 14px 0 8px; }
+  .cell .v { font: 400 28px/1.15 var(--sans); letter-spacing: -0.01em; margin: 0 0 12px; }
   .cell .d { font-size: 15px; line-height: 1.5; color: var(--muted); }
-  .plus { position: absolute; top: 8px; right: 8px; font: 400 12px/1 var(--mono); color: var(--faint); }
+  .track h3 { font: 400 28px/1.1 var(--sans); margin: 0 0 18px; }
+  .track ul { list-style: none; margin: 0; padding: 0; }
+  .track li { font-size: 16px; color: var(--ink-2); padding: 9px 0; border-top: 1px solid var(--line); }
 
-  /* track cards */
-  .track h3 { font: 400 26px/1.1 var(--sans); margin: 14px 0 16px; }
-  .kv { display: grid; grid-template-columns: 112px 1fr; row-gap: 10px; font-size: 15px; }
-  .kv dt { font: 400 12px/1.6 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
-  .kv dd { margin: 0; color: var(--ink-2); }
-
-  /* protocol steps */
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 36px; }
-  .step { border-top: 1px solid var(--ink); padding-top: 14px; }
-  .step .n { font: 400 12px/1 var(--mono); }
-  .step h4 { font: 500 17px/1.3 var(--sans); margin: 26px 0 8px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 44px; }
+  .step { border-top: 1px solid var(--ink); padding-top: 20px; }
+  .step h4 { font: 500 18px/1.3 var(--sans); margin: 0 0 10px; }
   .step p { font-size: 15px; color: var(--muted); margin: 0; }
 
-  /* records */
-  .tabs { display: flex; gap: 0; margin: 30px 0 0; border: 1px solid var(--line); width: max-content; }
-  .tabs button { font: 400 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; background: #fff; color: var(--ink-2); border: 0; border-right: 1px solid var(--line); padding: 12px 16px; cursor: pointer; }
+  .tabs { display: flex; margin: 36px 0 0; border: 1px solid var(--line); width: max-content; }
+  .tabs button { font: 400 15px/1 var(--sans); background: #fff; color: var(--ink-2); border: 0; border-right: 1px solid var(--line); padding: 12px 18px; cursor: pointer; }
   .tabs button:last-child { border-right: 0; }
   .tabs button.on { background: var(--ink); color: #fff; }
-  .note { margin-top: 14px; }
-  .chart { border: 1px solid var(--line); margin-top: 22px; padding: 18px 18px 8px; position: relative; }
-  .chart .head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; }
-  .chart .title { font: 500 15px/1.3 var(--sans); }
-  .chart svg { width: 100%; height: auto; display: block; margin-top: 8px; }
-  .chart .ax { font: 400 11px var(--mono); fill: var(--faint); }
-  .chart .lab { font: 500 12px var(--mono); }
-  .tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font: 400 12px/1.5 var(--mono); padding: 8px 10px; white-space: nowrap; display: none; }
-  table.rec { width: 100%; border-collapse: collapse; margin-top: 22px; font-size: 15px; }
-  table.rec th { font: 400 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--ink); }
-  table.rec td { padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
-  table.rec td.num, table.rec th.num { text-align: right; }
-  table.rec td.num { font-family: var(--mono); font-size: 14px; }
-  table.rec td.rank { font: 400 14px var(--mono); color: var(--muted); width: 48px; }
-  table.rec td .sub { display: block; font: 400 12px/1.5 var(--mono); color: var(--faint); margin-top: 3px; }
-  table.rec tr.base td { background: var(--panel); }
-  .more { margin-top: 16px; font: 400 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; background: var(--panel); border: 0; padding: 12px 14px; cursor: pointer; }
-
-  /* chronicle */
-  table.src { width: 100%; border-collapse: collapse; margin-top: 30px; font-size: 15px; }
-  table.src th { font: 400 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--ink); }
-  table.src td { padding: 12px 10px; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: top; }
+  .chart { border: 1px solid var(--line); margin-top: 20px; padding: 22px 20px 10px; position: relative; }
+  .chart .title { font: 500 16px/1.3 var(--sans); }
+  .chart svg { width: 100%; height: auto; display: block; margin-top: 10px; }
+  .chart .ax { font: 400 12px var(--sans); fill: var(--faint); }
+  .chart .lab { font: 500 13px var(--sans); }
+  .tip { position: absolute; pointer-events: none; background: var(--ink); color: #fff; font: 400 13px/1.5 var(--sans); padding: 8px 10px; white-space: nowrap; display: none; }
+  table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 16px; }
+  th { font: 400 14px/1 var(--sans); color: var(--muted); text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--ink); }
+  td { padding: 14px 10px; border-bottom: 1px solid var(--line); color: var(--ink-2); vertical-align: top; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  td.rank { color: var(--muted); width: 64px; font-variant-numeric: tabular-nums; }
+  tr.base td { background: var(--panel); }
+  .more { margin-top: 18px; font: 400 15px/1 var(--sans); background: var(--panel); border: 0; padding: 12px 16px; cursor: pointer; }
   table.src td:first-child { color: var(--ink); font-weight: 500; white-space: nowrap; }
-  pre { font: 400 13.5px/1.65 var(--mono); background: var(--panel); padding: 20px 22px; margin: 30px 0 0; overflow-x: auto; color: var(--ink-2); }
+  pre { font: 400 14px/1.65 var(--mono); background: var(--panel); padding: 22px 24px; margin: 36px 0 0; overflow-x: auto; color: var(--ink-2); }
   pre .c { color: var(--faint); }
+  code { font: 400 0.9em var(--mono); background: var(--panel); padding: 1px 5px; }
 
-  /* rules */
-  ol.rules { list-style: none; counter-reset: r; padding: 0; margin: 30px 0 0; border-top: 1px solid var(--line); }
-  ol.rules li { counter-increment: r; display: grid; grid-template-columns: 56px 1fr; padding: 16px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
-  ol.rules li::before { content: counter(r, decimal-leading-zero); font: 400 12px/1.9 var(--mono); color: var(--muted); }
+  ol.rules { list-style: none; padding: 0; margin: 36px 0 0; border-top: 1px solid var(--line); }
+  ol.rules li { padding: 18px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); font-size: 17px; }
   ol.rules b { color: var(--ink); font-weight: 500; }
 
-  /* footer */
-  footer .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 30px; padding-top: 56px; padding-bottom: 64px; }
-  footer h5 { font: 400 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 18px; }
-  footer h5 span { color: var(--ink); margin-right: 8px; }
-  footer ul { list-style: none; padding: 0; margin: 0; }
-  footer li { margin: 0 0 10px; font-size: 15px; }
-  footer li a { text-decoration: none; color: var(--ink-2); }
-  footer li a:hover { color: var(--blue); }
-  footer .meta { font: 400 12px/1.7 var(--mono); color: var(--faint); }
+  footer .wrap { display: flex; gap: 28px; align-items: center; padding-top: 40px; padding-bottom: 48px; font-size: 15px; color: var(--muted); }
+  footer a { text-decoration: none; color: var(--ink-2); }
+  footer a:hover { color: var(--blue); }
+  footer .sp { margin-left: auto; }
+  .split { display: grid; grid-template-columns: minmax(0,1fr) 560px; gap: 56px; align-items: center; width: calc(100vw - 80px); max-width: 1120px; }
+  .split p { margin: 0; color: var(--ink-2); font-size: 18px; }
+  canvas.cv { width: 560px; height: 400px; display: block; }
+  .art canvas.cv { width: 100%; height: 100%; }
 </style>
 </head>
 <body>
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#" aria-label="Marathon">
-      <svg role="img" aria-label="Marathon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750.2 128.0"><g transform="translate(20.52 0) skewX(-10.31)"><path transform="translate(48.34 114.0) scale(0.13889 -0.13889)" d="M50 0V720H290L490 26H403L603 720H844V0H692V677H718L523 0H364L171 671H196V0Z" fill="#2563eb" opacity="0.4"/><path transform="translate(13.06 114.0) scale(0.13889 -0.13889)" d="M50 0V720H290L490 26H403L603 720H844V0H692V677H718L523 0H364L171 671H196V0Z" fill="#2563eb" opacity="0.16"/><path transform="translate(83.633 114.0) scale(0.13889 -0.13889)" d="M50 0V720H290L490 26H403L603 720H844V0H692V677H718L523 0H364L171 671H196V0Z" fill="#2563eb"/><path transform="translate(204.744 114.0) scale(0.13889 -0.13889)" d="M381 0Q375 22 372.5 47.0Q370 72 370 105H366V346Q366 377 345.5 394.5Q325 412 285 412Q247 412 224.5 399.0Q202 386 195 361H52Q62 430 123.0 475.0Q184 520 290 520Q400 520 458.0 471.0Q516 422 516 330V105Q516 80 519.5 54.5Q523 29 531 0ZM203 -10Q127 -10 82.0 28.5Q37 67 37 131Q37 202 90.5 245.5Q144 289 240 302L389 323V236L265 217Q225 211 206.0 195.0Q187 179 187 151Q187 126 205.0 113.0Q223 100 253 100Q300 100 333.0 125.5Q366 151 366 185L380 105Q358 48 313.0 19.0Q268 -10 203 -10Z" fill="currentColor"/><path transform="translate(283.217 114.0) scale(0.13889 -0.13889)" d="M60 0V510H207V390H210V0ZM210 266 197 387Q215 452 256.0 486.0Q297 520 358 520Q377 520 386 516V376Q381 378 372.0 378.5Q363 379 350 379Q278 379 244.0 353.5Q210 328 210 266Z" fill="currentColor"/><path transform="translate(334.606 114.0) scale(0.13889 -0.13889)" d="M381 0Q375 22 372.5 47.0Q370 72 370 105H366V346Q366 377 345.5 394.5Q325 412 285 412Q247 412 224.5 399.0Q202 386 195 361H52Q62 430 123.0 475.0Q184 520 290 520Q400 520 458.0 471.0Q516 422 516 330V105Q516 80 519.5 54.5Q523 29 531 0ZM203 -10Q127 -10 82.0 28.5Q37 67 37 131Q37 202 90.5 245.5Q144 289 240 302L389 323V236L265 217Q225 211 206.0 195.0Q187 179 187 151Q187 126 205.0 113.0Q223 100 253 100Q300 100 333.0 125.5Q366 151 366 185L380 105Q358 48 313.0 19.0Q268 -10 203 -10Z" fill="currentColor"/><path transform="translate(413.078 114.0) scale(0.13889 -0.13889)" d="M302 -11Q204 -11 156.5 36.5Q109 84 109 181V624L259 680V176Q259 142 278.0 125.0Q297 108 337 108Q352 108 365.0 111.0Q378 114 391 118V4Q378 -3 354.5 -7.0Q331 -11 302 -11ZM14 396V510H391V396Z" fill="currentColor"/><path transform="translate(470.994 114.0) scale(0.13889 -0.13889)" d="M60 0V720H210V0ZM415 0V316Q415 358 393.5 379.0Q372 400 331 400Q296 400 268.5 384.0Q241 368 225.5 340.0Q210 312 210 274L197 397Q222 453 270.5 486.5Q319 520 390 520Q475 520 520.0 472.5Q565 425 565 345V0Z" fill="currentColor"/><path transform="translate(556.133 114.0) scale(0.13889 -0.13889)" d="M302 -10Q218 -10 154.5 23.5Q91 57 55.5 117.5Q20 178 20 257Q20 336 55.5 395.0Q91 454 154.5 487.0Q218 520 302 520Q387 520 450.5 487.0Q514 454 549.0 395.0Q584 336 584 257Q584 178 548.5 117.5Q513 57 449.5 23.5Q386 -10 302 -10ZM302 108Q337 108 365.5 126.0Q394 144 411.0 177.5Q428 211 428 258Q428 327 391.5 364.5Q355 402 302 402Q249 402 212.5 364.0Q176 326 176 258Q176 211 193.0 177.5Q210 144 238.5 126.0Q267 108 302 108Z" fill="none"/><path transform="translate(639.744 114.0) scale(0.13889 -0.13889)" d="M60 0V510H207V390H210V0ZM415 0V316Q415 358 393.5 379.0Q372 400 331 400Q296 400 268.5 384.0Q241 368 225.5 340.0Q210 312 210 274L197 397Q222 453 270.5 486.5Q319 520 390 520Q475 520 520.0 472.5Q565 425 565 345V0Z" fill="currentColor"/><path d="M616.27 104.57 A31.73 31.73 0 1 0 579.88 104.57" fill="none" stroke="#2563eb" stroke-width="14.88" stroke-linecap="round"/></g></svg>
-    </a>
+    <a class="brand" href="#" aria-label="Marathon"><svg role="img" aria-label="Marathon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750.2 128.0"><g transform="translate(20.52 0) skewX(-10.31)"><path transform="translate(48.34 114.0) scale(0.13889 -0.13889)" d="M50 0V720H290L490 26H403L603 720H844V0H692V677H718L523 0H364L171 671H196V0Z" fill="#2563eb" opacity="0.4"/><path transform="translate(13.06 114.0) scale(0.13889 -0.13889)" d="M50 0V720H290L490 26H403L603 720H844V0H692V677H718L523 0H364L171 671H196V0Z" fill="#2563eb" opacity="0.16"/><path transform="translate(83.633 114.0) scale(0.13889 -0.13889)" d="M50 0V720H290L490 26H403L603 720H844V0H692V677H718L523 0H364L171 671H196V0Z" fill="#2563eb"/><path transform="translate(204.744 114.0) scale(0.13889 -0.13889)" d="M381 0Q375 22 372.5 47.0Q370 72 370 105H366V346Q366 377 345.5 394.5Q325 412 285 412Q247 412 224.5 399.0Q202 386 195 361H52Q62 430 123.0 475.0Q184 520 290 520Q400 520 458.0 471.0Q516 422 516 330V105Q516 80 519.5 54.5Q523 29 531 0ZM203 -10Q127 -10 82.0 28.5Q37 67 37 131Q37 202 90.5 245.5Q144 289 240 302L389 323V236L265 217Q225 211 206.0 195.0Q187 179 187 151Q187 126 205.0 113.0Q223 100 253 100Q300 100 333.0 125.5Q366 151 366 185L380 105Q358 48 313.0 19.0Q268 -10 203 -10Z" fill="currentColor"/><path transform="translate(283.217 114.0) scale(0.13889 -0.13889)" d="M60 0V510H207V390H210V0ZM210 266 197 387Q215 452 256.0 486.0Q297 520 358 520Q377 520 386 516V376Q381 378 372.0 378.5Q363 379 350 379Q278 379 244.0 353.5Q210 328 210 266Z" fill="currentColor"/><path transform="translate(334.606 114.0) scale(0.13889 -0.13889)" d="M381 0Q375 22 372.5 47.0Q370 72 370 105H366V346Q366 377 345.5 394.5Q325 412 285 412Q247 412 224.5 399.0Q202 386 195 361H52Q62 430 123.0 475.0Q184 520 290 520Q400 520 458.0 471.0Q516 422 516 330V105Q516 80 519.5 54.5Q523 29 531 0ZM203 -10Q127 -10 82.0 28.5Q37 67 37 131Q37 202 90.5 245.5Q144 289 240 302L389 323V236L265 217Q225 211 206.0 195.0Q187 179 187 151Q187 126 205.0 113.0Q223 100 253 100Q300 100 333.0 125.5Q366 151 366 185L380 105Q358 48 313.0 19.0Q268 -10 203 -10Z" fill="currentColor"/><path transform="translate(413.078 114.0) scale(0.13889 -0.13889)" d="M302 -11Q204 -11 156.5 36.5Q109 84 109 181V624L259 680V176Q259 142 278.0 125.0Q297 108 337 108Q352 108 365.0 111.0Q378 114 391 118V4Q378 -3 354.5 -7.0Q331 -11 302 -11ZM14 396V510H391V396Z" fill="currentColor"/><path transform="translate(470.994 114.0) scale(0.13889 -0.13889)" d="M60 0V720H210V0ZM415 0V316Q415 358 393.5 379.0Q372 400 331 400Q296 400 268.5 384.0Q241 368 225.5 340.0Q210 312 210 274L197 397Q222 453 270.5 486.5Q319 520 390 520Q475 520 520.0 472.5Q565 425 565 345V0Z" fill="currentColor"/><path transform="translate(556.133 114.0) scale(0.13889 -0.13889)" d="M302 -10Q218 -10 154.5 23.5Q91 57 55.5 117.5Q20 178 20 257Q20 336 55.5 395.0Q91 454 154.5 487.0Q218 520 302 520Q387 520 450.5 487.0Q514 454 549.0 395.0Q584 336 584 257Q584 178 548.5 117.5Q513 57 449.5 23.5Q386 -10 302 -10ZM302 108Q337 108 365.5 126.0Q394 144 411.0 177.5Q428 211 428 258Q428 327 391.5 364.5Q355 402 302 402Q249 402 212.5 364.0Q176 326 176 258Q176 211 193.0 177.5Q210 144 238.5 126.0Q267 108 302 108Z" fill="none"/><path transform="translate(639.744 114.0) scale(0.13889 -0.13889)" d="M60 0V510H207V390H210V0ZM415 0V316Q415 358 393.5 379.0Q372 400 331 400Q296 400 268.5 384.0Q241 368 225.5 340.0Q210 312 210 274L197 397Q222 453 270.5 486.5Q319 520 390 520Q475 520 520.0 472.5Q565 425 565 345V0Z" fill="currentColor"/><path d="M616.27 104.57 A31.73 31.73 0 1 0 579.88 104.57" fill="none" stroke="#2563eb" stroke-width="14.88" stroke-linecap="round"/></g></svg></a>
     <div class="links">
       <a href="#task" data-zh="任务">Task</a>
-      <a href="#tracks" data-zh="Tracks">Tracks</a>
-      <a href="#protocol" data-zh="协议">Protocol</a>
-      <a href="#records" data-zh="结果">Records</a>
+      <a href="#tracks" data-zh="赛道">Tracks</a>
+      <a href="#results" data-zh="结果">Results</a>
       <a href="#chronicle">Chronicle</a>
       <a href="#rules" data-zh="规则">Rules</a>
     </div>
@@ -178,175 +125,145 @@
 <header class="hero">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Score<span>→</span>Train<span>→</span>Next period</div>
-      <h1 data-zh="按时间顺序，一直训练下去。">Keep training on the internet, in time order.</h1>
-      <p class="lede" data-zh="Marathon 是一个 continual pretraining benchmark。每个时间段，模型先在从没见过的文本上打分，然后才用它训练。数据来自 Chronicle：每篇文档都标上它公开的时间，从 1980 年到 2025 年。">Marathon is a continual pretraining benchmark. Every period, a model is first scored on text it has never seen, then trains on it. Its data, Chronicle, dates every document to the moment it became public, from 1980 to 2025.</p>
+      <h1 data-zh="按时间顺序，<br>学会整个互联网。">Learn the internet<br>in the order it was written.</h1>
+      <p class="lede" data-zh="Marathon 是一个 continual pretraining benchmark。模型一周一周地读互联网：每一周先在没见过的文本上考试，然后才学它。数据来自 Chronicle，每篇文档都记着它公开的那一刻，从 1980 年到 2025 年。">Marathon is a benchmark for continual pretraining. A model reads the internet one week at a time: each week it is tested on text it has never seen, and only then learns from it. Its data, Chronicle, stamps every document with the moment it went public, from 1980 to 2025.</p>
       <div class="ctas">
-        <a class="btn primary" href="#rules" data-zh="阅读规则 ›">Read the rules ›</a>
-        <a class="btn secondary" href="#records" data-zh="查看结果">See records</a>
-      </div>
-      <div class="term"><b>$</b>git clone https://github.com/dangxingyu/marathon<i></i></div>
-    </div>
-    <div class="ratchet corner" aria-label="Animated timeline: periods are scored, then trained on">
-      <div class="row"><span class="label">Weekly track · 261 periods</span><span class="label" id="r-now">week 1</span></div>
-      <svg id="ratchet" viewBox="0 0 522 207"></svg>
-      <div class="legend label">
-        <span><i class="sw" style="background:var(--ink)"></i><span data-zh="已训练">trained on</span></span>
-        <span><i class="sw" style="background:var(--blue)"></i><span data-zh="正在打分">being scored</span></span>
-        <span><i class="sw" style="background:var(--line)"></i><span data-zh="未来，不可见">future, not visible</span></span>
+        <a class="btn primary" href="#rules" data-zh="阅读规则">Read the rules</a>
+        <a class="btn secondary" href="#results" data-zh="查看结果">See results</a>
       </div>
     </div>
+    <div class="art" id="art"><canvas id="art-a" class="cv" width="560" height="400" role="img" aria-label="Six streams over time: behind the present, one line that happened; ahead of it, a fan of guesses."></canvas></div>
   </div>
 </header>
 
 <section class="s" id="task">
-  <div class="wrap">
-    <div class="side label"><span class="num">01</span><span data-zh="任务">Task</span></div>
-    <div class="body">
-      <h2 data-zh="先预测下一周，再学它。">Predict next week, then learn it.</h2>
-      <p class="big" data-zh="从一个只在 1980–2019 年文本上预训练的模型出发，按顺序走过 2020–2024 年的 261 周。每一周开始训练之前，先给这一周的 held-out 文本打分。在固定的计算预算下，后半段的平均 bits per byte 最低者胜出。">Start from a model pretrained only on 1980–2019 text. Walk through the 261 weeks of 2020–2024 in order. Before training on a week, score that week's held-out text. Lowest mean bits per byte over the second half wins, under a fixed compute budget.</p>
-      <div class="grid g4">
-        <div class="cell"><span class="plus">+</span><div class="label" data-zh="指标">Metric</div><div class="v">BPB</div><div class="d" data-zh="eval(t) 上的 nats ÷ (bytes · ln 2)，与 tokenizer 无关。">nats ÷ (bytes · ln 2) on eval(t), so any tokenizer compares.</div></div>
-        <div class="cell"><span class="plus">+</span><div class="label" data-zh="打分">Score</div><div class="v" data-zh="后半段">Test half</div><div class="d" data-zh="后半段各期 BPB 的不加权平均；前半段是 dev。">Unweighted mean over the second half. The first half is dev.</div></div>
-        <div class="cell"><span class="plus">+</span><div class="label">Context</div><div class="v">1,024</div><div class="d" data-zh="切成连续的 1,024-token 窗口，每个 token 恰好打分一次。">Consecutive 1,024-token windows; every token scored once.</div></div>
-        <div class="cell"><span class="plus">+</span><div class="label" data-zh="胜出条件">To beat</div><div class="v">−0.003</div><div class="d" data-zh="相对调好的 naive baseline，且 block bootstrap 95% 区间在 0 以下。">vs the tuned naive baseline, with a block-bootstrap 95% interval below zero.</div></div>
-      </div>
+  <div class="wrap"><div class="body">
+    <h2 data-zh="先预测下一周，再学它。">Predict next week, then learn it.</h2>
+    <p data-zh="从一个只读过 1980–2019 年文本的模型出发，按顺序走过 2020–2024 年的 261 周。每一周，模型先在这一周的 held-out 文本上打分，然后才能用这一周的数据训练。在固定的计算预算下，最后 131 周平均 bits per byte 最低的方法胜出。">Start from a model pretrained only on text from 1980–2019, then step through the 261 weeks of 2020–2024 in order. Each week, the model is scored on that week's held-out text before it trains on anything from that week. Under a fixed compute budget, the lowest average bits per byte over the final 131 weeks wins.</p>
+    <div class="grid g4">
+      <div class="cell"><div class="v" data-zh="Bits per byte">Bits per byte</div><div class="d" data-zh="按字节归一化，换什么 tokenizer 都能比。">Normalized by bytes, so any tokenizer compares.</div></div>
+      <div class="cell"><div class="v" data-zh="最后 131 周">Final 131 weeks</div><div class="d" data-zh="分数取这些周的平均；前 130 周留给调参。">The score averages these weeks. The first 130 are for tuning.</div></div>
+      <div class="cell"><div class="v" data-zh="1,024 token">1,024 tokens</div><div class="d" data-zh="连续的 1,024-token 窗口，每个 token 只打分一次。">Consecutive windows; every token is scored exactly once.</div></div>
+      <div class="cell"><div class="v" data-zh="−0.003 才算赢">−0.003 to win</div><div class="d" data-zh="要比调好的 baseline 低这么多，且有 95% 的把握。">Beat the tuned baseline by this much, with 95% confidence.</div></div>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <section class="s" id="tracks">
-  <div class="wrap">
-    <div class="side label"><span class="num">02</span>Tracks</div>
-    <div class="body">
-      <h2 data-zh="两个 track，两种更新速度。">Two tracks, two update speeds.</h2>
-      <p data-zh="两个 track 都有 6 个来源，每个来源每期份额固定。前半段用来调参，后半段每次提交只报告一次。2026 年保留给之后的确认。">Both tracks mix six sources with a fixed token share per source per period. Tune on the first half; the second half is reported once per submission. 2026 is held back for a later confirmation run.</p>
-      <div class="grid g2">
-        <div class="track"><span class="plus">+</span><div class="label">Track 1</div><h3>Weekly</h3>
-          <dl class="kv">
-            <dt data-zh="期数">Periods</dt><dd data-zh="261 周，2020-01-06 至 2025-01-05">261 weeks, 2020-01-06 to 2025-01-05</dd>
-            <dt data-zh="Base era">Base era</dt><dd>1980–2019</dd>
-            <dt data-zh="每源每期">Per source</dt><dd>32,768 train · 8,192 eval tokens</dd>
-            <dt>Dev / test</dt><dd data-zh="各 130 / 131 周">130 / 131 weeks</dd>
-          </dl></div>
-        <div class="track"><span class="plus">+</span><div class="label">Track 2</div><h3>Daily</h3>
-          <dl class="kv">
-            <dt data-zh="期数">Periods</dt><dd data-zh="731 天，2024-01-01 至 2025-12-31">731 days, 2024-01-01 to 2025-12-31</dd>
-            <dt>Base era</dt><dd>1980–2023</dd>
-            <dt data-zh="每源每期">Per source</dt><dd>6,144 train · 4,096 eval tokens</dd>
-            <dt>Dev / test</dt><dd data-zh="各 365 / 366 天">365 / 366 days</dd>
-          </dl></div>
-      </div>
+  <div class="wrap"><div class="body">
+    <h2 data-zh="两条赛道：按周和按天。">Two tracks: weekly and daily.</h2>
+    <p data-zh="两条赛道都来自同样的六个来源，每个来源在每一期的 token 份额固定。前一半用来调参，后一半每次提交只打分一次。2026 年的数据封存，留给之后的确认。">Both tracks draw on the same six sources, with a fixed share of tokens per source in every period. Tune on the first half; the second half is scored once per submission. 2026 stays sealed for a later confirmation run.</p>
+    <div class="grid g2">
+      <div class="track"><h3 data-zh="按周">Weekly</h3><ul>
+        <li data-zh="261 周，2020 年 1 月至 2025 年 1 月">261 weeks, January 2020 to January 2025</li>
+        <li data-zh="在 1980–2019 年的文本上预训练">Pretrain on 1980–2019</li>
+        <li data-zh="每个来源每周：32,768 个训练 token，8,192 个 eval token">Per source and week: 32,768 training tokens, 8,192 eval tokens</li>
+        <li data-zh="130 周调参，131 周测试">Tune on 130 weeks, test on 131</li>
+      </ul></div>
+      <div class="track"><h3 data-zh="按天">Daily</h3><ul>
+        <li data-zh="731 天，2024 年至 2025 年">731 days, 2024 to 2025</li>
+        <li data-zh="在 1980–2023 年的文本上预训练">Pretrain on 1980–2023</li>
+        <li data-zh="每个来源每天：6,144 个训练 token，4,096 个 eval token">Per source and day: 6,144 training tokens, 4,096 eval tokens</li>
+        <li data-zh="365 天调参，366 天测试">Tune on 365 days, test on 366</li>
+      </ul></div>
     </div>
-  </div>
+  </div></div>
 </section>
 
 <section class="s" id="protocol">
-  <div class="wrap">
-    <div class="side label"><span class="num">03</span><span data-zh="协议">Protocol</span></div>
-    <div class="body">
-      <h2 data-zh="分数只来自没见过的未来。">Every score comes from the unseen future.</h2>
-      <p data-zh="一个时间段的文本在被打分之前不可见；打完分之后才能用来训练。eval split 永远不能用来训练。">A period's text is invisible until it has been scored, and only then can it be trained on. Eval splits are never training data.</p>
-      <div class="steps">
-        <div class="step"><div class="n">01</div><h4 data-zh="给 eval(t) 打分">Score eval(t)</h4><p data-zh="用当前模型。模型只看输入、只返回 logits，loss 由 scorer 计算。">With the current model. The model sees inputs and returns logits; the scorer computes the loss.</p></div>
-        <div class="step"><div class="n">02</div><h4 data-zh="在 train(t) 上训练">Train on train(t)</h4><p data-zh="也可以 replay 更早的 train split。replay、辅助 loss、test-time training 都计入预算。">Replay of earlier train splits is allowed. Replay, auxiliary losses and test-time training all count toward the budget.</p></div>
-        <div class="step"><div class="n">03</div><h4 data-zh="进入 t + 1">Move to t + 1</h4><p data-zh="重复 261 次（weekly）或 731 次（daily）。每一期的 BPB 都要报告。">Repeat 261 times (weekly) or 731 times (daily). Report the BPB of every period.</p></div>
-      </div>
+  <div class="wrap"><div class="body">
+    <div class="split"><div>
+    <h2 data-zh="每个分数都来自没见过的未来。">Every score comes from the unseen future.</h2>
+    <p data-zh="一期数据在打分之前完全不可见，打完分才能用来训练。eval 文本永远不能用来训练。">A period stays hidden until it has been scored, and only then may the model train on it. Eval text is never used for training.</p>
+    </div><canvas id="art-b" class="cv" width="560" height="400" role="img" aria-label="A slanted edge moves through lines of text; text exists only behind it."></canvas></div>
+    <div class="steps">
+      <div class="step"><h4 data-zh="1. 给这一期打分">1. Score this period</h4><p data-zh="模型只拿到输入、只返回 logits；loss 由 scorer 计算，不由模型计算。">The model sees inputs and returns logits. The scorer, not the model, computes the loss.</p></div>
+      <div class="step"><h4 data-zh="2. 用它训练">2. Train on it</h4><p data-zh="也可以回放更早的数据。回放、额外的 loss 和 test-time training 都计入预算。">Training may also replay earlier periods. Replay, extra losses and test-time training all count toward the budget.</p></div>
+      <div class="step"><h4 data-zh="3. 进入下一期">3. Move on</h4><p data-zh="每一周（或每一天）重复一遍，并报告每一期的分数。">Repeat for every week or day, and report every period's score.</p></div>
     </div>
-  </div>
+  </div></div>
 </section>
 
-<section class="s" id="records">
-  <div class="wrap">
-    <div class="side label"><span class="num">04</span><span data-zh="结果">Records</span></div>
-    <div class="body">
-      <h2 data-zh="谁预测下一期最准。">Who predicts the next period best.</h2>
-      <p data-zh="下面是 v0 预览：pre-release 数据上的已验证运行，8×H100，分数是所有期的平均 next-period BPB。v1 baseline 正在 Chronicle v1 上重跑。">These are v0 previews: verified runs on pre-release data, 8×H100, scored as mean next-period BPB over all periods. v1 baselines are being rerun on Chronicle v1.</p>
-      <div class="tabs" id="tabs">
-        <button data-t="weekly" class="on">Weekly</button>
-        <button data-t="daily">Daily</button>
-        <button data-t="annual" data-zh="Annual (v0)">Annual (v0)</button>
-      </div>
-      <div class="chart" id="chart">
-        <div class="head"><div class="title" id="c-title"></div><div class="label" id="c-sub"></div></div>
-        <svg id="c-svg" viewBox="0 0 900 320"></svg>
-        <div class="tip" id="tip"></div>
-      </div>
-      <table class="rec" id="rec">
-        <thead><tr><th data-zh="排名">Rank</th><th class="num">BPB</th><th data-zh="方法">Method</th><th data-zh="模型">Model</th><th class="num" data-zh="训练时间">Train time</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <button class="more" id="more" type="button"></button>
+<section class="s" id="results">
+  <div class="wrap"><div class="body">
+    <h2 data-zh="目前的结果。">Results so far.</h2>
+    <p data-zh="这些是在 pre-release 数据上跑出的早期结果（8×H100，分数为所有期的平均）。在发布数据上的 baseline 正在重跑。">Early results from runs on pre-release data, on 8×H100, averaged over all periods. Baselines on the release data are running now.</p>
+    <div class="tabs" id="tabs">
+      <button data-t="weekly" class="on" data-zh="按周">Weekly</button>
+      <button data-t="daily" data-zh="按天">Daily</button>
+      <button data-t="annual" data-zh="按年（早期）">Annual (early)</button>
     </div>
-  </div>
+    <div class="chart" id="chart">
+      <div class="title" id="c-title"></div>
+      <svg id="c-svg" viewBox="0 0 900 320"></svg>
+      <div class="tip" id="tip"></div>
+    </div>
+    <table id="rec">
+      <thead><tr><th data-zh="排名">Rank</th><th class="num">BPB</th><th data-zh="方法">Method</th><th data-zh="模型">Model</th><th class="num" data-zh="时间">Time</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <button class="more" id="more" type="button"></button>
+  </div></div>
 </section>
 
 <section class="s" id="chronicle">
-  <div class="wrap">
-    <div class="side label"><span class="num">05</span>Chronicle</div>
-    <div class="body">
-      <h2 data-zh="只能向前读的互联网档案。">An archive of the internet that only reads forward.</h2>
-      <p data-zh="每篇文档都带着它公开的时间，并归入包含这个时间的那一期。同一个 thread、页面、issue 或问题不会同时出现在 train 和 eval 里。去重只保留最早的副本。">Each document carries the time its text became public and belongs to the period that contains it. A thread, page, ticket or question never spans train and eval. Duplicates keep the earliest copy only.</p>
-      <table class="src">
-        <thead><tr><th data-zh="来源">Source</th><th data-zh="内容">Text</th><th data-zh="公开时间">Public at</th></tr></thead>
-        <tbody>
-          <tr><td>Hacker News</td><td data-zh="故事和评论">Stories and comments</td><td data-zh="发帖时间">Post time</td></tr>
-          <tr><td>CC-NEWS</td><td data-zh="新闻文章">News articles</td><td data-zh="抓取时间（WARC-Date）">Crawl time (WARC-Date)</td></tr>
-          <tr><td>GH Archive</td><td data-zh="Issue、PR、commit message">Issues, pull requests, commit messages</td><td data-zh="事件时间">Event time</td></tr>
-          <tr><td>Wikipedia</td><td data-zh="每次修订新增的文本">Text added by each revision</td><td data-zh="修订时间">Revision time</td></tr>
-          <tr><td>arXiv</td><td data-zh="标题和摘要">Titles and abstracts</td><td data-zh="最新版本的公布时间 + 1 天">Announcement of the latest version + 1 day</td></tr>
-          <tr><td>Stack Exchange</td><td data-zh="问题和回答">Questions and answers</td><td data-zh="最后编辑时间">Last edit</td></tr>
-        </tbody>
-      </table>
-      <pre><span class="c"># every period: score first, then train</span>
+  <div class="wrap"><div class="body">
+    <div class="split"><div>    <h2 data-zh="一个只能向前读的互联网档案。">An internet archive that only reads forward.</h2>
+    <p data-zh="每篇文档都记着它公开的那一刻，并归入包含这一刻的那一期。同一个 thread、页面、issue 或问题不会同时出现在训练和评测里。重复的文本只保留最早的一份。">Every document is stamped with the moment it went public and filed under the period that contains it. A thread, page, issue or question never straddles training and evaluation. When text repeats, only the earliest copy is kept.</p>
+    </div><canvas id="art-e" class="cv" width="560" height="400" role="img" aria-label="Weeks stacked like a receding landscape; the newest week is traced in blue, then joins the past."></canvas></div>
+    <table class="src">
+      <thead><tr><th data-zh="来源">Source</th><th data-zh="内容">What it holds</th><th data-zh="公开时间">Public at</th></tr></thead>
+      <tbody>
+        <tr><td>Hacker News</td><td data-zh="帖子和评论">Stories and comments</td><td data-zh="发帖时间">When posted</td></tr>
+        <tr><td>CC-NEWS</td><td data-zh="新闻文章">News articles</td><td data-zh="被抓取的时间">When crawled</td></tr>
+        <tr><td>GitHub</td><td data-zh="Issue、pull request 和 commit message">Issues, pull requests and commit messages</td><td data-zh="事件发生时间">When the event happened</td></tr>
+        <tr><td>Wikipedia</td><td data-zh="每次编辑新增的文字">Text added by each edit</td><td data-zh="编辑时间">When edited</td></tr>
+        <tr><td>arXiv</td><td data-zh="标题和摘要">Titles and abstracts</td><td data-zh="最新版本公布后一天">A day after the latest version is announced</td></tr>
+        <tr><td>Stack Exchange</td><td data-zh="问题和回答">Questions and answers</td><td data-zh="最后一次编辑">When last edited</td></tr>
+      </tbody>
+    </table>
+    <pre><span class="c"># every period: score first, then train</span>
 import chronicle, marathon
 
 track = chronicle.open("chronicle-v1/weekly")
 for period in track.periods():
-    r = marathon.score_split(model.logits, period.eval, track.token_bytes)
+    result = marathon.score_split(model.logits, period.eval, track.token_bytes)
     for x, y in period.train.batches(batch=32, seq=1024, seed=0):
         model.step(x, y)</pre>
-    </div>
-  </div>
+  </div></div>
 </section>
 
 <section class="s" id="rules">
-  <div class="wrap">
-    <div class="side label"><span class="num">06</span><span data-zh="规则">Rules</span></div>
-    <div class="body">
-      <h2 data-zh="规则很少，但没有例外。">Few rules, no exceptions.</h2>
-      <ol class="rules">
-        <li><div data-zh="<b>不能用 eval split 训练</b>，也不能在打分之前读取后面任何一期的数据。"><b>Never train on an eval split</b>, and never read any split of a later period before scoring it.</div></li>
-        <li><div data-zh="<b>只用 Chronicle 的数据。</b>不用预训练权重，不换 tokenizer（4,096 个 id，只在 base era 上拟合）。"><b>Chronicle data only.</b> No pretrained weights, no other tokenizer (4,096 ids, fit on the base era alone).</div></li>
-        <li><div data-zh="<b>其他都可以：</b>任何架构、优化器、schedule、replay、ensemble、权重平均、对更早 train split 的检索；eval(t) 上的 test-time training 也可以，只要每个窗口都先打分、事后恢复模型。"><b>Anything else goes:</b> any architecture, optimizer, schedule, replay, ensembling, weight averaging, retrieval over earlier train splits, and test-time training on eval(t) if each window is scored first and the model is restored afterwards.</div></li>
-        <li><div data-zh="<b>在预算级别内排名。</b>S 级：≤125M 参数、1B base-era token、每期 4 × train(t) 个 token-pass（暂定）。wall clock 打破平局。"><b>Ranked within a budget class.</b> Class S: ≤125M parameters, 1B base-era tokens, 4 × train(t) token-passes per period (provisional). Wall clock breaks ties.</div></li>
-        <li><div data-zh="<b>全部报告：</b>每一期的 BPB（dev 和 test）、预算级别、每期 token-pass、wall clock、硬件、最多两个 seed、代码版本。"><b>Report everything:</b> per-period BPB for dev and test, budget class, token-passes per period, wall clock, hardware, at most two seeds, code revision.</div></li>
-      </ol>
-      <pre>@misc{marathon2026,
+  <div class="wrap"><div class="body">
+    <h2 data-zh="规则不多，但没有例外。">Few rules, no exceptions.</h2>
+    <ol class="rules">
+      <li data-zh="<b>不能用 eval 文本训练，</b>也不能在打分之前偷看后面任何一期。"><b>Never train on eval text,</b> and never look at a later period before scoring it.</li>
+      <li data-zh="<b>只用 Chronicle 的数据。</b>不用预训练权重，也不换 tokenizer（只在 base era 上拟合的 4,096 词表）。"><b>Use only Chronicle.</b> No pretrained weights, and no other tokenizer than the 4,096-token vocabulary fit on the base era.</li>
+      <li data-zh="<b>其他都可以：</b>任何架构、优化器、学习率 schedule、回放、ensemble、权重平均，或在更早的训练数据里检索。在一期的 eval 文本上做 test-time training 也可以，前提是每个窗口都先打分再学，用完后把模型恢复原样。"><b>Everything else is allowed:</b> any architecture, optimizer, schedule, replay, ensemble, weight averaging, or retrieval over earlier training data. Test-time training on a period's eval text is fine if each window is scored before the model learns from it and the model is reset afterwards.</li>
+      <li data-zh="<b>在同一预算级别内比较。</b>S 级：最多 125M 参数，固定的 base era 训练量，每期最多训练该期数据量的 4 倍（数字暂定）。用时更短者胜出平局。"><b>Compare within a budget class.</b> Class S: up to 125M parameters, a fixed base-era budget, and at most 4× each period's training tokens per period (numbers provisional). Shorter wall-clock time breaks ties.</li>
+      <li data-zh="<b>全部公开：</b>两半的每一期分数、预算级别、每期计算量、用时、硬件、最多两个 seed，以及代码版本。"><b>Report everything:</b> every period's score on both halves, the budget class, compute per period, wall-clock time, hardware, at most two seeds, and the code revision.</li>
+    </ol>
+    <pre>@misc{marathon2026,
   title  = {Marathon: A Continual Pretraining Benchmark on Chronicle},
   author = {Dang, Xingyu},
   year   = {2026},
   url    = {https://dangxingyu.github.io/marathon/}
 }</pre>
-    </div>
-  </div>
+  </div></div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div>
-      <div class="label" style="margin-bottom:18px">Marathon · Chronicle</div>
-      <div class="meta" id="meta"></div>
-    </div>
-    <div><h5><span>01</span>Benchmark</h5><ul><li><a href="#task">Task</a></li><li><a href="#tracks">Tracks</a></li><li><a href="#rules">Rules</a></li></ul></div>
-    <div><h5><span>02</span>Data</h5><ul><li><a href="#chronicle">Chronicle</a></li><li><a href="#records">Records</a></li><li><a href="dashboard/">v0 dashboard</a></li></ul></div>
-    <div><h5><span>03</span>Code</h5><ul><li><a href="https://github.com/dangxingyu/marathon">GitHub</a></li><li><a href="site-data.json">site-data.json</a></li></ul></div>
+    <span>Marathon · Chronicle</span>
+    <a class="sp" href="dashboard/" data-zh="早期 dashboard">Early dashboard</a>
+    <a href="site-data.json" data-zh="数据">Data</a>
+    <a href="https://github.com/dangxingyu/marathon">GitHub</a>
   </div>
 </footer>
 
 <script>
 (() => {
-  /* ---------- language toggle ---------- */
+  const NS = 'http://www.w3.org/2000/svg';
   let zh = false;
   const nodes = [...document.querySelectorAll('[data-zh]')];
   nodes.forEach(n => n.dataset.en = n.innerHTML);
@@ -354,82 +271,55 @@ for period in track.periods():
   function setLang(z) {
     zh = z;
     nodes.forEach(n => n.innerHTML = z ? n.dataset.zh : n.dataset.en);
-    langBtn.textContent = z ? 'EN' : '中文';
+    langBtn.textContent = z ? 'English' : '中文';
     document.documentElement.lang = z ? 'zh' : 'en';
     render();
   }
   langBtn.onclick = () => setLang(!zh);
 
-  /* ---------- hero ratchet: a cursor walks forward through the weeks ---------- */
-  const R = document.getElementById('ratchet'), NS = 'http://www.w3.org/2000/svg';
-  const cols = 29, rows = 9, cw = 522 / cols, ch = 207 / rows, cells = [];
-  for (let i = 0; i < cols * rows; i++) {
-    const r = document.createElementNS(NS, 'rect');
-    r.setAttribute('x', (i % cols) * cw + 1.5); r.setAttribute('y', Math.floor(i / cols) * ch + 1.5);
-    r.setAttribute('width', cw - 3); r.setAttribute('height', ch - 3);
-    R.appendChild(r); cells.push(r);
-  }
-  const nowLab = document.getElementById('r-now');
-  let step = 0;
-  function tick() {
-    const n = 261, k = step % (n + 12);
-    cells.forEach((c, i) => {
-      c.setAttribute('fill', i >= n ? 'transparent' : i < k ? '#111' : i === k ? '#2563eb' : '#e5e5e6');
-    });
-    nowLab.textContent = k < n ? (zh ? `第 ${k + 1} 周` : `week ${k + 1}`) : (zh ? '完成' : 'done');
-    step++;
-  }
-  tick(); setInterval(tick, 90);
-
-  /* ---------- records ---------- */
   let D = null, track = 'weekly', showAll = false;
-  const bestPerMethod = rows => { const seen = new Set(); return rows.filter(r => !seen.has(r.strategy) && seen.add(r.strategy)); };
   const SMOOTH = { weekly: 8, daily: 28, annual: 1 };
   const UNIT = { weekly: ['week', '周'], daily: ['day', '天'], annual: ['year', '年'] };
+  const NAME_ZH = { 'Naive online': '直接在线训练', 'Recency replay': '近期回放', 'Uniform replay': '均匀回放', 'EWC': 'EWC',
+    'EMA + replay': 'EMA + 回放', 'EMA + recency replay': 'EMA + 近期回放', 'Volume + recency replay + EMA': '按量与近期回放 + EMA', 'Adaptive replay + EMA': '自适应回放 + EMA' };
+  const nm = s => zh ? (NAME_ZH[s] || s) : s;
   const fmt = v => v.toFixed(4);
-  function roll(a, w) {
-    if (w <= 1) return a.slice();
-    return a.map((_, i) => { const s = a.slice(Math.max(0, i - w + 1), i + 1); return s.reduce((x, y) => x + y, 0) / s.length; });
-  }
+  const bestPerMethod = rows => { const seen = new Set(); return rows.filter(r => !seen.has(r.strategy) && seen.add(r.strategy)); };
+  const roll = (a, w) => w <= 1 ? a.slice() : a.map((_, i) => { const s = a.slice(Math.max(0, i - w + 1), i + 1); return s.reduce((x, y) => x + y, 0) / s.length; });
+
   function render() {
     if (!D) return;
     const T = D.tracks[track];
     document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === track));
-    // chart
-    const w = SMOOTH[track], b = roll(T.best.f, w), nv = roll(T.naive.f, w), L = T.labels;
+    const w = SMOOTH[track], b = roll(T.best.f, w), nv = roll(T.naive.f, w), L = T.labels, n = b.length;
     document.getElementById('c-title').textContent = zh
-      ? `每期 next-period BPB，${T.best.size}，越低越好`
-      : `Next-period BPB per ${UNIT[track][0]}, ${T.best.size}, lower is better`;
-    document.getElementById('c-sub').textContent = w > 1 ? (zh ? `${w} ${UNIT[track][1]}滑动平均` : `${w}-${UNIT[track][0]} rolling mean`) : '';
+      ? `${T.best.size} 模型每${UNIT[track][1]}的 bits per byte${w > 1 ? `（${w} ${UNIT[track][1]}平均）` : ''}，越低越好`
+      : `Bits per byte each ${UNIT[track][0]}, ${T.best.size} model${w > 1 ? ` (${w}-${UNIT[track][0]} average)` : ''}. Lower is better.`;
     const svg = document.getElementById('c-svg'); svg.innerHTML = '';
-    const W = 900, H = 320, m = { l: 52, r: 150, t: 14, b: 30 };
-    const all = b.concat(nv), lo = Math.min(...all), hi = Math.max(...all), pad = (hi - lo) * 0.08;
-    const y0 = lo - pad, y1 = hi + pad, n = b.length;
+    const W = 900, H = 320, m = { l: 52, r: 170, t: 14, b: 30 };
+    const all = b.concat(nv), lo = Math.min(...all), hi = Math.max(...all), pad = (hi - lo) * 0.08, y0 = lo - pad, y1 = hi + pad;
     const X = i => m.l + (W - m.l - m.r) * (n === 1 ? 0 : i / (n - 1));
     const Y = v => m.t + (H - m.t - m.b) * (1 - (v - y0) / (y1 - y0));
     const el = (tag, at, txt) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (txt != null) e.textContent = txt; svg.appendChild(e); return e; };
     for (let k = 0; k <= 4; k++) {
       const v = y0 + (y1 - y0) * k / 4;
       el('line', { x1: m.l, x2: W - m.r, y1: Y(v), y2: Y(v), stroke: '#e5e5e6', 'stroke-width': 1 });
-      el('text', { x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end', class: 'ax' }, v.toFixed(3));
+      el('text', { x: m.l - 8, y: Y(v) + 4, 'text-anchor': 'end', class: 'ax' }, v.toFixed(2));
     }
     let lastYear = null;
     L.forEach((s, i) => {
       const yr = s.slice(0, 4);
       if (yr !== lastYear && (track !== 'annual' || i % 5 === 0 || i === n - 1)) {
-        el('text', { x: X(i), y: H - 8, 'text-anchor': i === 0 ? 'start' : 'middle', class: 'ax' }, yr);
-        lastYear = yr;
+        el('text', { x: X(i), y: H - 8, 'text-anchor': i === 0 ? 'start' : 'middle', class: 'ax' }, yr); lastYear = yr;
       }
     });
     const path = a => a.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
     el('path', { d: path(nv), fill: 'none', stroke: '#989b9f', 'stroke-width': 2, 'stroke-linejoin': 'round' });
     el('path', { d: path(b), fill: 'none', stroke: '#2563eb', 'stroke-width': 2, 'stroke-linejoin': 'round' });
-    // direct labels at the right end, kept apart
     let yb = Y(b[n - 1]), yn = Y(nv[n - 1]);
-    if (Math.abs(yb - yn) < 16) { const c = (yb + yn) / 2; if (yb < yn) { yb = c - 8; yn = c + 8; } else { yb = c + 8; yn = c - 8; } }
-    el('text', { x: W - m.r + 10, y: yb + 4, class: 'lab', fill: '#2563eb' }, T.best.label.length > 20 ? T.best.label.replace(' + EMA', '') + ' +EMA' : T.best.label);
-    el('text', { x: W - m.r + 10, y: yn + 4, class: 'lab', fill: '#6a6c72' }, zh ? 'Naive online' : 'Naive online');
-    // hover
+    if (Math.abs(yb - yn) < 18) { const c = (yb + yn) / 2; [yb, yn] = yb < yn ? [c - 9, c + 9] : [c + 9, c - 9]; }
+    el('text', { x: W - m.r + 10, y: yb + 4, class: 'lab', fill: '#2563eb' }, nm(T.best.label));
+    el('text', { x: W - m.r + 10, y: yn + 4, class: 'lab', fill: '#6a6c72' }, nm('Naive online'));
     const cross = el('line', { y1: m.t, y2: H - m.b, stroke: '#111', 'stroke-width': 1, opacity: 0 });
     const d1 = el('circle', { r: 4, fill: '#2563eb', stroke: '#fff', 'stroke-width': 2, opacity: 0 });
     const d2 = el('circle', { r: 4, fill: '#989b9f', stroke: '#fff', 'stroke-width': 2, opacity: 0 });
@@ -442,36 +332,373 @@ for period in track.periods():
       [cross, d1, d2].forEach(o => o.setAttribute('opacity', 1));
       cross.setAttribute('x1', X(i)); cross.setAttribute('x2', X(i));
       d1.setAttribute('cx', X(i)); d1.setAttribute('cy', Y(b[i])); d2.setAttribute('cx', X(i)); d2.setAttribute('cy', Y(nv[i]));
-      tip.innerHTML = `${L[i]}<br>${T.best.label}: ${fmt(b[i])}<br>Naive online: ${fmt(nv[i])}`;
+      tip.innerHTML = `${L[i]}<br>${nm(T.best.label)}: ${fmt(b[i])}<br>${nm('Naive online')}: ${fmt(nv[i])}`;
       tip.style.display = 'block';
       const r = box.getBoundingClientRect();
-      let left = e.clientX - r.left + 14; if (left > r.width - 260) left = e.clientX - r.left - 270;
+      let left = e.clientX - r.left + 14; if (left > r.width - 280) left = e.clientX - r.left - 290;
       tip.style.left = left + 'px'; tip.style.top = (e.clientY - r.top - 20) + 'px';
     });
     hit.addEventListener('mouseleave', () => { [cross, d1, d2].forEach(o => o.setAttribute('opacity', 0)); tip.style.display = 'none'; });
-    // table: the best run of each method (speedrun style: one line per idea); all runs on request
     const naiveRow = T.rows.find(r => r.strategy === 'naive' && r.size === T.best.size);
     const rows = showAll ? T.rows : bestPerMethod(T.rows);
     const show = rows.includes(naiveRow) ? rows : rows.concat([naiveRow]);
     document.querySelector('#rec tbody').innerHTML = show.map(r => `
-      <tr class="${r === naiveRow ? 'base' : ''}">
-        <td class="rank">${r.rank}</td>
-        <td class="num">${fmt(r.bpb)}</td>
-        <td>${r.method}${r === naiveRow ? (zh ? '（baseline）' : ' (baseline)') : ''}<span class="sub">${r.detail}</span></td>
-        <td>${r.size}</td>
-        <td class="num">${r.minutes} min</td>
+      <tr class="${r === naiveRow ? 'base' : ''}" title="${r.detail}">
+        <td class="rank">${r.rank}</td><td class="num">${fmt(r.bpb)}</td>
+        <td>${nm(r.method)}${r === naiveRow ? (zh ? '（baseline）' : ' (baseline)') : ''}</td>
+        <td>${r.size}</td><td class="num">${r.minutes} min</td>
       </tr>`).join('');
-    const more = document.getElementById('more');
-    more.textContent = showAll ? (zh ? '每种方法只看最好的一次' : 'Best run per method') : (zh ? `显示全部 ${T.rows.length} 个运行` : `Show all ${T.rows.length} runs`);
+    document.getElementById('more').textContent = showAll ? (zh ? '每种方法只看最好的一次' : 'Best run of each method') : (zh ? `显示全部 ${T.rows.length} 次运行` : `Show all ${T.rows.length} runs`);
   }
   document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { track = b.dataset.t; showAll = false; render(); });
   document.getElementById('more').onclick = () => { showAll = !showAll; render(); };
-  fetch('site-data.json').then(r => r.json()).then(d => {
-    D = d;
-    document.getElementById('meta').innerHTML = `Generated ${d.generated_at.slice(0, 10)}<br>dataset ${d.dataset_sha256}`;
-    render();
-  });
+  fetch('site-data.json').then(r => r.json()).then(d => { D = d; render(); });
 })();
+</script>
+
+<script>
+
+(() => {
+  const W = 560, H = 400;
+  const cv = document.getElementById('art-a');
+  const dpr = Math.max(1, window.devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr;
+  const ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  const NOW_X = 330;                       // present, at the vertical centre
+  const SLANT = Math.tan(10.31 * Math.PI / 180);
+  const CY = H / 2;
+  const nowX = y => NOW_X + (CY - y) * SLANT;
+  const SPEED = 15;                        // px of history per second
+  const WEEK = 16;
+  const STREAMS = 6, GAP = 52, Y0 = CY - GAP * (STREAMS - 1) / 2;
+  const SAMPLES = 11;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let seed = 11;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  // what actually happened: smooth, aperiodic, with occasional regime shifts
+  const streams = [];
+  for (let i = 0; i < STREAMS; i++) {
+    const waves = [];
+    for (let k = 0; k < 4; k++) waves.push({ w: (0.006 + rnd() * 0.03) * (k + 1) / 2, p: rnd() * 6.283, a: (9 + rnd() * 7) / (k + 1) });
+    const samples = [];
+    for (let j = 0; j < SAMPLES; j++) {
+      const ws = [];
+      for (let k = 0; k < 3; k++) ws.push({ w: 0.008 + rnd() * 0.03, p: rnd() * 6.283, v: (rnd() - 0.5) * 0.5, a: 0.6 + rnd() });
+      samples.push({ ws, sign: rnd() * 2 - 1 });
+    }
+    streams.push({ waves, samples, amp: 0.85 + rnd() * 0.4 });
+  }
+  const truth = (s, t) => {
+    let v = 0;
+    for (const q of s.waves) v += q.a * Math.sin(q.w * t + q.p);
+    return 17 * Math.tanh(v * s.amp / 17);          // bounded so streams never touch
+  };
+  const slope = (s, t) => (truth(s, t) - truth(s, t - 6)) / 6;
+
+  const ink = 'rgb(17,17,17)', blue = 'rgb(37,99,235)';
+
+  function frame(ms) {
+    const sec = reduce ? 30 : ms / 1000;
+    const T = sec * SPEED + 2000;          // timeline position of the present
+    ctx.clearRect(0, 0, W, H);
+
+    for (let i = 0; i < STREAMS; i++) {
+      const s = streams[i];
+      const yc = Y0 + i * GAP;
+      const nx = nowX(yc);
+      const y = x => yc + truth(s, T - (nx - x));
+
+      // the future: a fan of guesses rooted at the present, widening and fading with distance
+      const y0 = truth(s, T), m = slope(s, T);
+      const len = W - nx + 10;
+      for (const smp of s.samples) {
+        ctx.beginPath();
+        for (let d = 0; d <= len; d += 3) {
+          const spread = 1.3 * Math.sqrt(d) * (0.35 + 0.65 * Math.min(1, d / 120));
+          let n = smp.sign * 0.55;
+          for (const q of smp.ws) n += q.a * 0.45 * Math.sin(q.w * d + q.p + q.v * sec);
+          const drift = m * d * Math.exp(-d / 70);           // the model's extrapolation, damped
+          const yy = yc + y0 + drift + spread * n;
+          d === 0 ? ctx.moveTo(nx, yy) : ctx.lineTo(nx + d, yy);
+        }
+        const g = ctx.createLinearGradient(nx, 0, W, 0);
+        g.addColorStop(0, 'rgba(152,155,159,0.55)');
+        g.addColorStop(0.45, 'rgba(203,204,205,0.45)');
+        g.addColorStop(1, 'rgba(229,229,230,0)');
+        ctx.strokeStyle = g; ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+
+      // the past: one line, what actually happened; it fades as it recedes
+      const pg = ctx.createLinearGradient(0, 0, nx, 0);
+      pg.addColorStop(0, 'rgba(203,204,205,0)');
+      pg.addColorStop(Math.min(0.9, 70 / nx), 'rgba(203,204,205,1)');
+      pg.addColorStop(Math.min(0.95, (nx - 170) / nx), ink);
+      pg.addColorStop(1, ink);
+      ctx.beginPath();
+      for (let x = 0; x <= nx - WEEK; x += 2) x === 0 ? ctx.moveTo(x, y(x)) : ctx.lineTo(x, y(x));
+      ctx.lineTo(nx - WEEK, y(nx - WEEK));
+      ctx.strokeStyle = pg; ctx.lineWidth = 1.75; ctx.lineJoin = 'round';
+      ctx.stroke();
+
+      // the week just scored, in blue
+      ctx.beginPath();
+      for (let x = nx - WEEK; x <= nx; x += 1) x === nx - WEEK ? ctx.moveTo(x, y(x)) : ctx.lineTo(x, y(x));
+      ctx.lineTo(nx, y(nx));
+      ctx.strokeStyle = blue; ctx.lineWidth = 2.25;
+      ctx.stroke();
+
+      // the present point
+      ctx.fillStyle = blue;
+      ctx.fillRect(nx - 3, y(nx) - 3, 6, 6);
+    }
+
+    // the present: a slanted blue hairline, with two fading echoes behind it (as in the logo)
+    for (const [dx, a] of [[-10, 0.16], [-5, 0.4], [0, 0.9]]) {
+      ctx.strokeStyle = `rgba(37,99,235,${a})`; ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(nowX(10) + dx, 10); ctx.lineTo(nowX(H - 10) + dx, H - 10);
+      ctx.stroke();
+    }
+
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+</script>
+<script>
+
+(() => {
+  const W = 560, H = 400, CY = 200;
+  const cv = document.getElementById('art-b');
+  const dpr = Math.max(1, window.devicePixelRatio || 1);
+  cv.width = W * dpr; cv.height = H * dpr;
+  const ctx = cv.getContext('2d');
+
+  const K = Math.tan(10.31 * Math.PI / 180);  // the logo's slant
+  const V = 22;                               // px per second: the pace of time
+  const T = 2.6;                              // seconds per week
+  const PX = 392;                             // the edge (pre-slant x at mid-height)
+  const TOP = 52, BOT = 348;                  // field extent
+  const LANES = 15, LH = 5;                   // lines of text
+  const PERIOD = 8000;                        // stream repeats after this many px (≈6 min)
+
+  const q = new URLSearchParams(location.search);
+  const frozen = q.has('t') ? parseFloat(q.get('t')) : null;
+
+  // deterministic RNG
+  let seed = 7;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+  // per line: documents as runs of words; denser and sparser stretches over time
+  const lanes = [];
+  for (let L = 0; L < LANES; L++) {
+    const segs = []; let u = rnd() * 40;
+    while (u < PERIOD - 80) {
+      const burst = 0.5 + 0.5 * Math.sin(u / (260 + 40 * L) + L * 1.7);
+      const words = 1 + Math.floor(rnd() * (2 + 5 * burst));
+      for (let w = 0; w < words && u < PERIOD - 80; w++) {
+        const len = 5 + rnd() * rnd() * 34;
+        segs.push([u, len]); u += len + 3.5;
+      }
+      u += 8 + rnd() * (14 + 90 * (1 - burst));   // gap between documents
+    }
+    lanes.push({ y: TOP + 10 + L * (BOT - TOP - 20) / (LANES - 1), segs });
+  }
+
+  const t0 = performance.now();
+  function frame(now) {
+    const t = frozen !== null ? frozen : (now - t0) / 1000 + 40;
+    const D = t * V;                           // distance travelled
+    const ph = (t / T) % 1;                    // phase within the week
+
+    ctx.setTransform(dpr, 0, -K * dpr, dpr, K * CY * dpr, 0);   // everything shares the slant
+    ctx.clearRect(-200, -10, W + 400, H + 20);
+
+    // the road ahead: empty lines, no text yet
+    const road = ctx.createLinearGradient(PX, 0, PX + 230, 0);
+    road.addColorStop(0, 'rgba(229,229,230,1)'); road.addColorStop(1, 'rgba(229,229,230,0)');
+    ctx.fillStyle = road;
+    for (const ln of lanes) ctx.fillRect(PX + 6, ln.y - 0.5, 260, 1);
+
+    // week marks, born at the edge and receding
+    const wk = V * T, off = (D % wk);
+    for (let x = PX - off; x > -120; x -= wk) {
+      const a = Math.max(0, Math.min(1, (x + 60) / 220)) * Math.min(1, (PX - x) / 30);
+      ctx.fillStyle = `rgba(229,229,230,${0.8 * a})`;
+      ctx.fillRect(x, TOP, 1, BOT - TOP);
+    }
+
+    // echoes of the edge: they stretch on each weekly stride, then settle
+    const kick = Math.exp(-ph * 5) * (1 - Math.exp(-ph * 40));
+    const gap = 13 + 9 * kick;
+    ctx.fillStyle = 'rgba(37,99,235,0.16)'; ctx.fillRect(PX - 2 * gap, TOP - 12, 7, BOT - TOP + 24);
+    ctx.fillStyle = 'rgba(37,99,235,0.40)'; ctx.fillRect(PX - gap,     TOP - 12, 7, BOT - TOP + 24);
+
+    // text exists only behind the edge: blue as it is scored, ink once trained, grey with age
+    const g = ctx.createLinearGradient(0, 0, PX, 0);
+    g.addColorStop(0.00, 'rgba(203,204,205,0)');
+    g.addColorStop(0.28, 'rgba(203,204,205,1)');
+    g.addColorStop(0.70, 'rgba(17,17,17,1)');
+    g.addColorStop(0.90, 'rgba(17,17,17,1)');
+    g.addColorStop(0.965, 'rgba(37,99,235,1)');
+    g.addColorStop(1.00, 'rgba(37,99,235,1)');
+    ctx.fillStyle = g;
+    ctx.save();
+    ctx.beginPath(); ctx.rect(-200, 0, PX + 200, H); ctx.clip();
+    const Dm = D % PERIOD;
+    for (const ln of lanes) {
+      for (const [s, len] of ln.segs) {
+        for (const shift of [0, PERIOD]) {       // wrap the stream seamlessly
+          const a = (Dm - s) + (shift ? PERIOD : 0);
+          const x = PX - a;
+          if (x + len < -120 || x > PX) continue;
+          ctx.fillRect(x, ln.y - LH / 2, len, LH);
+        }
+      }
+    }
+    ctx.restore();
+
+    // the edge itself
+    ctx.fillStyle = '#2563eb';
+    ctx.fillRect(PX, TOP - 12, 7, BOT - TOP + 24);
+
+    if (frozen === null) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+</script>
+<script>
+
+(() => {
+  const W = 560, H = 400;
+  const cv = document.getElementById('art-e');
+  const dpr = Math.min(window.devicePixelRatio || 1, 3);
+  cv.width = W * dpr; cv.height = H * dpr;
+  const ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr);
+
+  const BLUE = [37, 99, 235], INK = [17, 17, 17], FAR = [203, 204, 205];
+  const SEC_PER_WEEK = 2.2;      // one week = one row
+  const ROWS = 30;               // visible past
+  const NX = 140;                // samples per row
+  const TRACE = 0.62;            // fraction of a week spent scoring (tracing)
+
+  // deterministic hash noise
+  function hash(a, b) {
+    let h = (a * 374761393 + b * 668265263) | 0;
+    h = (h ^ (h >>> 13)) * 1274126177 | 0;
+    return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+  }
+  // smooth value noise along week axis, per (topic,channel)
+  function vnoise(w, k) {
+    const i = Math.floor(w), f = w - i, s = f * f * (3 - 2 * f);
+    return hash(i, k) * (1 - s) + hash(i + 1, k) * s;
+  }
+  // topics: bumps whose position/height drift slowly across weeks
+  const K = 7;
+  function profile(week) {
+    const ys = new Float32Array(NX + 1);
+    const bumps = [];
+    for (let k = 0; k < K; k++) {
+      const c = 0.30 + 0.40 * vnoise(week / 23 + k * 7.3, 11 + k);
+      const hRaw = vnoise(week / 9 + k * 3.1, 101 + k);
+      const h = Math.pow(Math.max(0, hRaw - 0.25) / 0.75, 1.6);
+      const wd = 0.025 + 0.05 * vnoise(week / 17 + k, 201 + k);
+      bumps.push([c, h, wd]);
+    }
+    for (let j = 0; j <= NX; j++) {
+      const x = j / NX;
+      // flat at the edges, active in the middle
+      const win = Math.pow(Math.max(0, Math.sin(Math.PI * x)), 3);
+      let v = 0;
+      for (const [c, h, wd] of bumps) { const d = (x - c) / wd; v += h * Math.exp(-0.5 * d * d); }
+      const gx = j / 2.2, gi = Math.floor(gx), gf = gx - gi, gs = gf * gf * (3 - 2 * gf);
+      const grain = ((hash(week | 0, gi) * (1 - gs) + hash(week | 0, gi + 1) * gs) - 0.5) * 0.16;
+      ys[j] = Math.max(0, win * (v * 0.9 + 0.12 + grain * (0.4 + v)));
+    }
+    return ys;
+  }
+  const cache = new Map();
+  function prof(w) {
+    let p = cache.get(w);
+    if (!p) { p = profile(w); cache.set(w, p); if (cache.size > 80) cache.delete(cache.keys().next().value); }
+    return p;
+  }
+
+  // perspective: age 0 = front, grows backwards
+  const FRONT_Y = 352, HORIZON_Y = 18, FRONT_HALF = 236, AMP = 120;
+  function proj(age) {
+    const z = 1 + age * 0.085;
+    const y = HORIZON_Y + (FRONT_Y - HORIZON_Y) / z;
+    return { y, half: FRONT_HALF / Math.pow(z, 0.55), amp: AMP / z, z };
+  }
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;
+
+  function frame(now) {
+    const t = now / 1000 / SEC_PER_WEEK + 40;   // continuous week clock
+    const cur = Math.floor(t);
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+
+    for (let w = cur - ROWS; w <= cur; w++) {
+      const age = t - w;                 // 0..ROWS
+      const P = proj(age);
+      const ys = prof(w);
+      const cx = W / 2;
+      // how much of this week is revealed (future never visible)
+      const reveal = Math.min(1, age / TRACE);
+      const easedReveal = reveal < 1 ? 1 - Math.pow(1 - reveal, 1.4) : 1;
+      const jMax = Math.max(1, Math.floor(easedReveal * NX));
+      // colour: blue while being scored, then ink, then fading into the past
+      let col, lw;
+      if (age < TRACE) { col = BLUE; lw = 1.6; }
+      else if (age < TRACE + 0.7) { col = mix(BLUE, INK, (age - TRACE) / 0.7); lw = 1.6 - 0.5 * (age - TRACE) / 0.7; }
+      else { const f = Math.min(1, Math.pow((age - 1.3) / (ROWS - 4), 0.8)); col = mix(INK, FAR, f); lw = 1.1 - 0.35 * f; }
+      // fade in at the very back, fade the front edge in on birth
+      let alpha = 1;
+      if (age > ROWS - 3) alpha = Math.max(0, (ROWS - age) / 3);
+
+      const xs = j => cx - P.half + (2 * P.half) * (j / NX);
+      const yv = j => P.y - ys[j] * P.amp;
+
+      // occlusion: white fill under the ridge
+      ctx.beginPath();
+      ctx.moveTo(xs(0), P.y + 40);
+      for (let j = 0; j <= jMax; j++) ctx.lineTo(xs(j), yv(j));
+      ctx.lineTo(xs(jMax), P.y + 40);
+      ctx.closePath();
+      ctx.fillStyle = '#fff';
+      ctx.fill();
+
+      ctx.beginPath();
+      for (let j = 0; j <= jMax; j++) { const x = xs(j), y = yv(j); j ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.globalAlpha = alpha;
+      ctx.strokeStyle = rgb(col);
+      ctx.lineWidth = lw;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+
+      // the reading head while scoring
+      if (age < TRACE) {
+        ctx.beginPath();
+        ctx.arc(xs(jMax), yv(jMax), 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = rgb(BLUE);
+        ctx.fill();
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
 </script>
 </body>
 </html>
